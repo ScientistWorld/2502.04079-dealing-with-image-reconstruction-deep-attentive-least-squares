@@ -20,11 +20,6 @@
           "coefficient": -0.25,
           "description": "Mean absolute pixel error, included as a robust complement to squared-error PSNR."
         },
-        "output_range_violation": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Average amount by which reconstructed pixel values fall outside the valid [0, 1] image range."
-        },
         "psnr_gain_db": {
           "higher_is_better": true,
           "coefficient": 0.4,
@@ -84,11 +79,6 @@
           "coefficient": -0.25,
           "description": "Mean absolute pixel error, included as a robust complement to squared-error PSNR."
         },
-        "output_range_violation": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Average amount by which reconstructed pixel values fall outside the valid [0, 1] image range."
-        },
         "psnr_gain_db": {
           "higher_is_better": true,
           "coefficient": 0.4,
@@ -147,11 +137,6 @@
           "higher_is_better": false,
           "coefficient": -0.25,
           "description": "Mean absolute pixel error, included as a robust complement to squared-error PSNR."
-        },
-        "output_range_violation": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Average amount by which reconstructed pixel values fall outside the valid [0, 1] image range."
         },
         "psnr_gain_db": {
           "higher_is_better": true,
