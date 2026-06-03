@@ -43,6 +43,4 @@
 - Tightened evaluation to reject incomplete metadata records, keeping effort/constraint diagnostics aligned with artifact counts.
 
 ## Stop Justification
-- Reproduced the core claim with the paper's actual DEAL method on BSD68
-  grayscale denoising, including a benefit metric (`psnr_db`) and a compact
-  model-size constraint (`param_count_M`).
+- Completed at milestone `core_claim`.
