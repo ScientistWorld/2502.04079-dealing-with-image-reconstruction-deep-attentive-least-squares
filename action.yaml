@@ -27,8 +27,8 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: pending
+action: submit
 gpus: 1
 test: false
 milestone: none
-notes: ""
+notes: "Run baselines and the official pretrained DEAL denoising method on BSD68 at sigma 5, 15, and 25, then write scoring/scores.json and validate."
