@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-03 07:08] - core_claim
+- Kept the validated BSD68 grayscale denoising result as the current milestone.
+- Staged a `core_claim_plus` attempt by adding CBSD68 color denoising at sigma 25 from Table 1 to the strict target set.
+- Updated `scripts/run.sh` to execute the method before evaluation, and kept the milestone at `core_claim` until the submitted GPU job produces complete color artifacts and validated scores.
+
 ### [2026-06-03 07:45] - core_claim
 - Final verification confirmed the strict BSD68 grayscale score contract includes PSNR, SSIM, mean absolute error, PSNR gain, and model size.
 - CPU container validation regenerated `scoring/scores.json` from saved artifacts and `python validate.py --compare` passed.

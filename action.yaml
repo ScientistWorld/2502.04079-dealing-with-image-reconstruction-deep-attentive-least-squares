@@ -1,5 +1,5 @@
-action: done
-gpus: 0
+action: submit
+gpus: 1
 test: false
 milestone: core_claim
-notes: "Final verification passed: strict BSD68 DEAL gym scores regenerate from artifacts and validate cleanly."
+notes: "Attempt core_claim_plus by running official DEAL on CBSD68 color sigma 25, then regenerate strict scores and validate."

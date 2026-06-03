@@ -41,7 +41,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--max-images", type=int, default=0, help="0 means all images")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--device", default="auto")
-    parser.add_argument("--eps-in", type=float, default=1e-6)
+    parser.add_argument("--eps-in", type=float, default=1e-8)
     parser.add_argument("--eps-out", type=float, default=1e-5)
     return parser.parse_args()
 

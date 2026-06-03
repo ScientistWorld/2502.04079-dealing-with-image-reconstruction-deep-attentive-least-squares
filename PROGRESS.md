@@ -41,7 +41,7 @@
 
 ## Remaining
 
-- CBSD68 color denoising can move into `core_claim_plus` if a future GPU job produces validated artifacts and scores.
+- CBSD68 color denoising at sigma 25 has been added as the current strict expansion target and is staged for the next GPU job. It only moves the milestone to `core_claim_plus` after complete artifacts and validated scores are produced.
 - `validate.py` should enforce that every reference experiment is present in `scores.json`; the file is currently bind-mounted read-only in this session, so the next writable turn should add that completeness check if it is still absent. Until then, `eval/evaluate_outputs.py` enforces the missing-experiment gate before writing job scores, and an external JSON coverage audit confirms the current files match.
 - Secondary paper tasks still outside this packaged reproduction are super-resolution, MRI reconstruction, and deblurring.
 - Future expansion should add those tasks as separate experiments with task-specific references and outputs.
@@ -59,4 +59,4 @@
 
 - The first reproduction uses the authors' released pretrained grayscale model instead of retraining DEAL from scratch. This preserves the paper's algorithm and is appropriate for reproducing the core inference claim within the available budget.
 - Training is not reproduced from scratch. The paper's inference algorithm is reproduced from the authors' released weights; full retraining would require substantially more GPU time.
-- CBSD68 color denoising, super-resolution, MRI, and deblurring remain out of scope for this iteration.
+- CBSD68 color denoising at sigma 25 is in progress as an expansion target. Super-resolution, MRI, and deblurring remain out of scope for this iteration.

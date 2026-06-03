@@ -2,7 +2,7 @@
   "experiments": {
     "denoising_bsd68_gray_sigma_5": {
       "description": "BSD68 grayscale denoising with AWGN sigma=5; paper Table 1.",
-      "weight": 0.34,
+      "weight": 0.25,
       "primary_metric": "psnr_db",
       "metrics": {
         "psnr_db": {
@@ -67,7 +67,7 @@
     },
     "denoising_bsd68_gray_sigma_15": {
       "description": "BSD68 grayscale denoising with AWGN sigma=15; paper Table 1.",
-      "weight": 0.33,
+      "weight": 0.25,
       "primary_metric": "psnr_db",
       "metrics": {
         "psnr_db": {
@@ -132,7 +132,7 @@
     },
     "denoising_bsd68_gray_sigma_25": {
       "description": "BSD68 grayscale denoising with AWGN sigma=25; paper Table 1.",
-      "weight": 0.33,
+      "weight": 0.25,
       "primary_metric": "psnr_db",
       "metrics": {
         "psnr_db": {
@@ -192,6 +192,65 @@
         },
         "noisy_identity": {
           "type": "baseline"
+        }
+      }
+    },
+    "denoising_cbsd68_color_sigma_25": {
+      "description": "CBSD68 color denoising with AWGN sigma=25; paper Table 1.",
+      "weight": 0.25,
+      "primary_metric": "psnr_db",
+      "metrics": {
+        "psnr_db": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Mean peak signal-to-noise ratio between reconstruction and clean target."
+        },
+        "ssim": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Global structural similarity between reconstruction and clean target, included to catch over-smoothed PSNR-only shortcuts."
+        },
+        "mean_absolute_error": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "Mean absolute pixel error, included as a robust complement to squared-error PSNR."
+        },
+        "psnr_gain_db": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Mean PSNR improvement over the noisy input."
+        },
+        "param_count_M": {
+          "higher_is_better": false,
+          "coefficient": -0.1,
+          "description": "Model parameter count in millions, preserving the compact-model constraint in the paper's claim."
+        }
+      },
+      "results": {
+        "bm3d": {
+          "type": "baseline",
+          "psnr_db": 30.38,
+          "param_count_M": 0.0
+        },
+        "prox_drunet": {
+          "type": "baseline",
+          "psnr_db": 30.82,
+          "param_count_M": 32.0
+        },
+        "dncnn": {
+          "type": "baseline",
+          "psnr_db": 30.87,
+          "param_count_M": 32.0
+        },
+        "drunet": {
+          "type": "baseline",
+          "psnr_db": 31.21,
+          "param_count_M": 32.0
+        },
+        "deal": {
+          "type": "proposed",
+          "psnr_db": 30.93,
+          "param_count_M": 1.0
         }
       }
     }
