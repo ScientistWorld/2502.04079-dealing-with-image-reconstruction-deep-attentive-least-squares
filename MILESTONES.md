@@ -17,5 +17,9 @@
 - Audited the inherited package after the milestone reset. The method runner uses the authors' DEAL implementation and iterative least-squares solver, and the evaluator remains method-independent.
 - Found one active completeness issue: `scoring/reference.json` has six Table 1 denoising targets but current artifacts/scores only cover BSD68 grayscale. Added per-image artifact resumption so repeated GPU submissions can finish the missing CBSD68 color targets under preemption.
 
+### [2026-06-03 06:25] - method_runs
+- No new color job artifacts were present after the previous submission marker, so the package remains below verified `core_claim` for the expanded target set.
+- Tightened compute entrypoint skip checks to require complete metadata and expected artifact counts before treating a sigma as finished.
+
 ## Stop Justification
 - Not stopping; an expansion job is being submitted.

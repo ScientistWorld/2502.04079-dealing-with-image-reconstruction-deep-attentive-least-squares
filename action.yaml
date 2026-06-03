@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Resume official DEAL denoising with per-image artifact reuse: skip completed BSD68 grayscale sigmas, continue missing CBSD68 color sigmas, then evaluate all six Table 1 targets."
+notes: "Submit refreshed GPU run: verify completed sigma artifact counts, continue missing CBSD68 color denoising with per-image reuse, then evaluate all six Table 1 targets."
