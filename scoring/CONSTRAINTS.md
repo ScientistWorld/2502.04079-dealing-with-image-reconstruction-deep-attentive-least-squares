@@ -4,4 +4,4 @@ Use the same BSD68 grayscale clean images, noise levels, and deterministic noise
 
 Do not improve scores by using extra training data at evaluation time, by reading clean targets during reconstruction, or by changing the evaluation metric. Improvements should preserve the image reconstruction setting and report model size.
 
-For methods in the DEAL family, solver iteration counts should remain visible in metadata so future agents can assess the quality-effort tradeoff.
+If a method uses an iterative or adaptive inference procedure, include method-independent effort diagnostics in metadata when practical so future agents can audit quality-effort tradeoffs without changing the primary score.
