@@ -28,6 +28,7 @@
 - Reused DEAL artifacts now preserve previously recorded solver iteration diagnostics, and evaluation rejects incomplete metadata record counts. This keeps the constraint diagnostics intact across staged resumes.
 - The staged compute scripts now require both the expected `.npz` count and the expected metadata record count before skipping a sigma, so stale metadata is rebuilt before final scoring.
 - `scripts/baseline.sh` now only generates local baseline artifacts; final strict scoring is deferred until method outputs are complete. This keeps `scripts/reproduce.sh` from failing early on a fresh run because the evaluator intentionally requires all six reference experiments.
+- Continuation audit found no new scheduler artifacts after the staged submission request. The current strict score gap remains the three CBSD68 color DEAL experiments; `action.yaml` is being left on `submit` so the next GPU job can compute the first missing color sigma.
 
 ## Remaining
 
