@@ -10,5 +10,10 @@ set -e
 
 cd /home/user
 
-python method/run_deal_denoising.py "$@"
+if [ "$#" -eq 0 ]; then
+  python method/run_deal_denoising.py --mode gray --output-dir outputs/deal_bsd68
+  python method/run_deal_denoising.py --mode color --output-dir outputs/deal_cbsd68
+else
+  python method/run_deal_denoising.py "$@"
+fi
 bash scripts/evaluate.sh

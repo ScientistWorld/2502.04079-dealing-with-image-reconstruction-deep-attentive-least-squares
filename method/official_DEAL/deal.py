@@ -298,12 +298,13 @@ class DEAL(nn.Module):
                     print('CG Number: ', m, 'CG iterations: ', cg_iters, 'Outer residual: ', res)
                 if (res < eps_out).all():
                     break
+            self.number_of_cgs = m + 1
+            self.last_cg_iter = cg_iters
         
         if path:
             c_ks.append(c_k)
             return torch.clip(c_k, 0, 1) , c_ks
         else: return torch.clip(c_k, 0, 1)
-
 
 
 

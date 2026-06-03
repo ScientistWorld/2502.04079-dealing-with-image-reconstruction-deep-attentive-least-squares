@@ -6,4 +6,4 @@ The paper proposes Deep Attentive Least Squares (DEAL). DEAL defines a quadratic
 2. solves a quadratic reconstruction subproblem with conjugate gradients;
 3. stops when the relative update is small or the iteration budget is reached.
 
-For denoising, the forward operator is the identity, so each update solves `(I + lambda W^T M(x_k)^2 W) x_{k+1} = y`. The implementation uses the authors' official PyTorch DEAL source and pretrained grayscale checkpoint.
+For denoising, the forward operator is the identity, so each update solves `(I + lambda W^T M(x_k)^2 W) x_{k+1} = y`. The implementation uses the authors' official PyTorch DEAL source and pretrained grayscale and color checkpoints.

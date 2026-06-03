@@ -23,6 +23,7 @@ uv pip install --system \
   tqdm==4.67.1 \
   tensorboard==2.12.2 \
   h5py==3.8.0 \
+  pillow==10.4.0 \
   scikit-image==0.20.0 \
   datasets==3.2.0 \
   standard-imghdr==3.13.0
