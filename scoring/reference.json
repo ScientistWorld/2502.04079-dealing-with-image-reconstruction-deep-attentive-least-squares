@@ -9,6 +9,11 @@
           "higher_is_better": true,
           "coefficient": 1.0
         },
+        "psnr_gain_db": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Mean PSNR improvement over the noisy input, included to reward actual denoising rather than preserving already-high-PSNR noisy images."
+        },
         "param_count_M": {
           "higher_is_better": false,
           "coefficient": -0.1
@@ -51,6 +56,11 @@
           "higher_is_better": true,
           "coefficient": 1.0
         },
+        "psnr_gain_db": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Mean PSNR improvement over the noisy input, included to reward actual denoising rather than preserving already-high-PSNR noisy images."
+        },
         "param_count_M": {
           "higher_is_better": false,
           "coefficient": -0.1
@@ -92,6 +102,11 @@
         "psnr_db": {
           "higher_is_better": true,
           "coefficient": 1.0
+        },
+        "psnr_gain_db": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Mean PSNR improvement over the noisy input, included to reward actual denoising rather than preserving already-high-PSNR noisy images."
         },
         "param_count_M": {
           "higher_is_better": false,
