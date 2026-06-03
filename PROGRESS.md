@@ -18,6 +18,7 @@
 - The same artifacts show the method is substantially above the noisy input: PSNR gains were about 3.58, 6.67, and 8.35 dB for sigma 5, 15, and 25.
 - `python validate.py --compare` passes after filtering `scoring/scores.json` to the reference schema. Full local sanity baselines and iteration diagnostics are preserved in `scoring/artifact_metrics.json`.
 - Final milestone is `core_claim_plus`: the reproduction covers three noise-level settings for the core BSD68 denoising claim, not just one minimum setting.
+- Continuation audit on 2026-06-03 verified that the implementation is not a surrogate: it calls the official DEAL model and evaluates only saved artifacts. Repo hygiene was improved by ignoring runtime job and NVIDIA cache directories.
 
 ## Remaining
 
@@ -28,6 +29,7 @@
 
 - The first job's failure was a score-schema issue, not a method failure.
 - No current blocker for the packaged BSD68 denoising gym.
+- The login-node Python environment lacks NumPy, so `scripts/evaluate.sh` is intended to run inside the packaged container or compute job environment. A previous CPU validation job confirmed that path inside the container.
 
 ## Deviations from Paper
 
