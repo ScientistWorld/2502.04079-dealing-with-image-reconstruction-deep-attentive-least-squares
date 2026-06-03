@@ -13,5 +13,9 @@
 - Made the DEAL job entrypoints resumable per sigma so the next submitted job skips completed BSD68 grayscale outputs and computes missing CBSD68 color outputs.
 - Current expanded six-target scoring is not complete until color metadata and regenerated scores are present.
 
+### [2026-06-03 06:10] - method_runs
+- Audited the inherited package after the milestone reset. The method runner uses the authors' DEAL implementation and iterative least-squares solver, and the evaluator remains method-independent.
+- Found one active completeness issue: `scoring/reference.json` has six Table 1 denoising targets but current artifacts/scores only cover BSD68 grayscale. Added per-image artifact resumption so repeated GPU submissions can finish the missing CBSD68 color targets under preemption.
+
 ## Stop Justification
 - Not stopping; an expansion job is being submitted.

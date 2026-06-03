@@ -34,6 +34,24 @@ def psnr(pred: np.ndarray, target: np.ndarray) -> float:
     return 10.0 * math.log10(1.0 / mse)
 
 
+def record_existing_artifact(path: Path, index: int, key: str) -> dict[str, object] | None:
+    try:
+        with np.load(path) as arrays:
+            clean = arrays["clean"].astype(np.float32)
+            noisy = arrays["noisy"].astype(np.float32)
+            reconstruction = arrays["reconstruction"].astype(np.float32)
+    except Exception:
+        path.unlink(missing_ok=True)
+        return None
+
+    return {
+        "index": index,
+        "key": key,
+        "psnr_noisy": psnr(noisy, clean),
+        "psnr_reconstruction": psnr(reconstruction, clean),
+    }
+
+
 def gaussian_kernel(size: int = 5, sigma: float = 1.0) -> torch.Tensor:
     coords = torch.arange(size, dtype=torch.float32) - (size - 1) / 2
     yy, xx = torch.meshgrid(coords, coords, indexing="ij")
@@ -61,6 +79,12 @@ def main() -> None:
                 sigma_dir.mkdir(parents=True, exist_ok=True)
                 records = []
                 for index, key in enumerate(keys):
+                    artifact_path = sigma_dir / f"{index:04d}.npz"
+                    existing_record = record_existing_artifact(artifact_path, index, key)
+                    if existing_record is not None:
+                        records.append(existing_record)
+                        continue
+
                     clean = np.asarray(h5[key], dtype=np.float32)
                     clean_t = torch.from_numpy(clean).unsqueeze(0)
                     noisy_t = torch.clamp(clean_t + torch.randn(clean_t.shape, generator=rng) * (sigma / 255.0), 0.0, 1.0)
@@ -71,7 +95,7 @@ def main() -> None:
                     noisy = noisy_t.squeeze(0).numpy().astype(np.float32)
                     recon = torch.clamp(recon_t, 0.0, 1.0).squeeze(0).numpy().astype(np.float32)
                     np.savez_compressed(
-                        sigma_dir / f"{index:04d}.npz",
+                        artifact_path,
                         clean=clean,
                         noisy=noisy,
                         reconstruction=recon,

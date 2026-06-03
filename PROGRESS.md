@@ -19,11 +19,13 @@
 - Continuation audit on 2026-06-03 verified that the implementation is not a surrogate: it calls the official DEAL model and evaluates only saved artifacts. Repo hygiene was improved by ignoring runtime job and NVIDIA cache directories.
 - Expansion prepared on 2026-06-03: `scoring/reference.json` now covers both grayscale BSD68 and color CBSD68 denoising from Table 1. The new scores require the next GPU job and are not yet claimed.
 - The compute entrypoints now resume per sigma, preserving completed BSD68 grayscale artifacts and running only missing CBSD68 color outputs before regeneration and validation.
+- Continuation audit on 2026-06-03 found the implementation is real DEAL inference rather than a surrogate: the runner uses the official `DEAL` class, learned lambda, and identity-operator `solve_inverse_problem` path. The audit also found the current `scores.json` is incomplete for the expanded six-experiment reference.
+- `method/run_deal_denoising.py` and `baseline/run_baselines.py` now resume existing per-image `.npz` artifacts, so a preempted color sigma can continue from saved reconstructions instead of restarting the sigma.
 
 ## Remaining
 
 - After the pending expansion job, color denoising should move from remaining work into reproduced results if the scores validate.
-- `validate.py` should enforce that every reference experiment is present in `scores.json`; the file is currently bind-mounted read-only in this session, so the next writable turn should add that completeness check if it is still absent.
+- `validate.py` should enforce that every reference experiment is present in `scores.json`; the file is currently bind-mounted read-only in this session, so the next writable turn should add that completeness check if it is still absent. Until then, `eval/evaluate_outputs.py` enforces the missing-experiment gate before writing job scores.
 - Secondary paper tasks still outside this packaged reproduction are super-resolution, MRI reconstruction, and deblurring.
 - Future expansion should add those tasks as separate experiments with task-specific references and outputs.
 

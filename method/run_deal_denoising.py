@@ -53,6 +53,24 @@ def psnr(pred: np.ndarray, target: np.ndarray) -> float:
     return 10.0 * math.log10(1.0 / mse)
 
 
+def record_existing_artifact(path: Path, index: int, key: str) -> dict[str, object] | None:
+    try:
+        with np.load(path) as arrays:
+            clean = arrays["clean"].astype(np.float32)
+            noisy = arrays["noisy"].astype(np.float32)
+            reconstruction = arrays["reconstruction"].astype(np.float32)
+    except Exception:
+        path.unlink(missing_ok=True)
+        return None
+
+    return {
+        "index": index,
+        "key": key,
+        "psnr_noisy": psnr(noisy, clean),
+        "psnr_reconstruction": psnr(reconstruction, clean),
+    }
+
+
 def load_model(weights: Path, device: torch.device, *, color: bool) -> DEAL:
     checkpoint = torch.load(
         weights,
@@ -124,6 +142,17 @@ def main() -> None:
             learned_lambda = float(model.lmbda.item())
 
         for index, (key, clean) in enumerate(images):
+            artifact_path = sigma_dir / f"{index:04d}.npz"
+            existing_record = record_existing_artifact(artifact_path, index, key)
+            if existing_record is not None:
+                records.append(existing_record)
+                print(
+                    f"mode={args.mode} sigma={sigma:g} image={index + 1}/{len(images)} "
+                    f"psnr={existing_record['psnr_reconstruction']:.3f} reused",
+                    flush=True,
+                )
+                continue
+
             np.random.seed(args.seed)
             noise = np.random.normal(0, sigma / 255.0, clean.shape).astype(np.float32)
             noisy = clean + noise
@@ -144,7 +173,7 @@ def main() -> None:
             recon = recon_t.squeeze(0).detach().cpu().numpy().astype(np.float32)
             noisy_clipped = np.clip(noisy, 0.0, 1.0).astype(np.float32)
             np.savez_compressed(
-                sigma_dir / f"{index:04d}.npz",
+                artifact_path,
                 clean=clean,
                 noisy=noisy_clipped,
                 reconstruction=recon,
