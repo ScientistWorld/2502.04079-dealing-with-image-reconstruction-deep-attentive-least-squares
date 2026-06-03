@@ -26,6 +26,7 @@
 - `scripts/run.sh` is now staged for scheduler resilience: each invocation completes at most one missing DEAL sigma and exits successfully until all method sigmas exist; once all six are present, it regenerates scores and runs validation.
 - `method/run_deal_denoising.py` now writes metadata incrementally after every image, and `eval/evaluate_outputs.py` rejects incomplete artifact counts against `metadata["num_images"]`. This makes preempted sigma runs easier to resume without risking partial scores.
 - Reused DEAL artifacts now preserve previously recorded solver iteration diagnostics, and evaluation rejects incomplete metadata record counts. This keeps the constraint diagnostics intact across staged resumes.
+- The staged compute scripts now require both the expected `.npz` count and the expected metadata record count before skipping a sigma, so stale metadata is rebuilt before final scoring.
 
 ## Remaining
 
