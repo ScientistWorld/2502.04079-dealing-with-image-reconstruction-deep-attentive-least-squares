@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Submit staged GPU run with incremental metadata: compute the next missing DEAL sigma with artifact reuse; final staged run will regenerate and validate all six targets."
+notes: "Submit staged GPU run with preserved diagnostics: compute the next missing DEAL sigma with artifact reuse; final staged run validates all six targets."

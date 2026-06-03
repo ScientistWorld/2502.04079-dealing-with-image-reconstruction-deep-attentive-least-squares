@@ -33,5 +33,9 @@
 - Added incremental metadata writes during DEAL denoising so a preempted sigma leaves recoverable progress records alongside saved artifacts.
 - Tightened artifact evaluation to fail on partial metadata/artifact counts instead of producing incomplete scores.
 
+### [2026-06-03 07:25] - method_runs
+- Preserved solver iteration diagnostics when reusing existing DEAL artifacts during staged resumes.
+- Tightened evaluation to reject incomplete metadata records, keeping effort/constraint diagnostics aligned with artifact counts.
+
 ## Stop Justification
 - Not stopping; an expansion job is being submitted.

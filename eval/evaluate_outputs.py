@@ -63,6 +63,11 @@ def evaluate_run(run_dir: Path) -> tuple[str, str, dict[str, float]] | None:
         )
 
     records = metadata.get("artifacts", [])
+    if len(records) != expected_images:
+        raise RuntimeError(
+            f"Incomplete metadata records in {run_dir}: "
+            f"found {len(records)}, expected {expected_images}"
+        )
     outer_iters = [float(item["outer_iterations"]) for item in records if "outer_iterations" in item]
     cg_iters = [float(item["last_cg_iterations"]) for item in records if "last_cg_iterations" in item]
     result = {

@@ -53,7 +53,12 @@ def psnr(pred: np.ndarray, target: np.ndarray) -> float:
     return 10.0 * math.log10(1.0 / mse)
 
 
-def record_existing_artifact(path: Path, index: int, key: str) -> dict[str, object] | None:
+def record_existing_artifact(
+    path: Path,
+    index: int,
+    key: str,
+    previous_record: dict[str, object] | None = None,
+) -> dict[str, object] | None:
     try:
         with np.load(path) as arrays:
             clean = arrays["clean"].astype(np.float32)
@@ -63,12 +68,17 @@ def record_existing_artifact(path: Path, index: int, key: str) -> dict[str, obje
         path.unlink(missing_ok=True)
         return None
 
-    return {
+    record: dict[str, object] = {
         "index": index,
         "key": key,
         "psnr_noisy": psnr(noisy, clean),
         "psnr_reconstruction": psnr(reconstruction, clean),
     }
+    if previous_record:
+        for field in ("outer_iterations", "last_cg_iterations"):
+            if field in previous_record:
+                record[field] = previous_record[field]
+    return record
 
 
 def load_model(weights: Path, device: torch.device, *, color: bool) -> DEAL:
@@ -136,6 +146,17 @@ def main() -> None:
         sigma_dir = out_dir / f"sigma_{sigma:g}"
         sigma_dir.mkdir(parents=True, exist_ok=True)
         metadata_path = sigma_dir / "metadata.json"
+        previous_records: dict[int, dict[str, object]] = {}
+        if metadata_path.exists():
+            try:
+                previous_metadata = json.loads(metadata_path.read_text())
+                previous_records = {
+                    int(record["index"]): record
+                    for record in previous_metadata.get("artifacts", [])
+                    if "index" in record
+                }
+            except Exception:
+                previous_records = {}
         records = []
         sigma_t = torch.tensor([[sigma]], device=device)
         with torch.no_grad():
@@ -157,7 +178,12 @@ def main() -> None:
 
         for index, (key, clean) in enumerate(images):
             artifact_path = sigma_dir / f"{index:04d}.npz"
-            existing_record = record_existing_artifact(artifact_path, index, key)
+            existing_record = record_existing_artifact(
+                artifact_path,
+                index,
+                key,
+                previous_records.get(index),
+            )
             if existing_record is not None:
                 records.append(existing_record)
                 write_metadata()
