@@ -24,6 +24,7 @@
 - `scripts/run.sh` and `scripts/method.sh` now skip a sigma only when both `metadata.json` and the expected number of `.npz` artifacts are present. This prevents stale or partial metadata from hiding missing outputs.
 - `scripts/run.sh` now runs the proposed DEAL artifacts before local baselines so resumed jobs spend scheduler time on missing CBSD68 color outputs first.
 - `scripts/run.sh` is now staged for scheduler resilience: each invocation completes at most one missing DEAL sigma and exits successfully until all method sigmas exist; once all six are present, it regenerates scores and runs validation.
+- `method/run_deal_denoising.py` now writes metadata incrementally after every image, and `eval/evaluate_outputs.py` rejects incomplete artifact counts against `metadata["num_images"]`. This makes preempted sigma runs easier to resume without risking partial scores.
 
 ## Remaining
 

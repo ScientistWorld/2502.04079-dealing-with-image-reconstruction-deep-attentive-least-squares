@@ -29,5 +29,9 @@
 - No new job artifacts or CBSD68 color outputs were present, so the expanded target set remains incomplete.
 - Changed `scripts/run.sh` into a staged scheduler driver: each job computes one missing DEAL sigma and exits cleanly until all method artifacts are present, then the final job evaluates and validates the six-target score file.
 
+### [2026-06-03 07:10] - method_runs
+- Added incremental metadata writes during DEAL denoising so a preempted sigma leaves recoverable progress records alongside saved artifacts.
+- Tightened artifact evaluation to fail on partial metadata/artifact counts instead of producing incomplete scores.
+
 ## Stop Justification
 - Not stopping; an expansion job is being submitted.

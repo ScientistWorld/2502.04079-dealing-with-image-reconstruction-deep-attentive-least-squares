@@ -135,17 +135,32 @@ def main() -> None:
     for sigma in args.sigmas:
         sigma_dir = out_dir / f"sigma_{sigma:g}"
         sigma_dir.mkdir(parents=True, exist_ok=True)
+        metadata_path = sigma_dir / "metadata.json"
         records = []
         sigma_t = torch.tensor([[sigma]], device=device)
         with torch.no_grad():
             model.cal_lambda(sigma_t)
             learned_lambda = float(model.lmbda.item())
 
+        def write_metadata() -> None:
+            metadata = {
+                "method": "deal",
+                "experiment": "denoising_cbsd68_color" if color else "denoising_bsd68_gray",
+                "sigma": sigma,
+                "seed": args.seed,
+                "num_images": len(images),
+                "param_count": param_count,
+                "learned_lambda": learned_lambda,
+                "artifacts": records,
+            }
+            metadata_path.write_text(json.dumps(metadata, indent=2))
+
         for index, (key, clean) in enumerate(images):
             artifact_path = sigma_dir / f"{index:04d}.npz"
             existing_record = record_existing_artifact(artifact_path, index, key)
             if existing_record is not None:
                 records.append(existing_record)
+                write_metadata()
                 print(
                     f"mode={args.mode} sigma={sigma:g} image={index + 1}/{len(images)} "
                     f"psnr={existing_record['psnr_reconstruction']:.3f} reused",
@@ -189,23 +204,14 @@ def main() -> None:
                     "last_cg_iterations": int(model.last_cg_iter),
                 }
             )
+            write_metadata()
             print(
                 f"mode={args.mode} sigma={sigma:g} image={index + 1}/{len(images)} "
                 f"psnr={records[-1]['psnr_reconstruction']:.3f}",
                 flush=True,
             )
 
-        metadata = {
-            "method": "deal",
-            "experiment": "denoising_cbsd68_color" if color else "denoising_bsd68_gray",
-            "sigma": sigma,
-            "seed": args.seed,
-            "num_images": len(images),
-            "param_count": param_count,
-            "learned_lambda": learned_lambda,
-            "artifacts": records,
-        }
-        (sigma_dir / "metadata.json").write_text(json.dumps(metadata, indent=2))
+        write_metadata()
 
 
 if __name__ == "__main__":

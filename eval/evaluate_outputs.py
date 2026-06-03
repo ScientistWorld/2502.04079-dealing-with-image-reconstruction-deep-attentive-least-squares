@@ -55,6 +55,12 @@ def evaluate_run(run_dir: Path) -> tuple[str, str, dict[str, float]] | None:
 
     if not psnr_recon:
         raise RuntimeError(f"No npz artifacts found in {run_dir}")
+    expected_images = int(metadata.get("num_images", len(psnr_recon)))
+    if len(psnr_recon) != expected_images:
+        raise RuntimeError(
+            f"Incomplete artifact set in {run_dir}: "
+            f"found {len(psnr_recon)} npz files, expected {expected_images}"
+        )
 
     records = metadata.get("artifacts", [])
     outer_iters = [float(item["outer_iterations"]) for item in records if "outer_iterations" in item]
