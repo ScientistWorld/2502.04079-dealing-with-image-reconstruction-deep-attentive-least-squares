@@ -21,5 +21,9 @@
 - No new color job artifacts were present after the previous submission marker, so the package remains below verified `core_claim` for the expanded target set.
 - Tightened compute entrypoint skip checks to require complete metadata and expected artifact counts before treating a sigma as finished.
 
+### [2026-06-03 06:40] - method_runs
+- No new scheduler artifacts were present yet; current `scores.json` still contains only the three BSD68 grayscale experiments.
+- Reordered the compute entrypoint so resumed jobs run missing DEAL method outputs before local baselines, prioritizing CBSD68 color completion under scheduler preemption.
+
 ## Stop Justification
 - Not stopping; an expansion job is being submitted.

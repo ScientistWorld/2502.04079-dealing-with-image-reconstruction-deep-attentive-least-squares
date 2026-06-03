@@ -22,6 +22,7 @@
 - Continuation audit on 2026-06-03 found the implementation is real DEAL inference rather than a surrogate: the runner uses the official `DEAL` class, learned lambda, and identity-operator `solve_inverse_problem` path. The audit also found the current `scores.json` is incomplete for the expanded six-experiment reference.
 - `method/run_deal_denoising.py` and `baseline/run_baselines.py` now resume existing per-image `.npz` artifacts, so a preempted color sigma can continue from saved reconstructions instead of restarting the sigma.
 - `scripts/run.sh` and `scripts/method.sh` now skip a sigma only when both `metadata.json` and the expected number of `.npz` artifacts are present. This prevents stale or partial metadata from hiding missing outputs.
+- `scripts/run.sh` now runs the proposed DEAL artifacts before local baselines so resumed jobs spend scheduler time on missing CBSD68 color outputs first.
 
 ## Remaining
 

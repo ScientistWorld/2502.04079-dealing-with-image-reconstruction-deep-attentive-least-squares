@@ -12,8 +12,6 @@ test -e data/downloads/cbsd68/CBSD68.tar.gz
 
 mkdir -p outputs scoring
 
-python baseline/run_baselines.py
-
 metadata_complete() {
   local metadata="$1"
   local sigma_dir
@@ -62,6 +60,8 @@ for sigma in 5 15 25; do
       --sigmas "$sigma"
   fi
 done
+
+python baseline/run_baselines.py
 
 rm -f scoring/scores.json scoring/artifact_metrics.json
 python eval/evaluate_outputs.py
