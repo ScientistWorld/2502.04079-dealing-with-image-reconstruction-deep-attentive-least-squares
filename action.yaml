@@ -1,5 +1,5 @@
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "CPU validation job: regenerate strict DEAL BSD68 scores with all declared artifact metrics, then run validate.py --compare."
+notes: "Final verification passed: strict BSD68 DEAL gym scores regenerate from artifacts and validate cleanly."

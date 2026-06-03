@@ -6,7 +6,7 @@ The workspace entered final verification at `core_claim`. The claimed milestone 
 
 ## Issues Found
 
-- Critical: `scoring/scores.json` is stale relative to the expanded scoring contract. It currently records PSNR and parameter count, but `scoring/reference.json` now also scores SSIM, mean absolute error, and PSNR gain.
+- Critical: `scoring/scores.json` was stale relative to the expanded scoring contract. It recorded PSNR and parameter count, but `scoring/reference.json` also scores SSIM, mean absolute error, and PSNR gain.
 - Minor: method-agnostic documentation contained wording that hinted at the paper's iterative/adaptive approach rather than only the problem and evaluation.
 - Minor: runtime job logs and trajectory files were tracked in git even though they are generated artifacts.
 
@@ -15,13 +15,13 @@ The workspace entered final verification at `core_claim`. The claimed milestone 
 - Updated method-agnostic documentation in `briefing/problem.md`, `briefing/evaluation.md`, and `scoring/EXPERIMENTS.md` to describe the denoising task and score contract without leaking algorithm details.
 - Tightened high-level scoring guidance in `scoring/CONSTRAINTS.md` and `scoring/DIRECTION.md` so future work remains in the same problem space without prescribing the paper's implementation.
 - Removed generated `jobs/` and `trajectory/` artifacts from git tracking while leaving ignored local runtime files intact.
-- Prepared a CPU-only validation job to regenerate `scoring/scores.json` from saved artifacts using the packaged evaluator and then run `python validate.py --compare`.
+- Regenerated `scoring/scores.json` from saved artifacts using the packaged evaluator and confirmed `python validate.py --compare` passes inside the container.
 
 ## Final Judgment
 
-The gym is structurally sound, but final sign-off is pending regeneration of `scoring/scores.json` inside the container so all declared metrics are present.
+The workspace is ready to serve as a research gym for the strict core claim. Improve-mode agents can build on the packaged DEAL reproduction and artifact format, and from-scratch agents can use the method-agnostic BSD68 denoising problem, data, and evaluator without importing method code.
 
 - Milestone: core_claim
-- Ready for gym use: partial
-- Confidence: medium
+- Ready for gym use: yes
+- Confidence: high
 - Key limitation: strict core scoring covers BSD68 grayscale denoising only; color denoising and other inverse problems remain optional extensions.

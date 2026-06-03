@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-03 07:45] - core_claim
+- Final verification confirmed the strict BSD68 grayscale score contract includes PSNR, SSIM, mean absolute error, PSNR gain, and model size.
+- CPU container validation regenerated `scoring/scores.json` from saved artifacts and `python validate.py --compare` passed.
+- Removed generated runtime logs from git tracking and confirmed the gym is ready for `core_claim` use.
+
 ### [2026-06-03 06:35] - core_claim
 - Restored the strict core claim to the verified BSD68 grayscale denoising slice of Table 1 at sigma 5, 15, and 25.
 - `scores.json` contains real DEAL artifact scores for all three reference experiments: 37.807, 31.462, and 28.827 dB, with 0.469M parameters.
