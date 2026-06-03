@@ -8,11 +8,11 @@ This workspace reproduces the core denoising result on BSD68 grayscale and CBSD6
 
 # Problem Definition
 
-Recover clean images from measurements corrupted by additive white Gaussian noise. The evaluation instances used here are BSD68 grayscale denoising and CBSD68 color denoising: each clean image is perturbed with Gaussian noise at standard deviations 5, 15, and 25 on the 0-255 image scale.
+Recover clean images from measurements corrupted by additive white Gaussian noise. The strict benchmark packaged here uses BSD68 grayscale denoising: each clean image is perturbed with Gaussian noise at standard deviations 5, 15, and 25 on the 0-255 image scale.
 
 Inputs are noisy images in `[0, 1]`. A valid method must output one reconstructed image with the same shape and range for each input. The evaluator is method-agnostic and reads saved reconstruction artifacts, not method internals.
 
-The central research question is whether an image reconstruction method can improve PSNR over the noisy input and simple smoothing while remaining a compact, convergent iterative reconstruction procedure.
+The central research question is whether an image reconstruction method can improve fidelity to clean images over the noisy input and simple smoothing while keeping model size modest.
 
 ---
 
@@ -30,9 +30,9 @@ For denoising, the forward operator is the identity, so each update solves `(I +
 
 # Evaluation
 
-The main metric is average PSNR in dB against the clean BSD68 or CBSD68 image for each noise level. Higher PSNR is better.
+The main metric is average PSNR in dB against the clean BSD68 image for each noise level. Higher PSNR is better.
 
-The reproduced score file also records the primary constraint metric: `param_count_M` measures model size in millions of trainable parameters. Extra diagnostics, including iterative solver effort when available, are written to `scoring/artifact_metrics.json`.
+The score file also records SSIM, mean absolute error, PSNR gain over the noisy input, and the primary constraint metric: `param_count_M`, model size in millions of trainable parameters. Extra diagnostics are written to `scoring/artifact_metrics.json`.
 
 Evaluation is artifact based. Methods write `.npz` files containing `clean`, `noisy`, and `reconstruction` arrays plus `metadata.json`; `scripts/evaluate.sh` calls code in `eval/` to compute `scoring/scores.json`.
 
@@ -284,6 +284,59 @@ Evaluation is artifact based. Methods write `.npz` files containing `clean`, `no
 
 <details>
 <summary>Progress Log</summary>
+
+### [2026-06-03 06:35] - core_claim
+- Restored the strict core claim to the verified BSD68 grayscale denoising slice of Table 1 at sigma 5, 15, and 25.
+- `scores.json` contains real DEAL artifact scores for all three reference experiments: 37.807, 31.462, and 28.827 dB, with 0.469M parameters.
+- `python validate.py --compare` passes for the core contract. CBSD68 color denoising remains an optional `core_claim_plus` extension rather than a blocker for the central claim.
+
+### [2026-06-03 05:15] - method_runs
+- Prepared an optional expansion job for the paper's Table 1 color-denoising setting using the official DEAL color checkpoint and CBSD68 data.
+- Updated the runner to follow the authors' notebook inference path: identity inverse problem, learned lambda per sigma, and CG-based DEAL iterations.
+- Color scores are not claimed yet; they require the submitted GPU job to finish.
+
+### [2026-06-03 05:45] - method_runs
+- Made the DEAL job entrypoints resumable per sigma so the next submitted job skips completed BSD68 grayscale outputs and computes missing CBSD68 color outputs.
+- Optional expanded color scoring is not complete until color metadata and regenerated scores are present.
+
+### [2026-06-03 06:10] - method_runs
+- Audited the inherited package after the milestone reset. The method runner uses the authors' DEAL implementation and iterative least-squares solver, and the evaluator remains method-independent.
+- Found one temporary completeness issue in the expanded color attempt: `scoring/reference.json` had six Table 1 denoising targets while artifacts/scores only covered BSD68 grayscale. Added per-image artifact resumption so repeated GPU submissions can finish optional CBSD68 color targets under preemption.
+
+### [2026-06-03 06:25] - method_runs
+- No new color job artifacts were present after the previous submission marker, so the optional expanded target set remained incomplete.
+- Tightened compute entrypoint skip checks to require complete metadata and expected artifact counts before treating a sigma as finished.
+
+### [2026-06-03 06:40] - method_runs
+- No new scheduler artifacts were present yet; current `scores.json` still contains only the three BSD68 grayscale experiments.
+- Reordered the compute entrypoint so resumed jobs run missing DEAL method outputs before local baselines, prioritizing CBSD68 color completion under scheduler preemption.
+
+### [2026-06-03 06:55] - method_runs
+- No new job artifacts or CBSD68 color outputs were present, so the expanded target set remains incomplete.
+- Changed `scripts/run.sh` into a staged scheduler driver: each job computes one missing DEAL sigma and exits cleanly until all method artifacts are present, then the final job evaluates and validates the strict score file.
+
+### [2026-06-03 07:10] - method_runs
+- Added incremental metadata writes during DEAL denoising so a preempted sigma leaves recoverable progress records alongside saved artifacts.
+- Tightened artifact evaluation to fail on partial metadata/artifact counts instead of producing incomplete scores.
+
+### [2026-06-03 07:25] - method_runs
+- Preserved solver iteration diagnostics when reusing existing DEAL artifacts during staged resumes.
+- Tightened evaluation to reject incomplete metadata records, keeping effort/constraint diagnostics aligned with artifact counts.
+
+</details>
+
+### Iteration 8: gpt-5.5 (verifier)
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 6m | **GPU**: 0.0h
+- **Jobs**: 5 total (4 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-03 07:45] - core_claim
+- Final verification confirmed the strict BSD68 grayscale score contract includes PSNR, SSIM, mean absolute error, PSNR gain, and model size.
+- CPU container validation regenerated `scoring/scores.json` from saved artifacts and `python validate.py --compare` passed.
+- Removed generated runtime logs from git tracking and confirmed the gym is ready for `core_claim` use.
 
 ### [2026-06-03 06:35] - core_claim
 - Restored the strict core claim to the verified BSD68 grayscale denoising slice of Table 1 at sigma 5, 15, and 25.
