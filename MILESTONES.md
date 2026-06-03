@@ -4,9 +4,14 @@
 
 ## Progress Log
 
+### [2026-06-03 07:14] - core_claim
+- Final verification restored the strict gym contract to the completed BSD68 grayscale denoising experiments at sigma 5, 15, and 25.
+- Removed the unscored CBSD68 color expansion from `reference.json`, default method execution, and method-agnostic scoring docs.
+- Confirmed the current milestone remains `core_claim`; color denoising is optional future `core_claim_plus` work.
+
 ### [2026-06-03 07:08] - core_claim
 - Kept the validated BSD68 grayscale denoising result as the current milestone.
-- Staged a `core_claim_plus` attempt by adding CBSD68 color denoising at sigma 25 from Table 1 to the strict target set.
+- Attempted to stage a `core_claim_plus` run for CBSD68 color denoising at sigma 25 from Table 1.
 - Updated `scripts/run.sh` to execute the method before evaluation, and kept the milestone at `core_claim` until the submitted GPU job produces complete color artifacts and validated scores.
 
 ### [2026-06-03 07:45] - core_claim

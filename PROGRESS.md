@@ -17,7 +17,7 @@
 - The same artifacts show the method is substantially above the noisy input: PSNR gains were about 3.58, 6.67, and 8.35 dB for sigma 5, 15, and 25.
 - `python validate.py --compare` passes for the restored BSD68 grayscale core contract, with all three reference experiments present in `scoring/scores.json`.
 - Continuation audit on 2026-06-03 verified that the implementation is not a surrogate: it calls the official DEAL model and evaluates only saved artifacts. Repo hygiene was improved by ignoring runtime job and NVIDIA cache directories.
-- A 2026-06-03 expansion attempt prepared CBSD68 color denoising as a possible `core_claim_plus` target, but that optional target was deferred after repeated scheduler handoff failures and no new color artifacts.
+- A 2026-06-03 expansion attempt prepared CBSD68 color denoising as a possible `core_claim_plus` target, but that optional target was deferred after repeated scheduler handoff failures and no validated color artifacts.
 - The compute entrypoints now resume per sigma, preserving completed BSD68 grayscale artifacts and regenerating scores only after all strict core method artifacts are present.
 - Continuation audit on 2026-06-03 found the implementation is real DEAL inference rather than a surrogate: the runner uses the official `DEAL` class, learned lambda, and identity-operator `solve_inverse_problem` path.
 - `method/run_deal_denoising.py` and `baseline/run_baselines.py` now resume existing per-image `.npz` artifacts, so a preempted color sigma can continue from saved reconstructions instead of restarting the sigma.
@@ -37,11 +37,12 @@
 - Repository hygiene cleanup removed generated `jobs/` logs and `trajectory/` traces from git tracking. They remain ignored local runtime artifacts; the benchmark source now relies on scripts, scoring files, and progress notes rather than committed scheduler logs.
 - Another continuation audit found the same external blocker for the optional color expansion: `action.yaml` had been left on `submit`, but no new job directory, no CBSD68 artifacts, and no new scores appeared. Direct scheduler commands are unavailable in the mounted environment, and DEAL color inference is not allowed on the login node.
 - The core score contract was restored to the verified BSD68 grayscale Table 1 denoising experiments. `python validate.py --compare` passes with all three reference experiments scored, so the workspace now reaches `core_claim`; CBSD68 color is tracked as optional `core_claim_plus` work.
-- The evaluator now computes every declared strict metric from saved artifacts, including SSIM, mean absolute error, PSNR gain, and parameter count, without importing from `method/`. A CPU validation job is staged to regenerate `scoring/scores.json` inside the packaged environment because the login-node Python lacks NumPy.
+- The evaluator computes every declared strict metric from saved artifacts, including SSIM, mean absolute error, PSNR gain, and parameter count, without importing from `method/`.
+- Final verification restored all strict scoring and method-agnostic documentation to the three completed BSD68 grayscale experiments so `reference.json`, `scores.json`, `TARGETS.md`, and `EXPERIMENTS.md` agree.
 
 ## Remaining
 
-- CBSD68 color denoising at sigma 25 has been added as the current strict expansion target and is staged for the next GPU job. It only moves the milestone to `core_claim_plus` after complete artifacts and validated scores are produced.
+- CBSD68 color denoising at sigma 25 remains the next natural expansion target. It should only move the milestone to `core_claim_plus` after complete artifacts and validated scores are produced.
 - `validate.py` should enforce that every reference experiment is present in `scores.json`; the file is currently bind-mounted read-only in this session, so the next writable turn should add that completeness check if it is still absent. Until then, `eval/evaluate_outputs.py` enforces the missing-experiment gate before writing job scores, and an external JSON coverage audit confirms the current files match.
 - Secondary paper tasks still outside this packaged reproduction are super-resolution, MRI reconstruction, and deblurring.
 - Future expansion should add those tasks as separate experiments with task-specific references and outputs.
@@ -59,4 +60,4 @@
 
 - The first reproduction uses the authors' released pretrained grayscale model instead of retraining DEAL from scratch. This preserves the paper's algorithm and is appropriate for reproducing the core inference claim within the available budget.
 - Training is not reproduced from scratch. The paper's inference algorithm is reproduced from the authors' released weights; full retraining would require substantially more GPU time.
-- CBSD68 color denoising at sigma 25 is in progress as an expansion target. Super-resolution, MRI, and deblurring remain out of scope for this iteration.
+- CBSD68 color denoising at sigma 25 is an optional expansion target. Super-resolution, MRI, and deblurring remain out of scope for this iteration.

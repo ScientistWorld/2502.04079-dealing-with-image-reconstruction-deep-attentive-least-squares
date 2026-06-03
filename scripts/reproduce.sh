@@ -3,8 +3,7 @@
 #
 # This script runs inside the compute container. It generates local baseline
 # artifacts first, then runs the paper's method on the strict BSD68 grayscale
-# and CBSD68 color denoising targets; strict evaluation happens after artifacts are
-# complete.
+# denoising targets; strict evaluation happens after artifacts are complete.
 #
 # Assumes:
 #   - Container is built (environment/container.sif)
