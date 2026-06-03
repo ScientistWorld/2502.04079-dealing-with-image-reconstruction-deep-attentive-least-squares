@@ -4,4 +4,4 @@
 action: submit
 gpus: 1
 milestone: core_claim
-notes: "Submit staged GPU run with example-compatible action schema; compute the next missing CBSD68 color DEAL sigma with strict artifact/metadata checks, then validate all six targets once present."
+notes: "Submit staged GPU run after audit: implementation/eval are sound, scores still miss CBSD68 color; compute the next missing color sigma with strict artifact/metadata checks."
