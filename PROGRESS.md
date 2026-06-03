@@ -37,6 +37,7 @@
 - Repository hygiene cleanup removed generated `jobs/` logs and `trajectory/` traces from git tracking. They remain ignored local runtime artifacts; the benchmark source now relies on scripts, scoring files, and progress notes rather than committed scheduler logs.
 - Another continuation audit found the same external blocker for the optional color expansion: `action.yaml` had been left on `submit`, but no new job directory, no CBSD68 artifacts, and no new scores appeared. Direct scheduler commands are unavailable in the mounted environment, and DEAL color inference is not allowed on the login node.
 - The core score contract was restored to the verified BSD68 grayscale Table 1 denoising experiments. `python validate.py --compare` passes with all three reference experiments scored, so the workspace now reaches `core_claim`; CBSD68 color is tracked as optional `core_claim_plus` work.
+- The evaluator now computes every declared strict metric from saved artifacts, including SSIM, mean absolute error, PSNR gain, and parameter count, without importing from `method/`. A CPU validation job is staged to regenerate `scoring/scores.json` inside the packaged environment because the login-node Python lacks NumPy.
 
 ## Remaining
 

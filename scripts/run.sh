@@ -1,15 +1,11 @@
 #!/bin/bash
-# Compute job for ResearchGym train/test split scoring.
+# Compute job for the strict DEAL BSD68 grayscale core benchmark.
 
 set -e
 
 cd /home/user
 
-rm -f \
-  scoring/scores_train.json \
-  scoring/scores_test.json \
-  scoring/artifact_metrics_train.json \
-  scoring/artifact_metrics_test.json
+rm -f scoring/scores.json scoring/artifact_metrics.json
 
-bash scripts/evaluate_train.sh
-bash scripts/evaluate_test.sh
+bash scripts/evaluate.sh
+python validate.py --compare

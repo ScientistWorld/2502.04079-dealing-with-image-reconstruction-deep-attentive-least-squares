@@ -9,6 +9,7 @@ import math
 from pathlib import Path
 
 import numpy as np
+from skimage.metrics import structural_similarity
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,6 +35,24 @@ def psnr(pred: np.ndarray, target: np.ndarray) -> float:
     return 10.0 * math.log10(1.0 / mse)
 
 
+def ssim(pred: np.ndarray, target: np.ndarray) -> float:
+    pred_s = np.squeeze(pred).astype(np.float32)
+    target_s = np.squeeze(target).astype(np.float32)
+    if pred_s.ndim == 2:
+        return float(structural_similarity(target_s, pred_s, data_range=1.0))
+    if pred_s.ndim == 3:
+        channel_axis = 0 if pred_s.shape[0] in (1, 3) else -1
+        return float(
+            structural_similarity(
+                target_s,
+                pred_s,
+                data_range=1.0,
+                channel_axis=channel_axis,
+            )
+        )
+    raise ValueError(f"Unsupported image shape for SSIM: {pred.shape}")
+
+
 def evaluate_run(run_dir: Path) -> tuple[str, str, dict[str, float]] | None:
     metadata_path = run_dir / "metadata.json"
     if not metadata_path.exists():
@@ -45,6 +64,8 @@ def evaluate_run(run_dir: Path) -> tuple[str, str, dict[str, float]] | None:
 
     psnr_recon = []
     psnr_noisy = []
+    ssim_recon = []
+    mae_recon = []
     for artifact in sorted(run_dir.glob("*.npz")):
         arrays = np.load(artifact)
         clean = arrays["clean"].astype(np.float32)
@@ -52,6 +73,8 @@ def evaluate_run(run_dir: Path) -> tuple[str, str, dict[str, float]] | None:
         reconstruction = arrays["reconstruction"].astype(np.float32)
         psnr_noisy.append(psnr(noisy, clean))
         psnr_recon.append(psnr(reconstruction, clean))
+        ssim_recon.append(ssim(reconstruction, clean))
+        mae_recon.append(float(np.mean(np.abs(reconstruction - clean))))
 
     if not psnr_recon:
         raise RuntimeError(f"No npz artifacts found in {run_dir}")
@@ -72,6 +95,8 @@ def evaluate_run(run_dir: Path) -> tuple[str, str, dict[str, float]] | None:
     cg_iters = [float(item["last_cg_iterations"]) for item in records if "last_cg_iterations" in item]
     result = {
         "psnr_db": float(np.mean(psnr_recon)),
+        "ssim": float(np.mean(ssim_recon)),
+        "mean_absolute_error": float(np.mean(mae_recon)),
         "noisy_psnr_db": float(np.mean(psnr_noisy)),
         "psnr_gain_db": float(np.mean(psnr_recon) - np.mean(psnr_noisy)),
         "num_images": float(len(psnr_recon)),
