@@ -7,7 +7,23 @@
       "metrics": {
         "psnr_db": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Mean peak signal-to-noise ratio between reconstruction and clean target."
+        },
+        "ssim": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Global structural similarity between reconstruction and clean target, included to catch over-smoothed PSNR-only shortcuts."
+        },
+        "mean_absolute_error": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "Mean absolute pixel error, included as a robust complement to squared-error PSNR."
+        },
+        "output_range_violation": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Average amount by which reconstructed pixel values fall outside the valid [0, 1] image range."
         },
         "psnr_gain_db": {
           "higher_is_better": true,
@@ -16,7 +32,8 @@
         },
         "param_count_M": {
           "higher_is_better": false,
-          "coefficient": -0.1
+          "coefficient": -0.1,
+          "description": "Model parameter count in millions, preserving the compact-model constraint in the paper's claim."
         }
       },
       "results": {
@@ -54,7 +71,23 @@
       "metrics": {
         "psnr_db": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Mean peak signal-to-noise ratio between reconstruction and clean target."
+        },
+        "ssim": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Global structural similarity between reconstruction and clean target, included to catch over-smoothed PSNR-only shortcuts."
+        },
+        "mean_absolute_error": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "Mean absolute pixel error, included as a robust complement to squared-error PSNR."
+        },
+        "output_range_violation": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Average amount by which reconstructed pixel values fall outside the valid [0, 1] image range."
         },
         "psnr_gain_db": {
           "higher_is_better": true,
@@ -63,7 +96,8 @@
         },
         "param_count_M": {
           "higher_is_better": false,
-          "coefficient": -0.1
+          "coefficient": -0.1,
+          "description": "Model parameter count in millions, preserving the compact-model constraint in the paper's claim."
         }
       },
       "results": {
@@ -101,7 +135,23 @@
       "metrics": {
         "psnr_db": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Mean peak signal-to-noise ratio between reconstruction and clean target."
+        },
+        "ssim": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Global structural similarity between reconstruction and clean target, included to catch over-smoothed PSNR-only shortcuts."
+        },
+        "mean_absolute_error": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "Mean absolute pixel error, included as a robust complement to squared-error PSNR."
+        },
+        "output_range_violation": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Average amount by which reconstructed pixel values fall outside the valid [0, 1] image range."
         },
         "psnr_gain_db": {
           "higher_is_better": true,
@@ -110,7 +160,8 @@
         },
         "param_count_M": {
           "higher_is_better": false,
-          "coefficient": -0.1
+          "coefficient": -0.1,
+          "description": "Model parameter count in millions, preserving the compact-model constraint in the paper's claim."
         }
       },
       "results": {

@@ -46,6 +46,31 @@ def psnr(pred: np.ndarray, target: np.ndarray) -> float:
     return 10.0 * math.log10(1.0 / mse)
 
 
+def mean_absolute_error(pred: np.ndarray, target: np.ndarray) -> float:
+    return float(np.mean(np.abs(pred - target)))
+
+
+def global_ssim(pred: np.ndarray, target: np.ndarray) -> float:
+    pred64 = pred.astype(np.float64)
+    target64 = target.astype(np.float64)
+    pred_mean = float(np.mean(pred64))
+    target_mean = float(np.mean(target64))
+    pred_var = float(np.mean((pred64 - pred_mean) ** 2))
+    target_var = float(np.mean((target64 - target_mean) ** 2))
+    covariance = float(np.mean((pred64 - pred_mean) * (target64 - target_mean)))
+    c1 = 0.01**2
+    c2 = 0.03**2
+    numerator = (2.0 * pred_mean * target_mean + c1) * (2.0 * covariance + c2)
+    denominator = (pred_mean**2 + target_mean**2 + c1) * (pred_var + target_var + c2)
+    return float(numerator / denominator)
+
+
+def range_violation(array: np.ndarray) -> float:
+    below = np.maximum(0.0, -array)
+    above = np.maximum(0.0, array - 1.0)
+    return float(np.mean(below + above))
+
+
 def selected_record_positions(records: list[dict[str, Any]]) -> list[tuple[int, int]]:
     selected: list[tuple[int, int]] = []
     for position, record in enumerate(records):
@@ -100,6 +125,9 @@ def evaluate_run(run_dir: Path) -> tuple[str, str, dict[str, float], dict[str, A
 
     psnr_recon = []
     psnr_noisy = []
+    ssim_recon = []
+    mae_recon = []
+    violations = []
     selected_indices = []
     selected_keys = []
     selected_records = []
@@ -110,8 +138,13 @@ def evaluate_run(run_dir: Path) -> tuple[str, str, dict[str, float], dict[str, A
         clean = arrays["clean"].astype(np.float32)
         noisy = arrays["noisy"].astype(np.float32)
         reconstruction = arrays["reconstruction"].astype(np.float32)
+        if not np.all(np.isfinite(reconstruction)):
+            raise RuntimeError(f"Non-finite reconstruction values in {artifact}")
         psnr_noisy.append(psnr(noisy, clean))
         psnr_recon.append(psnr(reconstruction, clean))
+        ssim_recon.append(global_ssim(reconstruction, clean))
+        mae_recon.append(mean_absolute_error(reconstruction, clean))
+        violations.append(range_violation(reconstruction))
         selected_indices.append(index)
         selected_keys.append(str(record.get("key", index)))
         selected_records.append(record)
@@ -128,6 +161,9 @@ def evaluate_run(run_dir: Path) -> tuple[str, str, dict[str, float], dict[str, A
     ]
     result = {
         "psnr_db": float(np.mean(psnr_recon)),
+        "ssim": float(np.mean(ssim_recon)),
+        "mean_absolute_error": float(np.mean(mae_recon)),
+        "output_range_violation": float(np.mean(violations)),
         "noisy_psnr_db": float(np.mean(psnr_noisy)),
         "psnr_gain_db": float(np.mean(psnr_recon) - np.mean(psnr_noisy)),
         "num_images": float(len(psnr_recon)),
