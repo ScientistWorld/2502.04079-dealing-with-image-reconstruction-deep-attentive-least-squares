@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Submit staged GPU run toward core_claim: compute the next missing CBSD68 color DEAL sigma, preserving existing grayscale artifacts and deferring final scoring until all six targets exist."
+notes: "Submit staged GPU run toward core_claim after packaging cleanup: compute the next missing CBSD68 color DEAL sigma, then defer final scoring until all six targets exist."
