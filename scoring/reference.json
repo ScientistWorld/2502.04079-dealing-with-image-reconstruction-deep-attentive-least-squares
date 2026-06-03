@@ -56,6 +56,12 @@
           "type": "proposed",
           "psnr_db": 37.85,
           "param_count_M": 1.0
+        },
+        "gaussian_smoothing": {
+          "type": "baseline"
+        },
+        "noisy_identity": {
+          "type": "baseline"
         }
       }
     },
@@ -115,6 +121,12 @@
           "type": "proposed",
           "psnr_db": 31.61,
           "param_count_M": 1.0
+        },
+        "gaussian_smoothing": {
+          "type": "baseline"
+        },
+        "noisy_identity": {
+          "type": "baseline"
         }
       }
     },
@@ -174,6 +186,12 @@
           "type": "proposed",
           "psnr_db": 29.16,
           "param_count_M": 1.0
+        },
+        "gaussian_smoothing": {
+          "type": "baseline"
+        },
+        "noisy_identity": {
+          "type": "baseline"
         }
       }
     }

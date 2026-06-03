@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Deterministic even/odd BSD68 split; 45 train metrics and 45 test metrics; DEAL train/test PSNR gaps are -0.039, +0.096, +0.210 dB across sigma 5/15/25; saturated range metric kept diagnostic-only."
+notes: "Validation passes; deterministic even/odd BSD68 split; 45 train metrics and 45 test metrics; local artifact baselines declared in reference; saturated range metric kept diagnostic-only."
