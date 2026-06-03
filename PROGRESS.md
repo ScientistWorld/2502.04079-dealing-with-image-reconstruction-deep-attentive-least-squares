@@ -30,6 +30,7 @@
 - `scripts/baseline.sh` now only generates local baseline artifacts; final strict scoring is deferred until method outputs are complete. This keeps `scripts/reproduce.sh` from failing early on a fresh run because the evaluator intentionally requires all six reference experiments.
 - Continuation audit found no new scheduler artifacts after the staged submission request. The current strict score gap remains the three CBSD68 color DEAL experiments; `action.yaml` is being left on `submit` so the next GPU job can compute the first missing color sigma.
 - The current `action.yaml` was trimmed to the fields shown in `examples/end_of_turn.yaml` (`action`, `gpus`, `milestone`, `notes`) in case the scheduler action parser rejects undeclared keys.
+- The staged submit milestone was set to `method_runs` because each job intentionally computes at most one missing DEAL color sigma; `core_claim` should only be claimed after the final stage regenerates complete six-experiment scores and validation passes.
 
 ## Remaining
 

@@ -3,5 +3,5 @@
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: submit
 gpus: 1
-milestone: core_claim
-notes: "Submit staged GPU run after audit: implementation/eval are sound, scores still miss CBSD68 color; compute the next missing color sigma with strict artifact/metadata checks."
+milestone: method_runs
+notes: "Submit staged GPU method run: compute the next missing CBSD68 color DEAL sigma with strict artifact/metadata checks; core_claim will be restored after all six scores validate."
