@@ -1,5 +1,5 @@
-action: done
+action: submit
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Added missing public CBSD68 download command and validated packaging paths."
+notes: "CPU validation job: regenerate strict DEAL BSD68 scores with all declared artifact metrics, then run validate.py --compare."
