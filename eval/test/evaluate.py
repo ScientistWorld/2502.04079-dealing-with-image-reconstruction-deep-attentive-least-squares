@@ -209,10 +209,7 @@ def main() -> None:
             exp_details = details["experiments"].get(experiment)
             if not exp_details:
                 continue
-            if target_methods:
-                allowed_methods = target_methods.get(experiment, set())
-            else:
-                allowed_methods = set(exp_ref.get("results", {}).keys())
+            allowed_methods = target_methods.get(experiment, set()) if target_methods else set()
             allowed_metrics = set(exp_ref.get("metrics", {}).keys())
             for method, result in exp_details["results"].items():
                 if allowed_methods and method not in allowed_methods:

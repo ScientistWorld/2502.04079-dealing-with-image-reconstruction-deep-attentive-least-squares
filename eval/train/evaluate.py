@@ -182,11 +182,8 @@ def main() -> None:
             exp_details = details["experiments"].get(experiment)
             if not exp_details:
                 continue
-            allowed_methods = set(exp_ref.get("results", {}).keys())
             allowed_metrics = set(exp_ref.get("metrics", {}).keys())
             for method, result in exp_details["results"].items():
-                if allowed_methods and method not in allowed_methods:
-                    continue
                 filtered = {
                     key: value
                     for key, value in result.items()
