@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -30,5 +30,10 @@
 - DEAL reproduced the core BSD68 denoising claim with PSNR 37.81, 31.46, and 28.83 dB at sigma 5, 15, and 25, close to the paper's 37.85, 31.61, and 29.16 dB.
 - The method also preserves the compact-model constraint in the scoring contract with 0.469M measured parameters for the released grayscale checkpoint.
 
+### [2026-06-03 05:46] - core_claim_plus
+- Job `998cdc85-f87` re-ran the patched evaluator inside the container and passed `python validate.py --compare`.
+- The validated reproduction covers three BSD68 grayscale denoising settings rather than a single minimum setting.
+- The environment now contains strict scores for the paper comparison and separate artifact diagnostics for local baselines, PSNR gains, and solver iteration counts.
+
 ## Stop Justification
-- Not stopped. A CPU validation job is being submitted to verify the patched evaluator path inside the container.
+- Stopping at `core_claim_plus`: the core DEAL denoising claim is reproduced and validated across all three BSD68 noise levels packaged in this gym. Remaining paper results cover additional tasks and modalities outside the current validated scope.

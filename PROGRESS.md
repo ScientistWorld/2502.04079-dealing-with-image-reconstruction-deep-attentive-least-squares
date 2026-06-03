@@ -9,6 +9,7 @@
 - `eval/evaluate_outputs.py` computes scores only from saved artifacts, writes strict `scoring/scores.json`, and writes extra sanity diagnostics to `scoring/artifact_metrics.json`.
 - `python validate.py` passes before submission.
 - The first GPU job ran DEAL's actual iterative denoising loop on all 68 BSD68 grayscale images at sigma 5, 15, and 25.
+- CPU validation job `998cdc85-f87` passed in the container and confirmed the packaged evaluator, scores, and separation checks.
 
 ## Results
 
@@ -16,16 +17,17 @@
 - The completed DEAL artifacts produced mean PSNR values of 37.81, 31.46, and 28.83 dB for sigma 5, 15, and 25. The paper reports 37.85, 31.61, and 29.16 dB, respectively.
 - The same artifacts show the method is substantially above the noisy input: PSNR gains were about 3.58, 6.67, and 8.35 dB for sigma 5, 15, and 25.
 - `python validate.py --compare` passes after filtering `scoring/scores.json` to the reference schema. Full local sanity baselines and iteration diagnostics are preserved in `scoring/artifact_metrics.json`.
+- Final milestone is `core_claim_plus`: the reproduction covers three noise-level settings for the core BSD68 denoising claim, not just one minimum setting.
 
 ## Remaining
 
-- Re-run the evaluator in the container after the schema fix and validate with `python validate.py --compare`.
-- If the CPU validation job passes, wrap up or expand to secondary tasks such as color denoising, super-resolution, MRI, or deblurring.
+- Secondary paper tasks remain outside this packaged reproduction: color denoising, super-resolution, MRI reconstruction, and deblurring.
+- Future expansion should add those tasks as separate experiments with task-specific references and outputs.
 
 ## Issues
 
-- PyTorch and NumPy are not installed on the login node, so metric regeneration is submitted as a lightweight container job.
 - The first job's failure was a score-schema issue, not a method failure.
+- No current blocker for the packaged BSD68 denoising gym.
 
 ## Deviations from Paper
 
