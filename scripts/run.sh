@@ -45,6 +45,12 @@ for sigma in 5 15 25; do
       --output-dir outputs/deal_bsd68 \
       --weights data/downloads/official_DEAL_assets/trained_models/deal_gray.pth \
       --sigmas "$sigma"
+    if ! metadata_complete "$metadata"; then
+      echo "BSD68 grayscale sigma=${sigma} did not finish cleanly."
+      exit 1
+    fi
+    echo "Completed one missing DEAL sigma; exiting staged run before evaluation."
+    exit 0
   fi
 done
 
@@ -58,6 +64,16 @@ for sigma in 5 15 25; do
       --output-dir outputs/deal_cbsd68 \
       --color-weights data/downloads/official_DEAL_assets/trained_models/deal_color.pth \
       --sigmas "$sigma"
+    if ! metadata_complete "$metadata"; then
+      echo "CBSD68 color sigma=${sigma} did not finish cleanly."
+      exit 1
+    fi
+    if ! metadata_complete "outputs/deal_cbsd68/sigma_5/metadata.json" \
+      || ! metadata_complete "outputs/deal_cbsd68/sigma_15/metadata.json" \
+      || ! metadata_complete "outputs/deal_cbsd68/sigma_25/metadata.json"; then
+      echo "Completed one missing DEAL color sigma; exiting staged run before evaluation."
+      exit 0
+    fi
   fi
 done
 

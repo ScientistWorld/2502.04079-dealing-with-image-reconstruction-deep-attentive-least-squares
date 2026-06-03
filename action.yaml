@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Submit GPU run prioritized for missing DEAL outputs: skip complete grayscale sigmas, compute CBSD68 color first with per-image reuse, then run baselines/evaluate all six targets."
+notes: "Submit staged GPU run: compute the next missing DEAL sigma with artifact reuse; final staged run will regenerate and validate all six targets."

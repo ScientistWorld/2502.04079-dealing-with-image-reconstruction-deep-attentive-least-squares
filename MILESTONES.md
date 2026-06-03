@@ -25,5 +25,9 @@
 - No new scheduler artifacts were present yet; current `scores.json` still contains only the three BSD68 grayscale experiments.
 - Reordered the compute entrypoint so resumed jobs run missing DEAL method outputs before local baselines, prioritizing CBSD68 color completion under scheduler preemption.
 
+### [2026-06-03 06:55] - method_runs
+- No new job artifacts or CBSD68 color outputs were present, so the expanded target set remains incomplete.
+- Changed `scripts/run.sh` into a staged scheduler driver: each job computes one missing DEAL sigma and exits cleanly until all method artifacts are present, then the final job evaluates and validates the six-target score file.
+
 ## Stop Justification
 - Not stopping; an expansion job is being submitted.
