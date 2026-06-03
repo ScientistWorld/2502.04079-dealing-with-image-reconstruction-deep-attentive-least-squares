@@ -27,6 +27,7 @@
 - `method/run_deal_denoising.py` now writes metadata incrementally after every image, and `eval/evaluate_outputs.py` rejects incomplete artifact counts against `metadata["num_images"]`. This makes preempted sigma runs easier to resume without risking partial scores.
 - Reused DEAL artifacts now preserve previously recorded solver iteration diagnostics, and evaluation rejects incomplete metadata record counts. This keeps the constraint diagnostics intact across staged resumes.
 - The staged compute scripts now require both the expected `.npz` count and the expected metadata record count before skipping a sigma, so stale metadata is rebuilt before final scoring.
+- `scripts/baseline.sh` now only generates local baseline artifacts; final strict scoring is deferred until method outputs are complete. This keeps `scripts/reproduce.sh` from failing early on a fresh run because the evaluator intentionally requires all six reference experiments.
 
 ## Remaining
 

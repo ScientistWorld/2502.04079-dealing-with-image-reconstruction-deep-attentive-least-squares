@@ -8,17 +8,16 @@
 # Design it so that anyone following the same output format can run
 # this script to evaluate their results.
 #
-# OUTPUT CONTRACT: This script MUST write scoring/scores.json containing
-# a JSON dict nested by experiment, e.g.:
-#   {"imagenet_classification": {"top1_accuracy": 82.1, "top5_accuracy": 94.8}}
-# Experiment and metric names must match the keys in scoring/reference.json.
-# This file is read by the system for automated comparison.
+# OUTPUT CONTRACT: this script writes scoring/scores.json with experiments
+# and metrics matching scoring/reference.json. Extra diagnostics and local
+# sanity baselines are written to scoring/artifact_metrics.json.
 #
 # Example usage:
-#   ./evaluate.sh <method_and_run_name>                             # evaluate with defaults
-#   ./evaluate.sh <method_and_run_name> checkpoints/epoch_10.pt     # evaluate a specific checkpoint
+#   bash scripts/evaluate.sh
+#   bash scripts/evaluate.sh --outputs outputs --scores scoring/scores.json
 #
-# Called from run.sh after training, or independently.
+# Called from run.sh after method artifacts are complete, or independently
+# when a candidate method has produced all required reference outputs.
 
 set -e
 
