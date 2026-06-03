@@ -98,9 +98,10 @@ def load_color_images(path: Path, max_images: int) -> list[tuple[str, np.ndarray
 
 def main() -> None:
     args = parse_args()
-    device = torch.device("cuda" if args.device == "auto" and torch.cuda.is_available() else args.device)
-    if args.device == "auto" and not torch.cuda.is_available():
-        device = torch.device("cpu")
+    if args.device == "auto":
+        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    else:
+        device = torch.device(args.device)
 
     color = args.mode == "color"
     data_path = ROOT / (args.data_tar if color else args.data)

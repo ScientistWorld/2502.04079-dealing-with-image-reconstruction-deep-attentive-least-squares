@@ -112,6 +112,16 @@ def main() -> None:
                 if filtered:
                     scores["experiments"].setdefault(experiment, {"results": {}})
                     scores["experiments"][experiment]["results"][method] = filtered
+        missing_experiments = sorted(
+            experiment
+            for experiment in reference.get("experiments", {})
+            if experiment not in scores["experiments"]
+        )
+        if missing_experiments:
+            raise RuntimeError(
+                "Missing scored reference experiments: "
+                + ", ".join(missing_experiments)
+            )
     else:
         scores = details
 

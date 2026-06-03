@@ -9,5 +9,9 @@
 - Updated the runner to follow the authors' notebook inference path: identity inverse problem, learned lambda per sigma, and CG-based DEAL iterations.
 - Color scores are not claimed yet; they require the submitted GPU job to finish.
 
+### [2026-06-03 05:45] - method_runs
+- Made the DEAL job entrypoints resumable per sigma so the next submitted job skips completed BSD68 grayscale outputs and computes missing CBSD68 color outputs.
+- Current expanded six-target scoring is not complete until color metadata and regenerated scores are present.
+
 ## Stop Justification
 - Not stopping; an expansion job is being submitted.
