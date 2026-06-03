@@ -30,8 +30,9 @@ try:
 except Exception:
     raise SystemExit(1)
 expected = int(data.get("num_images", 0))
+records = len(data.get("artifacts", []))
 actual = len(list(sigma_dir.glob("*.npz")))
-raise SystemExit(0 if expected > 0 and actual >= expected else 1)
+raise SystemExit(0 if expected > 0 and actual == expected and records == expected else 1)
 PY
 }
 
