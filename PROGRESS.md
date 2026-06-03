@@ -2,36 +2,28 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- The paper has been analyzed and the core BSD68 denoising evaluation has been packaged.
+- The official DEAL implementation is vendored in `method/official_DEAL`.
+- `method/run_deal_denoising.py` loads the official pretrained grayscale checkpoint and runs DEAL's iterative mask plus conjugate-gradient denoising loop.
+- `baseline/run_baselines.py` writes noisy identity and Gaussian smoothing baseline artifacts.
+- `eval/evaluate_outputs.py` computes scores only from saved artifacts and writes `scoring/scores.json`.
+- `python validate.py` passes before submission.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+- Pending compute job. Paper references are in `scoring/reference.json`: DEAL reports 37.85, 31.61, and 29.16 dB on BSD68 grayscale denoising for sigma 5, 15, and 25.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the submitted GPU job to generate baseline and DEAL outputs.
+- Inspect `scoring/scores.json` and compare against Table 1.
+- If the core denoising result is plausible, update milestones to `core_claim`; otherwise diagnose implementation, noise seeding, or data preprocessing mismatches.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- No blocking issue yet. PyTorch is not installed on the login node, so the actual method run is deferred to the compute container.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- The first reproduction uses the authors' released pretrained grayscale model instead of retraining DEAL from scratch. This preserves the paper's algorithm and is appropriate for reproducing the core inference claim within the available budget.
+- The initial scope is BSD68 grayscale denoising only, not color denoising, super-resolution, MRI, or deblurring. Those are natural extensions after the core claim is verified.

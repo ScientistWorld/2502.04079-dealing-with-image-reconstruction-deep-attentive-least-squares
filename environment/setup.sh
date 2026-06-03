@@ -16,4 +16,13 @@
 
 set -e
 
-# uv pip install --system <packages>
+uv pip install --system \
+  torch==2.5.1 \
+  numpy==1.23.5 \
+  matplotlib==3.7.1 \
+  tqdm==4.67.1 \
+  tensorboard==2.12.2 \
+  h5py==3.8.0 \
+  scikit-image==0.20.0 \
+  datasets==3.2.0 \
+  standard-imghdr==3.13.0

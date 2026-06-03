@@ -15,7 +15,10 @@
 
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-06-03 04:16] - none
+- Read the DEAL paper and extracted the denoising core claim and Table 1 reference values.
+- Vendored the official DEAL source under `method/official_DEAL` and moved official checkpoints/data to `data/downloads/official_DEAL_assets`.
+- Added method, baseline, and evaluation scripts; validation passes before the first compute submission.
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Not stopped. A compute job is being submitted to run the actual DEAL method and produce scores.

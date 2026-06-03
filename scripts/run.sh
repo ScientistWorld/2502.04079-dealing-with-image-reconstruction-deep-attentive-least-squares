@@ -1,20 +1,17 @@
 #!/bin/bash
-# Example job script submitted via the end-of-turn YAML block.
-#
-# This runs inside the compute container with:
-#   - Your workspace mounted at /home/user
-#   - GPU(s) available
-#   - No internet access
-#
-# Make sure all data, code, and dependencies are already in the
-# workspace or baked into the container before submitting.
+# Compute job for the DEAL reproduction.
 
 set -e
 
 cd /home/user
 
-# Example: train a model
-python method/train.py --epochs 10 --lr 0.001
+test -e data/downloads/official_DEAL_assets/data/test.h5
+test -e data/downloads/official_DEAL_assets/trained_models/deal_gray.pth
 
-# Example: evaluate
-bash scripts/evaluate.sh checkpoints/best.pt
+rm -rf outputs scoring/scores.json
+mkdir -p outputs scoring
+
+python baseline/run_baselines.py
+python method/run_deal_denoising.py
+python eval/evaluate_outputs.py
+python validate.py --compare

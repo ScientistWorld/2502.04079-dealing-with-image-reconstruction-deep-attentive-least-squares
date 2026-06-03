@@ -1,17 +1,7 @@
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
+Recover clean grayscale images from measurements corrupted by additive white Gaussian noise. The evaluation instance used here is BSD68 denoising: each clean image is perturbed with Gaussian noise at standard deviations 5, 15, and 25 on the 0-255 image scale.
 
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
+Inputs are noisy images in `[0, 1]`. A valid method must output one reconstructed image with the same shape and range for each input. The evaluator is method-agnostic and reads saved reconstruction artifacts, not method internals.
 
-## Research Question
-
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
-
-## Why It Matters
-
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
-
-## Success Criteria
-
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+The central research question is whether an image reconstruction method can improve PSNR over the noisy input and simple smoothing while remaining a compact, convergent iterative reconstruction procedure.

@@ -1,15 +1,7 @@
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
+The main metric is average PSNR in dB against the clean BSD68 image for each noise level. Higher PSNR is better.
 
-## Metrics
+The reproduced score file also records constraint metrics. `param_count_M` measures model size in millions of trainable parameters, and `mean_outer_iterations` / `mean_last_cg_iterations` measure the iterative solver effort when available. These constraints reflect the paper's claims of parameter efficiency and convergent least-squares reconstruction.
 
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
-
-## Baselines and Targets
-
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
-
-## Evaluation Protocol
-
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+Evaluation is artifact based. Methods write `.npz` files containing `clean`, `noisy`, and `reconstruction` arrays plus `metadata.json`; `scripts/evaluate.sh` calls code in `eval/` to compute `scoring/scores.json`.

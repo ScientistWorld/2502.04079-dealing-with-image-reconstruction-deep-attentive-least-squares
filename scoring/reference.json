@@ -1,0 +1,53 @@
+{
+  "experiments": {
+    "denoising_bsd68_gray_sigma_5": {
+      "description": "BSD68 grayscale denoising with AWGN sigma=5; paper Table 1.",
+      "weight": 0.34,
+      "primary_metric": "psnr_db",
+      "metrics": {
+        "psnr_db": {"higher_is_better": true, "coefficient": 1.0},
+        "param_count_M": {"higher_is_better": false, "coefficient": -0.1}
+      },
+      "results": {
+        "bm3d": {"type": "baseline", "psnr_db": 37.54, "param_count_M": 0.0},
+        "safi": {"type": "baseline", "psnr_db": 37.90, "param_count_M": 0.0},
+        "prox_drunet": {"type": "baseline", "psnr_db": 37.97, "param_count_M": 32.0},
+        "drunet": {"type": "baseline", "psnr_db": 38.09, "param_count_M": 32.0},
+        "deal": {"type": "proposed", "psnr_db": 37.85, "param_count_M": 1.0}
+      }
+    },
+    "denoising_bsd68_gray_sigma_15": {
+      "description": "BSD68 grayscale denoising with AWGN sigma=15; paper Table 1.",
+      "weight": 0.33,
+      "primary_metric": "psnr_db",
+      "metrics": {
+        "psnr_db": {"higher_is_better": true, "coefficient": 1.0},
+        "param_count_M": {"higher_is_better": false, "coefficient": -0.1}
+      },
+      "results": {
+        "bm3d": {"type": "baseline", "psnr_db": 31.13, "param_count_M": 0.0},
+        "safi": {"type": "baseline", "psnr_db": 31.56, "param_count_M": 0.0},
+        "prox_drunet": {"type": "baseline", "psnr_db": 31.70, "param_count_M": 32.0},
+        "drunet": {"type": "baseline", "psnr_db": 31.94, "param_count_M": 32.0},
+        "deal": {"type": "proposed", "psnr_db": 31.61, "param_count_M": 1.0}
+      }
+    },
+    "denoising_bsd68_gray_sigma_25": {
+      "description": "BSD68 grayscale denoising with AWGN sigma=25; paper Table 1.",
+      "weight": 0.33,
+      "primary_metric": "psnr_db",
+      "metrics": {
+        "psnr_db": {"higher_is_better": true, "coefficient": 1.0},
+        "param_count_M": {"higher_is_better": false, "coefficient": -0.1},
+        "mean_outer_iterations": {"higher_is_better": false, "coefficient": -0.05}
+      },
+      "results": {
+        "bm3d": {"type": "baseline", "psnr_db": 28.61, "param_count_M": 0.0},
+        "safi": {"type": "baseline", "psnr_db": 29.05, "param_count_M": 0.0},
+        "prox_drunet": {"type": "baseline", "psnr_db": 29.18, "param_count_M": 32.0},
+        "drunet": {"type": "baseline", "psnr_db": 29.48, "param_count_M": 32.0},
+        "deal": {"type": "proposed", "psnr_db": 29.16, "param_count_M": 1.0}
+      }
+    }
+  }
+}

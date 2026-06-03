@@ -1,14 +1,5 @@
 # Overview
 
-- **Paper ID:** <!-- e.g. 1706.03762 -->
-- **Title:** <!-- e.g. Attention Is All You Need -->
-- **Domain:** <!-- e.g. Computer Vision / Object Detection -->
-- **TL;DR:** <!-- One sentence: what this paper does and why it matters -->
+DEALing with Image Reconstruction: Deep Attentive Least Squares introduces an interpretable learned reconstruction method built from iterative quadratic least-squares updates. It combines learned convolutional filters with spatial attention masks, then solves each update by conjugate gradients.
 
-## Short Summary
-
-<!-- 3-5 sentences covering the problem, approach, and main findings -->
-
-## Key Results
-
-<!-- 2-3 bullet points: main findings or numbers in bullet points -->
+This workspace reproduces the core denoising result on BSD68 using the official pretrained DEAL model, compares against simple baselines, and scores PSNR together with model-size and iteration constraints.
