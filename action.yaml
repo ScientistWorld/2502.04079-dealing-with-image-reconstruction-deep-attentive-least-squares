@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Submit staged GPU method run using the previously successful action schema: compute the next missing CBSD68 color DEAL sigma with strict artifact/metadata checks."
+notes: "Continuation audit found method and scripts valid but CBSD68 color outputs still missing; submit staged GPU run for the next missing DEAL color sigma."
