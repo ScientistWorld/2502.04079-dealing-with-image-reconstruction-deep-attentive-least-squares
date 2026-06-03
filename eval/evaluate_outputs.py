@@ -18,6 +18,12 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--outputs", default="outputs")
     parser.add_argument("--scores", default="scoring/scores.json")
+    parser.add_argument("--reference", default="scoring/reference.json")
+    parser.add_argument(
+        "--details",
+        default="scoring/artifact_metrics.json",
+        help="Full artifact-level metrics, including local sanity baselines.",
+    )
     return parser.parse_args()
 
 
@@ -71,22 +77,53 @@ def main() -> None:
     args = parse_args()
     output_root = ROOT / args.outputs
     scores_path = ROOT / args.scores
+    details_path = ROOT / args.details
+    reference_path = ROOT / args.reference
     scores_path.parent.mkdir(parents=True, exist_ok=True)
+    details_path.parent.mkdir(parents=True, exist_ok=True)
 
-    scores: dict[str, dict[str, dict[str, dict[str, float]]]] = {"experiments": {}}
+    details: dict[str, dict[str, dict[str, dict[str, float]]]] = {"experiments": {}}
     for metadata_path in sorted(output_root.glob("**/metadata.json")):
         evaluated = evaluate_run(metadata_path.parent)
         if evaluated is None:
             continue
         experiment, method, result = evaluated
-        scores["experiments"].setdefault(experiment, {"results": {}})
-        scores["experiments"][experiment]["results"][method] = result
+        details["experiments"].setdefault(experiment, {"results": {}})
+        details["experiments"][experiment]["results"][method] = result
 
-    if not scores["experiments"]:
+    if not details["experiments"]:
         raise RuntimeError(f"No metadata.json files found under {output_root}")
 
+    # scores.json is the strict contract consumed by validate.py. Keep local
+    # baselines and debugging metrics in artifact_metrics.json so future agents
+    # can inspect them without breaking the paper-reference schema.
+    if reference_path.exists():
+        reference = json.loads(reference_path.read_text())
+        scores: dict[str, dict[str, dict[str, dict[str, float]]]] = {"experiments": {}}
+        for experiment, exp_ref in reference.get("experiments", {}).items():
+            if experiment not in details["experiments"]:
+                continue
+            allowed_methods = set(exp_ref.get("results", {}).keys())
+            allowed_metrics = set(exp_ref.get("metrics", {}).keys())
+            for method, result in details["experiments"][experiment]["results"].items():
+                if method not in allowed_methods:
+                    continue
+                filtered = {key: value for key, value in result.items() if key in allowed_metrics}
+                if filtered:
+                    scores["experiments"].setdefault(experiment, {"results": {}})
+                    scores["experiments"][experiment]["results"][method] = filtered
+    else:
+        scores = details
+
+    if not scores["experiments"]:
+        raise RuntimeError(
+            "No scored methods matched reference.json. Check method names in metadata."
+        )
+
+    details_path.write_text(json.dumps(details, indent=2) + "\n")
     scores_path.write_text(json.dumps(scores, indent=2) + "\n")
     print(f"Wrote {scores_path}")
+    print(f"Wrote {details_path}")
 
 
 if __name__ == "__main__":

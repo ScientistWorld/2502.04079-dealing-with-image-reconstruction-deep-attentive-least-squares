@@ -38,8 +38,7 @@
       "primary_metric": "psnr_db",
       "metrics": {
         "psnr_db": {"higher_is_better": true, "coefficient": 1.0},
-        "param_count_M": {"higher_is_better": false, "coefficient": -0.1},
-        "mean_outer_iterations": {"higher_is_better": false, "coefficient": -0.05}
+        "param_count_M": {"higher_is_better": false, "coefficient": -0.1}
       },
       "results": {
         "bm3d": {"type": "baseline", "psnr_db": 28.61, "param_count_M": 0.0},

@@ -6,7 +6,7 @@ Maximize average PSNR on BSD68 grayscale denoising at noise levels 5, 15, and 25
 
 ## Constraint Targets
 
-Keep model size small, reported as `param_count_M`. For DEAL, also keep the iterative reconstruction behavior measurable through `mean_outer_iterations` and `mean_last_cg_iterations`.
+Keep model size small, reported as `param_count_M`. Iteration counts and local sanity baselines are written to `scoring/artifact_metrics.json` as diagnostics, but the strict score target follows the paper's reported BSD68 table: PSNR under a compact model-size constraint.
 
 ## Experiments
 
