@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -38,4 +38,7 @@
 - Tightened evaluation to reject incomplete metadata records, keeping effort/constraint diagnostics aligned with artifact counts.
 
 ## Stop Justification
-- Not stopping; an expansion job is being submitted.
+- Blocked after repeated submit handoffs produced no new scheduler job. The
+  package is ready for the staged GPU run, but the missing CBSD68 color
+  artifacts cannot be generated on the login node without violating compute
+  policy.

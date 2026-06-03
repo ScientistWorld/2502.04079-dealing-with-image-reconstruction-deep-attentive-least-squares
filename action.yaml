@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 1
-test: false
-milestone: core_claim
-notes: "Submit staged GPU run toward core_claim after packaging cleanup: compute the next missing CBSD68 color DEAL sigma, then defer final scoring until all six targets exist."
+action: done
+milestone: method_runs
+notes: "Blocked before core_claim: repeated action.yaml submit handoffs produced no new GPU job, direct scheduler commands are unavailable here, and missing CBSD68 color DEAL outputs cannot be generated on the login node."
