@@ -36,4 +36,4 @@
 - The environment now contains strict scores for the paper comparison and separate artifact diagnostics for local baselines, PSNR gains, and solver iteration counts.
 
 ## Stop Justification
-- Stopping at `core_claim_plus`: the core DEAL denoising claim is reproduced and validated across all three BSD68 noise levels packaged in this gym. Remaining paper results cover additional tasks and modalities outside the current validated scope.
+- Completed at milestone `core_claim_plus`.

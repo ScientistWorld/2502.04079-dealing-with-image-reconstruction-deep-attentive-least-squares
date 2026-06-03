@@ -1,0 +1,141 @@
+{
+  "paper": {
+    "arxiv_id": "2502.04079",
+    "title": "DEALing with Image Reconstruction: Deep Attentive Least Squares",
+    "date": "",
+    "topics": [
+      "paper-type-metric-method",
+      "domain-cv",
+      "area-image-restoration",
+      "category-architecture",
+      "method-learned-regularizer",
+      "secondary-domain-cv",
+      "secondary-area-image-restoration",
+      "secondary-category-efficiency",
+      "secondary-method-conjugate-gradient",
+      "selection-category-architecture"
+    ]
+  },
+  "reproduction": {
+    "milestone": "core_claim_plus",
+    "status": "done",
+    "error": null,
+    "scaffold": "codex",
+    "model": "gpt-5.5",
+    "profile": "gpt-5.5-medium",
+    "effort": "medium",
+    "gpu_hours_used": 0.27,
+    "current_iteration_gpu_budget": 30,
+    "current_iteration_gpu_hours_used": 0.27,
+    "total_gpu_hours_used": 0.27,
+    "current_iteration_cpu_hours_used": 0.287,
+    "total_cpu_hours_used": 0.287,
+    "gpu_budget": 30,
+    "duration_sec": 2097.8,
+    "cost_usd": null,
+    "input_tokens": 5309962,
+    "output_tokens": 27998,
+    "cached_input_tokens": 4873856,
+    "cache_creation_tokens": null,
+    "reasoning_tokens": 0,
+    "total_input_tokens": 5309962,
+    "num_turns": 136,
+    "duration_api_ms": null,
+    "num_runs": 1,
+    "iteration_count": 0,
+    "workflow": "standard",
+    "workflow_step": 0,
+    "total_gpu_jobs": 2,
+    "time_breakdown": {
+      "working": 655.9048128128052,
+      "building": 0.07723283767700195,
+      "installing": 234.62786412239075,
+      "waiting": 1086.3632884025574
+    }
+  },
+  "agents": [
+    {
+      "scaffold": "codex",
+      "model": "gpt-5.5",
+      "profile": "gpt-5.5-medium",
+      "effort": "medium",
+      "role": "reproducer",
+      "is_iteration": false,
+      "iteration": 1,
+      "workflow": "standard",
+      "workflow_step": 0,
+      "started_at": 1780459897.9359114,
+      "finished_at": 1780461995.776991,
+      "duration_sec": 2097.8,
+      "blocked_sec": 0.0,
+      "status": "done",
+      "error": null,
+      "milestone": "core_claim_plus",
+      "gpu_budget": 30,
+      "gpu_hours_used": 0.27,
+      "total_gpu_hours_used": 0.27,
+      "cpu_hours_used": 0.287,
+      "time_breakdown": {
+        "working": 655.9048128128052,
+        "building": 0.07723283767700195,
+        "installing": 234.62786412239075,
+        "waiting": 1086.3632884025574
+      },
+      "cost_usd": null,
+      "input_tokens": 5309962,
+      "output_tokens": 27998,
+      "cached_input_tokens": 4873856,
+      "cache_creation_tokens": null,
+      "reasoning_tokens": 0,
+      "total_input_tokens": 5309962,
+      "num_turns": 136,
+      "duration_api_ms": null,
+      "tool_uses": {
+        "shell": 103,
+        "file_edit": 33
+      },
+      "gpu_jobs": [
+        {
+          "run_id": "998cdc85-f87",
+          "command": "bash /home/user/scripts/run.sh",
+          "num_gpus": 0,
+          "num_cpus": 1,
+          "resource": "gpu-cpu",
+          "hive_job_id": "c9f16c28",
+          "status": "completed",
+          "returncode": 0,
+          "duration_sec": 60.1,
+          "submitted_at": 1780461811.0942178,
+          "started_at": 1780461819.3057237,
+          "completed_at": 1780461879.3725164
+        },
+        {
+          "run_id": "e2565fa5-61c",
+          "command": "bash /home/user/scripts/run.sh",
+          "num_gpus": 1,
+          "num_cpus": 1,
+          "resource": "ailab-2",
+          "hive_job_id": "f8da7237",
+          "status": "failed",
+          "returncode": 1,
+          "duration_sec": 972.5,
+          "submitted_at": 1780460499.405728,
+          "started_at": 1780460546.4372957,
+          "completed_at": 1780461518.922549
+        }
+      ],
+      "progress_log": "### [2026-06-03 04:16] - none\n- Read the DEAL paper and extracted the denoising core claim and Table 1 reference values.\n- Vendored the official DEAL source under `method/official_DEAL` and moved official checkpoints/data to `data/downloads/official_DEAL_assets`.\n- Added method, baseline, and evaluation scripts; validation passes before the first compute submission.\n\n### [2026-06-03 05:08] - method_runs\n- Job `e2565fa5-61c` ran the actual DEAL denoising method end to end on BSD68 grayscale at sigma 5, 15, and 25.\n- The method artifacts are numerically plausible versus Table 1, but the job failed at final validation because the score file contained undeclared diagnostic metrics and local sanity baselines.\n- Updated the evaluator to keep strict scores separate from diagnostic artifact metrics and submitted a CPU validation job.\n\n### [2026-06-03 05:18] - core_claim\n- Regenerated strict scores from the completed DEAL artifacts and validated them against `reference.json`.\n- DEAL reproduced the core BSD68 denoising claim with PSNR 37.81, 31.46, and 28.83 dB at sigma 5, 15, and 25, close to the paper's 37.85, 31.61, and 29.16 dB.\n- The method also preserves the compact-model constraint in the scoring contract with 0.469M measured parameters for the released grayscale checkpoint.\n\n### [2026-06-03 05:46] - core_claim_plus\n- Job `998cdc85-f87` re-ran the patched evaluator inside the container and passed `python validate.py --compare`.\n- The validated reproduction covers three BSD68 grayscale denoising settings rather than a single minimum setting.\n- The environment now contains strict scores for the paper comparison and separate artifact diagnostics for local baselines, PSNR gains, and solver iteration counts."
+    }
+  ],
+  "components": {
+    "has_container": true,
+    "has_method_code": true,
+    "has_evaluation": true,
+    "has_download_script": true,
+    "has_reproduce_script": true,
+    "has_method_script": true,
+    "has_baseline": true,
+    "has_reference": true,
+    "has_data": true
+  }
+}

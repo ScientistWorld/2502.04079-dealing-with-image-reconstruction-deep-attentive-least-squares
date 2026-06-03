@@ -27,8 +27,6 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: submit
-gpus: 0
-test: true
-milestone: core_claim
-notes: "CPU validation job: reuse completed DEAL artifacts, regenerate strict scores plus artifact diagnostics, and run validate.py --compare inside the container."
+action: done
+milestone: core_claim_plus
+notes: "Validated DEAL BSD68 grayscale denoising reproduction across sigma 5, 15, and 25. scores.json passes validate.py --compare; artifact_metrics.json preserves sanity baselines and diagnostics."
