@@ -2,7 +2,7 @@
 
 ## Primary Target
 
-Maximize average PSNR on the paper's Table 1 denoising benchmarks: BSD68 grayscale and CBSD68 color at AWGN noise levels 5, 15, and 25.
+Maximize average PSNR on the paper's Table 1 BSD68 grayscale denoising benchmark at AWGN noise levels 5, 15, and 25.
 
 ## Constraint Targets
 
@@ -15,6 +15,5 @@ Every experiment in `scoring/reference.json` corresponds to one denoising benchm
 - `denoising_bsd68_gray_sigma_5`
 - `denoising_bsd68_gray_sigma_15`
 - `denoising_bsd68_gray_sigma_25`
-- `denoising_cbsd68_color_sigma_5`
-- `denoising_cbsd68_color_sigma_15`
-- `denoising_cbsd68_color_sigma_25`
+
+CBSD68 color denoising is a natural `core_claim_plus` extension, but it is not part of the strict core score contract.

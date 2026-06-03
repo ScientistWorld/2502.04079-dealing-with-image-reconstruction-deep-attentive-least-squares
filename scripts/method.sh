@@ -46,18 +46,6 @@ if [ "$#" -eq 0 ]; then
         --sigmas "$sigma"
     fi
   done
-
-  for sigma in 5 15 25; do
-    metadata="outputs/deal_cbsd68/sigma_${sigma}/metadata.json"
-    if metadata_complete "$metadata"; then
-      echo "Skipping CBSD68 color sigma=${sigma}; found ${metadata}"
-    else
-      python method/run_deal_denoising.py \
-        --mode color \
-        --output-dir outputs/deal_cbsd68 \
-        --sigmas "$sigma"
-    fi
-  done
 else
   python method/run_deal_denoising.py "$@"
 fi

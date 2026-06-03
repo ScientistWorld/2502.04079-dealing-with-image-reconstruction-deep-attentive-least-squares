@@ -9,8 +9,8 @@
 #
 # Update the storage estimate below as you add downloads.
 #
-# Estimated total download size: 0.11 GB
-# Estimated disk usage after extraction: 0.11 GB
+# Estimated total download size: 0.07 GB
+# Estimated disk usage after extraction: 0.07 GB
 
 set -e
 
@@ -25,10 +25,4 @@ if [ ! -e data/downloads/official_DEAL_assets ]; then
   cp -a "$tmp_dir/DEAL/trained_models" data/downloads/official_DEAL_assets/
   cp -a "$tmp_dir/DEAL/data" data/downloads/official_DEAL_assets/
   rm -rf "$tmp_dir"
-fi
-
-mkdir -p data/downloads/cbsd68
-if [ ! -e data/downloads/cbsd68/CBSD68.tar.gz ]; then
-  curl -L https://huggingface.co/datasets/deepinv/CBSD68/resolve/main/CBSD68.tar.gz \
-    -o data/downloads/cbsd68/CBSD68.tar.gz
 fi

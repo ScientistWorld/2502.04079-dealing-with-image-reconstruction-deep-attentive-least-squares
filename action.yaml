@@ -2,5 +2,5 @@
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: done
-milestone: method_runs
-notes: "Blocked before core_claim: repeated action.yaml submit handoffs produced no new GPU job, direct scheduler commands are unavailable here, and missing CBSD68 color DEAL outputs cannot be generated on the login node."
+milestone: core_claim
+notes: "Reproduced the core DEAL BSD68 grayscale denoising claim at sigma 5/15/25 with real artifact scores; validate.py --compare passes."

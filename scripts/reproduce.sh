@@ -2,8 +2,9 @@
 # Reproduce the paper's results end-to-end.
 #
 # This script runs inside the compute container. It generates local baseline
-# artifacts first, then runs the paper's method; strict evaluation happens
-# after the method artifacts are complete.
+# artifacts first, then runs the paper's method on the core BSD68 grayscale
+# denoising targets; strict evaluation happens after the method artifacts are
+# complete.
 #
 # Assumes:
 #   - Container is built (environment/container.sif)
