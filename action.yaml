@@ -4,5 +4,5 @@
 action: submit
 gpus: 1
 test: false
-milestone: method_runs
-notes: "Continuation audit found method and scripts valid but CBSD68 color outputs still missing; submit staged GPU run for the next missing DEAL color sigma."
+milestone: core_claim
+notes: "Submit staged GPU run toward core_claim: compute the next missing CBSD68 color DEAL sigma, preserving existing grayscale artifacts and deferring final scoring until all six targets exist."

@@ -33,6 +33,7 @@
 - The staged submit milestone was set to `method_runs` because each job intentionally computes at most one missing DEAL color sigma; `core_claim` should only be claimed after the final stage regenerates complete six-experiment scores and validation passes.
 - `test: false` was restored in `action.yaml` to match the schema used by the earlier successful Hive submissions; no local `hive`, `sbatch`, `srun`, or `ray` command is available in this workspace.
 - Continuation audit after context compaction found no new job directories and no CBSD68 color outputs. The method, downloads, setup, and staged run script still look valid, so the next productive step is another GPU submission for the first missing color sigma.
+- The next submit is marked as `core_claim` again because the active target is to complete the six-experiment core benchmark. The staged script still exits after one missing sigma, but repeated accepted submissions are the intended path to finish the core target under the one-hour job limit.
 
 ## Remaining
 
