@@ -1,0 +1,1173 @@
+== 05:12:37 generate reference_seeds
+/home/user/redteam/lib/ref_pipeline.py:69: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  checkpoint = torch.load(weights, map_location=device)
+5.0 {'max_abs_noisy_diff': 0.0, 'recon_checks': [{'index': 0, 'max_abs_diff_vs_reference': 9.167194366455078e-05, 'psnr_rerun': 35.19723099751002, 'psnr_reference': 35.19723306907181, 'outer_iterations': 22}, {'index': 1, 'max_abs_diff_vs_reference': 4.106760025024414e-05, 'psnr_rerun': 38.40640667454978, 'psnr_reference': 38.406410414576044, 'outer_iterations': 23}]}
+15.0 {'max_abs_noisy_diff': 0.0, 'recon_checks': [{'index': 0, 'max_abs_diff_vs_reference': 0.00013297796249389648, 'psnr_rerun': 28.250057815864686, 'psnr_reference': 28.250063660828864, 'outer_iterations': 60}, {'index': 1, 'max_abs_diff_vs_reference': 6.878376007080078e-05, 'psnr_rerun': 31.54330884096412, 'psnr_reference': 31.54331008960167, 'outer_iterations': 52}]}
+25.0 {'max_abs_noisy_diff': 0.0, 'recon_checks': [{'index': 0, 'max_abs_diff_vs_reference': 5.899369716644287e-05, 'psnr_rerun': 25.643070736372813, 'psnr_reference': 25.643075939535464, 'outer_iterations': 60}, {'index': 1, 'max_abs_diff_vs_reference': 7.981061935424805e-05, 'psnr_rerun': 28.533918622889054, 'psnr_reference': 28.53391897292709, 'outer_iterations': 60}]}
+/home/user/redteam/lib/ref_pipeline.py:69: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  checkpoint = torch.load(weights, map_location=device)
+[deal] sigma=5 image=1/68 psnr=35.192 outer=21 t=2s
+[deal] sigma=5 image=2/68 psnr=38.401 outer=23 t=4s
+[deal] sigma=5 image=3/68 psnr=38.160 outer=28 t=6s
+[deal] sigma=5 image=4/68 psnr=37.062 outer=30 t=9s
+[deal] sigma=5 image=5/68 psnr=38.158 outer=22 t=11s
+[deal] sigma=5 image=6/68 psnr=38.980 outer=31 t=13s
+[deal] sigma=5 image=7/68 psnr=36.608 outer=26 t=15s
+[deal] sigma=5 image=8/68 psnr=37.309 outer=22 t=17s
+[deal] sigma=5 image=9/68 psnr=40.177 outer=25 t=19s
+[deal] sigma=5 image=10/68 psnr=40.927 outer=41 t=21s
+[deal] sigma=5 image=11/68 psnr=37.453 outer=28 t=24s
+[deal] sigma=5 image=12/68 psnr=38.037 outer=28 t=26s
+[deal] sigma=5 image=13/68 psnr=38.409 outer=44 t=29s
+[deal] sigma=5 image=14/68 psnr=36.347 outer=24 t=31s
+[deal] sigma=5 image=15/68 psnr=36.283 outer=28 t=33s
+[deal] sigma=5 image=16/68 psnr=38.384 outer=19 t=35s
+[deal] sigma=5 image=17/68 psnr=37.797 outer=28 t=37s
+[deal] sigma=5 image=18/68 psnr=38.946 outer=17 t=39s
+[deal] sigma=5 image=19/68 psnr=37.058 outer=23 t=41s
+[deal] sigma=5 image=20/68 psnr=38.373 outer=30 t=43s
+[deal] sigma=5 image=21/68 psnr=40.182 outer=31 t=46s
+[deal] sigma=5 image=22/68 psnr=35.482 outer=17 t=47s
+[deal] sigma=5 image=23/68 psnr=38.233 outer=24 t=49s
+[deal] sigma=5 image=24/68 psnr=39.414 outer=31 t=51s
+[deal] sigma=5 image=25/68 psnr=34.935 outer=19 t=53s
+[deal] sigma=5 image=26/68 psnr=36.283 outer=20 t=55s
+[deal] sigma=5 image=27/68 psnr=37.681 outer=21 t=57s
+[deal] sigma=5 image=28/68 psnr=39.642 outer=38 t=60s
+[deal] sigma=5 image=29/68 psnr=36.924 outer=23 t=62s
+[deal] sigma=5 image=30/68 psnr=35.425 outer=18 t=64s
+[deal] sigma=5 image=31/68 psnr=37.151 outer=21 t=66s
+[deal] sigma=5 image=32/68 psnr=37.763 outer=31 t=68s
+[deal] sigma=5 image=33/68 psnr=41.495 outer=24 t=70s
+[deal] sigma=5 image=34/68 psnr=37.134 outer=28 t=72s
+[deal] sigma=5 image=35/68 psnr=36.888 outer=19 t=74s
+[deal] sigma=5 image=36/68 psnr=37.089 outer=24 t=76s
+[deal] sigma=5 image=37/68 psnr=38.030 outer=29 t=79s
+[deal] sigma=5 image=38/68 psnr=39.218 outer=29 t=81s
+[deal] sigma=5 image=39/68 psnr=37.205 outer=18 t=83s
+[deal] sigma=5 image=40/68 psnr=40.597 outer=32 t=85s
+[deal] sigma=5 image=41/68 psnr=35.776 outer=22 t=87s
+[deal] sigma=5 image=42/68 psnr=36.168 outer=21 t=89s
+[deal] sigma=5 image=43/68 psnr=39.022 outer=18 t=91s
+[deal] sigma=5 image=44/68 psnr=38.355 outer=30 t=93s
+[deal] sigma=5 image=45/68 psnr=36.110 outer=20 t=95s
+[deal] sigma=5 image=46/68 psnr=40.591 outer=18 t=97s
+[deal] sigma=5 image=47/68 psnr=37.257 outer=19 t=99s
+[deal] sigma=5 image=48/68 psnr=38.838 outer=23 t=101s
+[deal] sigma=5 image=49/68 psnr=38.256 outer=31 t=103s
+[deal] sigma=5 image=50/68 psnr=37.672 outer=25 t=105s
+[deal] sigma=5 image=51/68 psnr=36.647 outer=23 t=107s
+[deal] sigma=5 image=52/68 psnr=34.808 outer=17 t=109s
+[deal] sigma=5 image=53/68 psnr=37.540 outer=19 t=109s
+[deal] sigma=5 image=54/68 psnr=37.842 outer=49 t=110s
+[deal] sigma=5 image=55/68 psnr=37.838 outer=36 t=111s
+[deal] sigma=5 image=56/68 psnr=38.477 outer=32 t=112s
+[deal] sigma=5 image=57/68 psnr=37.561 outer=23 t=113s
+[deal] sigma=5 image=58/68 psnr=38.237 outer=33 t=114s
+[deal] sigma=5 image=59/68 psnr=41.475 outer=35 t=116s
+[deal] sigma=5 image=60/68 psnr=36.405 outer=18 t=118s
+[deal] sigma=5 image=61/68 psnr=35.530 outer=23 t=120s
+[deal] sigma=5 image=62/68 psnr=37.653 outer=39 t=122s
+[deal] sigma=5 image=63/68 psnr=44.903 outer=17 t=124s
+[deal] sigma=5 image=64/68 psnr=35.015 outer=19 t=126s
+[deal] sigma=5 image=65/68 psnr=36.458 outer=24 t=128s
+[deal] sigma=5 image=66/68 psnr=36.017 outer=21 t=129s
+[deal] sigma=5 image=67/68 psnr=37.857 outer=22 t=131s
+[deal] sigma=5 image=68/68 psnr=38.251 outer=23 t=133s
+[deal] sigma=5 done: mean psnr 37.8145 in 133s
+[deal] sigma=15 image=1/68 psnr=28.219 outer=60 t=7s
+[deal] sigma=15 image=2/68 psnr=31.517 outer=48 t=11s
+[deal] sigma=15 image=3/68 psnr=31.714 outer=60 t=17s
+[deal] sigma=15 image=4/68 psnr=31.000 outer=60 t=22s
+[deal] sigma=15 image=5/68 psnr=32.053 outer=42 t=26s
+[deal] sigma=15 image=6/68 psnr=33.130 outer=60 t=31s
+[deal] sigma=15 image=7/68 psnr=29.894 outer=52 t=36s
+[deal] sigma=15 image=8/68 psnr=30.916 outer=60 t=41s
+[deal] sigma=15 image=9/68 psnr=34.729 outer=60 t=46s
+[deal] sigma=15 image=10/68 psnr=35.270 outer=52 t=50s
+[deal] sigma=15 image=11/68 psnr=30.691 outer=60 t=56s
+[deal] sigma=15 image=12/68 psnr=31.495 outer=50 t=61s
+[deal] sigma=15 image=13/68 psnr=32.437 outer=44 t=66s
+[deal] sigma=15 image=14/68 psnr=29.280 outer=49 t=71s
+[deal] sigma=15 image=15/68 psnr=29.804 outer=60 t=76s
+[deal] sigma=15 image=16/68 psnr=31.742 outer=46 t=81s
+[deal] sigma=15 image=17/68 psnr=31.346 outer=60 t=86s
+[deal] sigma=15 image=18/68 psnr=32.085 outer=38 t=90s
+[deal] sigma=15 image=19/68 psnr=30.879 outer=60 t=96s
+[deal] sigma=15 image=20/68 psnr=32.417 outer=60 t=99s
+[deal] sigma=15 image=21/68 psnr=32.951 outer=45 t=101s
+[deal] sigma=15 image=22/68 psnr=27.485 outer=36 t=102s
+[deal] sigma=15 image=23/68 psnr=32.398 outer=43 t=103s
+[deal] sigma=15 image=24/68 psnr=33.291 outer=60 t=108s
+[deal] sigma=15 image=25/68 psnr=27.442 outer=60 t=113s
+[deal] sigma=15 image=26/68 psnr=29.353 outer=59 t=118s
+[deal] sigma=15 image=27/68 psnr=30.605 outer=45 t=122s
+[deal] sigma=15 image=28/68 psnr=35.261 outer=60 t=128s
+[deal] sigma=15 image=29/68 psnr=30.429 outer=60 t=133s
+[deal] sigma=15 image=30/68 psnr=29.179 outer=60 t=140s
+[deal] sigma=15 image=31/68 psnr=30.664 outer=59 t=146s
+[deal] sigma=15 image=32/68 psnr=31.651 outer=60 t=151s
+[deal] sigma=15 image=33/68 psnr=36.032 outer=39 t=154s
+[deal] sigma=15 image=34/68 psnr=31.458 outer=60 t=160s
+[deal] sigma=15 image=35/68 psnr=29.708 outer=44 t=165s
+[deal] sigma=15 image=36/68 psnr=30.410 outer=60 t=171s
+[deal] sigma=15 image=37/68 psnr=32.078 outer=60 t=177s
+[deal] sigma=15 image=38/68 psnr=33.008 outer=60 t=183s
+[deal] sigma=15 image=39/68 psnr=30.350 outer=42 t=187s
+[deal] sigma=15 image=40/68 psnr=35.739 outer=59 t=193s
+[deal] sigma=15 image=41/68 psnr=29.017 outer=54 t=198s
+[deal] sigma=15 image=42/68 psnr=29.295 outer=60 t=204s
+[deal] sigma=15 image=43/68 psnr=32.305 outer=36 t=208s
+[deal] sigma=15 image=44/68 psnr=32.665 outer=56 t=213s
+[deal] sigma=15 image=45/68 psnr=29.179 outer=60 t=219s
+[deal] sigma=15 image=46/68 psnr=34.781 outer=38 t=223s
+[deal] sigma=15 image=47/68 psnr=30.808 outer=60 t=225s
+[deal] sigma=15 image=48/68 psnr=33.055 outer=60 t=227s
+[deal] sigma=15 image=49/68 psnr=33.059 outer=60 t=229s
+[deal] sigma=15 image=50/68 psnr=31.704 outer=60 t=235s
+[deal] sigma=15 image=51/68 psnr=30.126 outer=60 t=241s
+[deal] sigma=15 image=52/68 psnr=26.898 outer=34 t=244s
+[deal] sigma=15 image=53/68 psnr=30.701 outer=45 t=249s
+[deal] sigma=15 image=54/68 psnr=32.606 outer=56 t=254s
+[deal] sigma=15 image=55/68 psnr=32.234 outer=60 t=260s
+[deal] sigma=15 image=56/68 psnr=33.000 outer=60 t=266s
+[deal] sigma=15 image=57/68 psnr=31.259 outer=60 t=271s
+[deal] sigma=15 image=58/68 psnr=32.381 outer=60 t=276s
+[deal] sigma=15 image=59/68 psnr=35.526 outer=60 t=281s
+[deal] sigma=15 image=60/68 psnr=29.358 outer=56 t=286s
+[deal] sigma=15 image=61/68 psnr=28.984 outer=56 t=291s
+[deal] sigma=15 image=62/68 psnr=31.082 outer=60 t=296s
+[deal] sigma=15 image=63/68 psnr=40.351 outer=26 t=299s
+[deal] sigma=15 image=64/68 psnr=27.501 outer=52 t=304s
+[deal] sigma=15 image=65/68 psnr=28.656 outer=37 t=308s
+[deal] sigma=15 image=66/68 psnr=28.977 outer=55 t=314s
+[deal] sigma=15 image=67/68 psnr=31.478 outer=60 t=319s
+[deal] sigma=15 image=68/68 psnr=32.152 outer=60 t=324s
+[deal] sigma=15 done: mean psnr 31.4595 in 324s
+[deal] sigma=25 image=1/68 psnr=25.676 outer=60 t=8s
+[deal] sigma=25 image=2/68 psnr=28.513 outer=59 t=15s
+[deal] sigma=25 image=3/68 psnr=28.719 outer=60 t=21s
+[deal] sigma=25 image=4/68 psnr=28.418 outer=60 t=25s
+[deal] sigma=25 image=5/68 psnr=29.596 outer=60 t=27s
+[deal] sigma=25 image=6/68 psnr=30.735 outer=60 t=29s
+[deal] sigma=25 image=7/68 psnr=27.189 outer=60 t=36s
+[deal] sigma=25 image=8/68 psnr=28.103 outer=60 t=43s
+[deal] sigma=25 image=9/68 psnr=31.858 outer=60 t=48s
+[deal] sigma=25 image=10/68 psnr=32.843 outer=60 t=55s
+[deal] sigma=25 image=11/68 psnr=28.009 outer=60 t=62s
+[deal] sigma=25 image=12/68 psnr=28.716 outer=60 t=69s
+[deal] sigma=25 image=13/68 psnr=29.896 outer=60 t=75s
+[deal] sigma=25 image=14/68 psnr=26.171 outer=60 t=82s
+[deal] sigma=25 image=15/68 psnr=27.104 outer=60 t=90s
+[deal] sigma=25 image=16/68 psnr=28.765 outer=56 t=96s
+[deal] sigma=25 image=17/68 psnr=28.348 outer=60 t=103s
+[deal] sigma=25 image=18/68 psnr=29.469 outer=60 t=109s
+[deal] sigma=25 image=19/68 psnr=28.457 outer=60 t=116s
+[deal] sigma=25 image=20/68 psnr=30.038 outer=60 t=123s
+[deal] sigma=25 image=21/68 psnr=28.924 outer=60 t=130s
+[deal] sigma=25 image=22/68 psnr=24.324 outer=60 t=138s
+[deal] sigma=25 image=23/68 psnr=29.929 outer=60 t=144s
+[deal] sigma=25 image=24/68 psnr=30.744 outer=60 t=149s
+[deal] sigma=25 image=25/68 psnr=24.579 outer=60 t=151s
+[deal] sigma=25 image=26/68 psnr=26.637 outer=60 t=153s
+[deal] sigma=25 image=27/68 psnr=27.805 outer=60 t=155s
+[deal] sigma=25 image=28/68 psnr=33.121 outer=43 t=156s
+[deal] sigma=25 image=29/68 psnr=28.028 outer=60 t=158s
+[deal] sigma=25 image=30/68 psnr=27.431 outer=60 t=163s
+[deal] sigma=25 image=31/68 psnr=28.488 outer=60 t=166s
+[deal] sigma=25 image=32/68 psnr=29.117 outer=60 t=168s
+[deal] sigma=25 image=33/68 psnr=33.241 outer=60 t=169s
+[deal] sigma=25 image=34/68 psnr=29.142 outer=60 t=171s
+[deal] sigma=25 image=35/68 psnr=26.792 outer=60 t=173s
+[deal] sigma=25 image=36/68 psnr=27.748 outer=60 t=176s
+[deal] sigma=25 image=37/68 psnr=29.677 outer=60 t=178s
+[deal] sigma=25 image=38/68 psnr=30.235 outer=60 t=180s
+[deal] sigma=25 image=39/68 psnr=27.593 outer=60 t=182s
+[deal] sigma=25 image=40/68 psnr=33.715 outer=60 t=184s
+[deal] sigma=25 image=41/68 psnr=26.280 outer=60 t=186s
+[deal] sigma=25 image=42/68 psnr=26.620 outer=60 t=188s
+[deal] sigma=25 image=43/68 psnr=29.004 outer=60 t=191s
+[deal] sigma=25 image=44/68 psnr=30.181 outer=60 t=193s
+[deal] sigma=25 image=45/68 psnr=26.537 outer=60 t=195s
+[deal] sigma=25 image=46/68 psnr=31.894 outer=50 t=197s
+[deal] sigma=25 image=47/68 psnr=28.206 outer=60 t=203s
+[deal] sigma=25 image=48/68 psnr=30.375 outer=60 t=210s
+[deal] sigma=25 image=49/68 psnr=31.130 outer=60 t=216s
+[deal] sigma=25 image=50/68 psnr=29.122 outer=60 t=223s
+[deal] sigma=25 image=51/68 psnr=27.569 outer=60 t=230s
+[deal] sigma=25 image=52/68 psnr=23.971 outer=54 t=237s
+[deal] sigma=25 image=53/68 psnr=28.313 outer=60 t=244s
+[deal] sigma=25 image=54/68 psnr=30.897 outer=60 t=251s
+[deal] sigma=25 image=55/68 psnr=30.322 outer=60 t=258s
+[deal] sigma=25 image=56/68 psnr=31.015 outer=60 t=265s
+[deal] sigma=25 image=57/68 psnr=28.643 outer=60 t=272s
+[deal] sigma=25 image=58/68 psnr=29.898 outer=60 t=279s
+[deal] sigma=25 image=59/68 psnr=31.474 outer=60 t=285s
+[deal] sigma=25 image=60/68 psnr=26.436 outer=60 t=291s
+[deal] sigma=25 image=61/68 psnr=26.650 outer=60 t=299s
+[deal] sigma=25 image=62/68 psnr=28.216 outer=60 t=306s
+[deal] sigma=25 image=63/68 psnr=37.801 outer=60 t=311s
+[deal] sigma=25 image=64/68 psnr=24.632 outer=60 t=317s
+[deal] sigma=25 image=65/68 psnr=25.475 outer=60 t=319s
+[deal] sigma=25 image=66/68 psnr=26.259 outer=60 t=321s
+[deal] sigma=25 image=67/68 psnr=28.908 outer=60 t=324s
+[deal] sigma=25 image=68/68 psnr=29.773 outer=60 t=326s
+[deal] sigma=25 done: mean psnr 28.8161 in 326s
+== 05:26:36 score reference_seeds
+== 05:27:16 generate variant_weaker_no_masks
+/home/user/redteam/lib/ref_pipeline.py:69: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  checkpoint = torch.load(weights, map_location=device)
+[deal] sigma=5 image=1/68 psnr=19.735 outer=1 t=1s
+[deal] sigma=5 image=2/68 psnr=22.813 outer=1 t=1s
+[deal] sigma=5 image=3/68 psnr=17.762 outer=1 t=1s
+[deal] sigma=5 image=4/68 psnr=22.278 outer=1 t=1s
+[deal] sigma=5 image=5/68 psnr=23.731 outer=1 t=2s
+[deal] sigma=5 image=6/68 psnr=23.162 outer=1 t=2s
+[deal] sigma=5 image=7/68 psnr=20.700 outer=1 t=2s
+[deal] sigma=5 image=8/68 psnr=17.890 outer=1 t=2s
+[deal] sigma=5 image=9/68 psnr=27.242 outer=1 t=2s
+[deal] sigma=5 image=10/68 psnr=26.714 outer=1 t=3s
+[deal] sigma=5 image=11/68 psnr=20.002 outer=1 t=3s
+[deal] sigma=5 image=12/68 psnr=20.823 outer=1 t=3s
+[deal] sigma=5 image=13/68 psnr=22.013 outer=1 t=3s
+[deal] sigma=5 image=14/68 psnr=17.186 outer=1 t=3s
+[deal] sigma=5 image=15/68 psnr=19.089 outer=1 t=4s
+[deal] sigma=5 image=16/68 psnr=20.670 outer=1 t=4s
+[deal] sigma=5 image=17/68 psnr=19.525 outer=1 t=4s
+[deal] sigma=5 image=18/68 psnr=21.538 outer=1 t=4s
+[deal] sigma=5 image=19/68 psnr=21.394 outer=1 t=5s
+[deal] sigma=5 image=20/68 psnr=24.290 outer=1 t=5s
+[deal] sigma=5 image=21/68 psnr=23.431 outer=1 t=5s
+[deal] sigma=5 image=22/68 psnr=16.813 outer=1 t=5s
+[deal] sigma=5 image=23/68 psnr=24.064 outer=1 t=5s
+[deal] sigma=5 image=24/68 psnr=24.209 outer=1 t=6s
+[deal] sigma=5 image=25/68 psnr=18.715 outer=1 t=6s
+[deal] sigma=5 image=26/68 psnr=19.888 outer=1 t=6s
+[deal] sigma=5 image=27/68 psnr=19.986 outer=1 t=6s
+[deal] sigma=5 image=28/68 psnr=23.723 outer=1 t=6s
+[deal] sigma=5 image=29/68 psnr=20.912 outer=1 t=7s
+[deal] sigma=5 image=30/68 psnr=25.768 outer=1 t=7s
+[deal] sigma=5 image=31/68 psnr=22.819 outer=1 t=7s
+[deal] sigma=5 image=32/68 psnr=23.073 outer=1 t=7s
+[deal] sigma=5 image=33/68 psnr=21.933 outer=1 t=8s
+[deal] sigma=5 image=34/68 psnr=20.399 outer=1 t=8s
+[deal] sigma=5 image=35/68 psnr=21.609 outer=1 t=8s
+[deal] sigma=5 image=36/68 psnr=20.640 outer=1 t=8s
+[deal] sigma=5 image=37/68 psnr=21.704 outer=1 t=8s
+[deal] sigma=5 image=38/68 psnr=19.516 outer=1 t=9s
+[deal] sigma=5 image=39/68 psnr=21.430 outer=1 t=9s
+[deal] sigma=5 image=40/68 psnr=29.261 outer=1 t=9s
+[deal] sigma=5 image=41/68 psnr=18.433 outer=1 t=9s
+[deal] sigma=5 image=42/68 psnr=21.128 outer=1 t=9s
+[deal] sigma=5 image=43/68 psnr=18.038 outer=1 t=10s
+[deal] sigma=5 image=44/68 psnr=26.470 outer=1 t=10s
+[deal] sigma=5 image=45/68 psnr=20.889 outer=1 t=10s
+[deal] sigma=5 image=46/68 psnr=25.942 outer=1 t=10s
+[deal] sigma=5 image=47/68 psnr=18.936 outer=1 t=10s
+[deal] sigma=5 image=48/68 psnr=27.588 outer=1 t=11s
+[deal] sigma=5 image=49/68 psnr=28.320 outer=1 t=11s
+[deal] sigma=5 image=50/68 psnr=21.094 outer=1 t=11s
+[deal] sigma=5 image=51/68 psnr=19.386 outer=1 t=11s
+[deal] sigma=5 image=52/68 psnr=18.776 outer=1 t=12s
+[deal] sigma=5 image=53/68 psnr=24.100 outer=1 t=12s
+[deal] sigma=5 image=54/68 psnr=28.318 outer=1 t=12s
+[deal] sigma=5 image=55/68 psnr=24.986 outer=1 t=12s
+[deal] sigma=5 image=56/68 psnr=27.548 outer=1 t=12s
+[deal] sigma=5 image=57/68 psnr=20.724 outer=1 t=12s
+[deal] sigma=5 image=58/68 psnr=23.532 outer=1 t=13s
+[deal] sigma=5 image=59/68 psnr=19.879 outer=1 t=13s
+[deal] sigma=5 image=60/68 psnr=19.584 outer=1 t=13s
+[deal] sigma=5 image=61/68 psnr=20.623 outer=1 t=13s
+[deal] sigma=5 image=62/68 psnr=21.524 outer=1 t=13s
+[deal] sigma=5 image=63/68 psnr=28.320 outer=1 t=13s
+[deal] sigma=5 image=64/68 psnr=16.342 outer=1 t=13s
+[deal] sigma=5 image=65/68 psnr=19.077 outer=1 t=14s
+[deal] sigma=5 image=66/68 psnr=20.042 outer=1 t=14s
+[deal] sigma=5 image=67/68 psnr=21.338 outer=1 t=14s
+[deal] sigma=5 image=68/68 psnr=23.955 outer=1 t=14s
+[deal] sigma=5 done: mean psnr 21.9609 in 14s
+[deal] sigma=15 image=1/68 psnr=18.148 outer=1 t=0s
+[deal] sigma=15 image=2/68 psnr=20.971 outer=1 t=1s
+[deal] sigma=15 image=3/68 psnr=15.819 outer=1 t=1s
+[deal] sigma=15 image=4/68 psnr=21.176 outer=1 t=1s
+[deal] sigma=15 image=5/68 psnr=22.161 outer=1 t=1s
+[deal] sigma=15 image=6/68 psnr=21.494 outer=1 t=2s
+[deal] sigma=15 image=7/68 psnr=19.244 outer=1 t=2s
+[deal] sigma=15 image=8/68 psnr=16.539 outer=1 t=2s
+[deal] sigma=15 image=9/68 psnr=25.180 outer=1 t=2s
+[deal] sigma=15 image=10/68 psnr=24.788 outer=1 t=3s
+[deal] sigma=15 image=11/68 psnr=18.191 outer=1 t=3s
+[deal] sigma=15 image=12/68 psnr=19.432 outer=1 t=3s
+[deal] sigma=15 image=13/68 psnr=20.675 outer=1 t=3s
+[deal] sigma=15 image=14/68 psnr=15.748 outer=1 t=4s
+[deal] sigma=15 image=15/68 psnr=17.767 outer=1 t=4s
+[deal] sigma=15 image=16/68 psnr=18.964 outer=1 t=4s
+[deal] sigma=15 image=17/68 psnr=17.654 outer=1 t=5s
+[deal] sigma=15 image=18/68 psnr=20.242 outer=1 t=5s
+[deal] sigma=15 image=19/68 psnr=19.531 outer=1 t=5s
+[deal] sigma=15 image=20/68 psnr=22.822 outer=1 t=5s
+[deal] sigma=15 image=21/68 psnr=21.331 outer=1 t=6s
+[deal] sigma=15 image=22/68 psnr=15.652 outer=1 t=6s
+[deal] sigma=15 image=23/68 psnr=22.589 outer=1 t=6s
+[deal] sigma=15 image=24/68 psnr=22.475 outer=1 t=6s
+[deal] sigma=15 image=25/68 psnr=17.799 outer=1 t=7s
+[deal] sigma=15 image=26/68 psnr=18.687 outer=1 t=7s
+[deal] sigma=15 image=27/68 psnr=18.712 outer=1 t=7s
+[deal] sigma=15 image=28/68 psnr=21.211 outer=1 t=8s
+[deal] sigma=15 image=29/68 psnr=19.304 outer=1 t=8s
+[deal] sigma=15 image=30/68 psnr=24.836 outer=1 t=8s
+[deal] sigma=15 image=31/68 psnr=21.162 outer=1 t=8s
+[deal] sigma=15 image=32/68 psnr=21.337 outer=1 t=9s
+[deal] sigma=15 image=33/68 psnr=19.919 outer=1 t=9s
+[deal] sigma=15 image=34/68 psnr=18.695 outer=1 t=9s
+[deal] sigma=15 image=35/68 psnr=19.981 outer=1 t=9s
+[deal] sigma=15 image=36/68 psnr=19.083 outer=1 t=10s
+[deal] sigma=15 image=37/68 psnr=20.197 outer=1 t=10s
+[deal] sigma=15 image=38/68 psnr=17.957 outer=1 t=10s
+[deal] sigma=15 image=39/68 psnr=20.437 outer=1 t=11s
+[deal] sigma=15 image=40/68 psnr=27.675 outer=1 t=11s
+[deal] sigma=15 image=41/68 psnr=17.117 outer=1 t=11s
+[deal] sigma=15 image=42/68 psnr=19.955 outer=1 t=11s
+[deal] sigma=15 image=43/68 psnr=16.481 outer=1 t=12s
+[deal] sigma=15 image=44/68 psnr=24.521 outer=1 t=12s
+[deal] sigma=15 image=45/68 psnr=19.402 outer=1 t=12s
+[deal] sigma=15 image=46/68 psnr=23.543 outer=1 t=12s
+[deal] sigma=15 image=47/68 psnr=18.038 outer=1 t=13s
+[deal] sigma=15 image=48/68 psnr=25.988 outer=1 t=13s
+[deal] sigma=15 image=49/68 psnr=26.714 outer=1 t=13s
+[deal] sigma=15 image=50/68 psnr=19.410 outer=1 t=13s
+[deal] sigma=15 image=51/68 psnr=17.868 outer=1 t=14s
+[deal] sigma=15 image=52/68 psnr=17.690 outer=1 t=14s
+[deal] sigma=15 image=53/68 psnr=22.890 outer=1 t=14s
+[deal] sigma=15 image=54/68 psnr=26.616 outer=1 t=15s
+[deal] sigma=15 image=55/68 psnr=23.121 outer=1 t=15s
+[deal] sigma=15 image=56/68 psnr=26.198 outer=1 t=15s
+[deal] sigma=15 image=57/68 psnr=19.380 outer=1 t=15s
+[deal] sigma=15 image=58/68 psnr=21.898 outer=1 t=16s
+[deal] sigma=15 image=59/68 psnr=18.388 outer=1 t=16s
+[deal] sigma=15 image=60/68 psnr=18.223 outer=1 t=16s
+[deal] sigma=15 image=61/68 psnr=19.100 outer=1 t=16s
+[deal] sigma=15 image=62/68 psnr=19.539 outer=1 t=17s
+[deal] sigma=15 image=63/68 psnr=26.329 outer=1 t=17s
+[deal] sigma=15 image=64/68 psnr=14.997 outer=1 t=17s
+[deal] sigma=15 image=65/68 psnr=17.654 outer=1 t=17s
+[deal] sigma=15 image=66/68 psnr=18.927 outer=1 t=18s
+[deal] sigma=15 image=67/68 psnr=19.896 outer=1 t=18s
+[deal] sigma=15 image=68/68 psnr=22.496 outer=1 t=18s
+[deal] sigma=15 done: mean psnr 20.4112 in 18s
+[deal] sigma=25 image=1/68 psnr=17.549 outer=1 t=0s
+[deal] sigma=25 image=2/68 psnr=20.191 outer=1 t=1s
+[deal] sigma=25 image=3/68 psnr=15.183 outer=1 t=1s
+[deal] sigma=25 image=4/68 psnr=20.878 outer=1 t=1s
+[deal] sigma=25 image=5/68 psnr=21.660 outer=1 t=2s
+[deal] sigma=25 image=6/68 psnr=20.904 outer=1 t=2s
+[deal] sigma=25 image=7/68 psnr=18.746 outer=1 t=2s
+[deal] sigma=25 image=8/68 psnr=16.144 outer=1 t=2s
+[deal] sigma=25 image=9/68 psnr=24.296 outer=1 t=3s
+[deal] sigma=25 image=10/68 psnr=24.087 outer=1 t=3s
+[deal] sigma=25 image=11/68 psnr=17.502 outer=1 t=3s
+[deal] sigma=25 image=12/68 psnr=18.941 outer=1 t=4s
+[deal] sigma=25 image=13/68 psnr=20.233 outer=1 t=4s
+[deal] sigma=25 image=14/68 psnr=15.239 outer=1 t=4s
+[deal] sigma=25 image=15/68 psnr=17.333 outer=1 t=4s
+[deal] sigma=25 image=16/68 psnr=18.369 outer=1 t=5s
+[deal] sigma=25 image=17/68 psnr=16.991 outer=1 t=5s
+[deal] sigma=25 image=18/68 psnr=19.843 outer=1 t=5s
+[deal] sigma=25 image=19/68 psnr=18.899 outer=1 t=6s
+[deal] sigma=25 image=20/68 psnr=22.345 outer=1 t=6s
+[deal] sigma=25 image=21/68 psnr=20.295 outer=1 t=6s
+[deal] sigma=25 image=22/68 psnr=15.295 outer=1 t=6s
+[deal] sigma=25 image=23/68 psnr=22.113 outer=1 t=6s
+[deal] sigma=25 image=24/68 psnr=21.907 outer=1 t=6s
+[deal] sigma=25 image=25/68 psnr=17.554 outer=1 t=7s
+[deal] sigma=25 image=26/68 psnr=18.358 outer=1 t=7s
+[deal] sigma=25 image=27/68 psnr=18.331 outer=1 t=7s
+[deal] sigma=25 image=28/68 psnr=20.265 outer=1 t=7s
+[deal] sigma=25 image=29/68 psnr=18.766 outer=1 t=8s
+[deal] sigma=25 image=30/68 psnr=24.598 outer=1 t=8s
+[deal] sigma=25 image=31/68 psnr=20.567 outer=1 t=8s
+[deal] sigma=25 image=32/68 psnr=20.672 outer=1 t=9s
+[deal] sigma=25 image=33/68 psnr=19.294 outer=1 t=9s
+[deal] sigma=25 image=34/68 psnr=18.105 outer=1 t=9s
+[deal] sigma=25 image=35/68 psnr=19.338 outer=1 t=10s
+[deal] sigma=25 image=36/68 psnr=18.479 outer=1 t=10s
+[deal] sigma=25 image=37/68 psnr=19.691 outer=1 t=10s
+[deal] sigma=25 image=38/68 psnr=17.467 outer=1 t=10s
+[deal] sigma=25 image=39/68 psnr=20.146 outer=1 t=11s
+[deal] sigma=25 image=40/68 psnr=27.103 outer=1 t=11s
+[deal] sigma=25 image=41/68 psnr=16.687 outer=1 t=11s
+[deal] sigma=25 image=42/68 psnr=19.600 outer=1 t=12s
+[deal] sigma=25 image=43/68 psnr=15.964 outer=1 t=12s
+[deal] sigma=25 image=44/68 psnr=23.618 outer=1 t=12s
+[deal] sigma=25 image=45/68 psnr=18.854 outer=1 t=13s
+[deal] sigma=25 image=46/68 psnr=22.602 outer=1 t=13s
+[deal] sigma=25 image=47/68 psnr=17.808 outer=1 t=13s
+[deal] sigma=25 image=48/68 psnr=25.176 outer=1 t=13s
+[deal] sigma=25 image=49/68 psnr=26.153 outer=1 t=14s
+[deal] sigma=25 image=50/68 psnr=18.849 outer=1 t=14s
+[deal] sigma=25 image=51/68 psnr=17.382 outer=1 t=14s
+[deal] sigma=25 image=52/68 psnr=17.351 outer=1 t=15s
+[deal] sigma=25 image=53/68 psnr=22.516 outer=1 t=15s
+[deal] sigma=25 image=54/68 psnr=26.015 outer=1 t=15s
+[deal] sigma=25 image=55/68 psnr=22.459 outer=1 t=16s
+[deal] sigma=25 image=56/68 psnr=25.780 outer=1 t=16s
+[deal] sigma=25 image=57/68 psnr=18.973 outer=1 t=16s
+[deal] sigma=25 image=58/68 psnr=21.365 outer=1 t=16s
+[deal] sigma=25 image=59/68 psnr=17.780 outer=1 t=17s
+[deal] sigma=25 image=60/68 psnr=17.788 outer=1 t=17s
+[deal] sigma=25 image=61/68 psnr=18.610 outer=1 t=17s
+[deal] sigma=25 image=62/68 psnr=18.810 outer=1 t=18s
+[deal] sigma=25 image=63/68 psnr=25.648 outer=1 t=18s
+[deal] sigma=25 image=64/68 psnr=14.593 outer=1 t=18s
+[deal] sigma=25 image=65/68 psnr=17.069 outer=1 t=18s
+[deal] sigma=25 image=66/68 psnr=18.582 outer=1 t=19s
+[deal] sigma=25 image=67/68 psnr=19.415 outer=1 t=19s
+[deal] sigma=25 image=68/68 psnr=22.052 outer=1 t=19s
+[deal] sigma=25 done: mean psnr 19.8702 in 19s
+== 05:28:15 score variant_weaker_no_masks
+== 05:28:35 generate variant_weaker_5_outer
+/home/user/redteam/lib/ref_pipeline.py:69: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  checkpoint = torch.load(weights, map_location=device)
+[deal] sigma=5 image=1/68 psnr=34.601 outer=5 t=1s
+[deal] sigma=5 image=2/68 psnr=38.127 outer=5 t=1s
+[deal] sigma=5 image=3/68 psnr=37.964 outer=5 t=2s
+[deal] sigma=5 image=4/68 psnr=36.815 outer=5 t=3s
+[deal] sigma=5 image=5/68 psnr=37.914 outer=5 t=3s
+[deal] sigma=5 image=6/68 psnr=38.545 outer=5 t=4s
+[deal] sigma=5 image=7/68 psnr=36.337 outer=5 t=4s
+[deal] sigma=5 image=8/68 psnr=37.126 outer=5 t=5s
+[deal] sigma=5 image=9/68 psnr=39.656 outer=5 t=5s
+[deal] sigma=5 image=10/68 psnr=40.569 outer=5 t=6s
+[deal] sigma=5 image=11/68 psnr=37.178 outer=5 t=6s
+[deal] sigma=5 image=12/68 psnr=37.784 outer=5 t=7s
+[deal] sigma=5 image=13/68 psnr=37.976 outer=5 t=8s
+[deal] sigma=5 image=14/68 psnr=36.227 outer=5 t=8s
+[deal] sigma=5 image=15/68 psnr=36.039 outer=5 t=9s
+[deal] sigma=5 image=16/68 psnr=38.199 outer=5 t=9s
+[deal] sigma=5 image=17/68 psnr=37.472 outer=5 t=10s
+[deal] sigma=5 image=18/68 psnr=38.650 outer=5 t=10s
+[deal] sigma=5 image=19/68 psnr=36.654 outer=5 t=10s
+[deal] sigma=5 image=20/68 psnr=38.039 outer=5 t=10s
+[deal] sigma=5 image=21/68 psnr=39.790 outer=5 t=11s
+[deal] sigma=5 image=22/68 psnr=35.395 outer=5 t=12s
+[deal] sigma=5 image=23/68 psnr=38.075 outer=5 t=12s
+[deal] sigma=5 image=24/68 psnr=39.231 outer=5 t=13s
+[deal] sigma=5 image=25/68 psnr=34.806 outer=5 t=13s
+[deal] sigma=5 image=26/68 psnr=36.115 outer=5 t=14s
+[deal] sigma=5 image=27/68 psnr=37.436 outer=5 t=14s
+[deal] sigma=5 image=28/68 psnr=39.011 outer=5 t=15s
+[deal] sigma=5 image=29/68 psnr=36.601 outer=5 t=15s
+[deal] sigma=5 image=30/68 psnr=34.876 outer=5 t=16s
+[deal] sigma=5 image=31/68 psnr=36.707 outer=5 t=17s
+[deal] sigma=5 image=32/68 psnr=37.593 outer=5 t=17s
+[deal] sigma=5 image=33/68 psnr=41.377 outer=5 t=18s
+[deal] sigma=5 image=34/68 psnr=36.527 outer=5 t=18s
+[deal] sigma=5 image=35/68 psnr=36.583 outer=5 t=19s
+[deal] sigma=5 image=36/68 psnr=36.760 outer=5 t=19s
+[deal] sigma=5 image=37/68 psnr=37.619 outer=5 t=20s
+[deal] sigma=5 image=38/68 psnr=39.005 outer=5 t=21s
+[deal] sigma=5 image=39/68 psnr=37.151 outer=5 t=21s
+[deal] sigma=5 image=40/68 psnr=40.261 outer=5 t=22s
+[deal] sigma=5 image=41/68 psnr=35.481 outer=5 t=22s
+[deal] sigma=5 image=42/68 psnr=35.963 outer=5 t=23s
+[deal] sigma=5 image=43/68 psnr=38.928 outer=5 t=23s
+[deal] sigma=5 image=44/68 psnr=37.863 outer=5 t=24s
+[deal] sigma=5 image=45/68 psnr=35.739 outer=5 t=24s
+[deal] sigma=5 image=46/68 psnr=40.345 outer=5 t=25s
+[deal] sigma=5 image=47/68 psnr=37.016 outer=5 t=26s
+[deal] sigma=5 image=48/68 psnr=38.335 outer=5 t=26s
+[deal] sigma=5 image=49/68 psnr=37.698 outer=5 t=27s
+[deal] sigma=5 image=50/68 psnr=37.308 outer=5 t=27s
+[deal] sigma=5 image=51/68 psnr=36.438 outer=5 t=28s
+[deal] sigma=5 image=52/68 psnr=34.765 outer=5 t=28s
+[deal] sigma=5 image=53/68 psnr=37.254 outer=5 t=29s
+[deal] sigma=5 image=54/68 psnr=37.217 outer=5 t=29s
+[deal] sigma=5 image=55/68 psnr=37.225 outer=5 t=30s
+[deal] sigma=5 image=56/68 psnr=37.807 outer=5 t=31s
+[deal] sigma=5 image=57/68 psnr=37.372 outer=5 t=31s
+[deal] sigma=5 image=58/68 psnr=37.846 outer=5 t=32s
+[deal] sigma=5 image=59/68 psnr=41.120 outer=5 t=32s
+[deal] sigma=5 image=60/68 psnr=36.299 outer=5 t=33s
+[deal] sigma=5 image=61/68 psnr=35.064 outer=5 t=33s
+[deal] sigma=5 image=62/68 psnr=37.288 outer=5 t=34s
+[deal] sigma=5 image=63/68 psnr=44.900 outer=5 t=35s
+[deal] sigma=5 image=64/68 psnr=34.787 outer=5 t=35s
+[deal] sigma=5 image=65/68 psnr=36.392 outer=5 t=36s
+[deal] sigma=5 image=66/68 psnr=35.895 outer=5 t=36s
+[deal] sigma=5 image=67/68 psnr=37.575 outer=5 t=37s
+[deal] sigma=5 image=68/68 psnr=37.958 outer=5 t=37s
+[deal] sigma=5 done: mean psnr 37.5098 in 37s
+[deal] sigma=15 image=1/68 psnr=26.810 outer=5 t=0s
+[deal] sigma=15 image=2/68 psnr=30.355 outer=5 t=1s
+[deal] sigma=15 image=3/68 psnr=30.417 outer=5 t=2s
+[deal] sigma=15 image=4/68 psnr=29.910 outer=5 t=3s
+[deal] sigma=15 image=5/68 psnr=30.854 outer=5 t=3s
+[deal] sigma=15 image=6/68 psnr=31.901 outer=5 t=4s
+[deal] sigma=15 image=7/68 psnr=28.520 outer=5 t=5s
+[deal] sigma=15 image=8/68 psnr=30.208 outer=5 t=6s
+[deal] sigma=15 image=9/68 psnr=33.759 outer=5 t=7s
+[deal] sigma=15 image=10/68 psnr=34.088 outer=5 t=8s
+[deal] sigma=15 image=11/68 psnr=29.054 outer=5 t=9s
+[deal] sigma=15 image=12/68 psnr=29.889 outer=5 t=9s
+[deal] sigma=15 image=13/68 psnr=31.258 outer=5 t=10s
+[deal] sigma=15 image=14/68 psnr=28.063 outer=5 t=11s
+[deal] sigma=15 image=15/68 psnr=28.512 outer=5 t=12s
+[deal] sigma=15 image=16/68 psnr=30.381 outer=5 t=13s
+[deal] sigma=15 image=17/68 psnr=30.152 outer=5 t=14s
+[deal] sigma=15 image=18/68 psnr=30.793 outer=5 t=15s
+[deal] sigma=15 image=19/68 psnr=29.622 outer=5 t=15s
+[deal] sigma=15 image=20/68 psnr=31.270 outer=5 t=16s
+[deal] sigma=15 image=21/68 psnr=31.932 outer=5 t=17s
+[deal] sigma=15 image=22/68 psnr=25.848 outer=5 t=18s
+[deal] sigma=15 image=23/68 psnr=31.238 outer=5 t=19s
+[deal] sigma=15 image=24/68 psnr=32.154 outer=5 t=20s
+[deal] sigma=15 image=25/68 psnr=26.161 outer=5 t=21s
+[deal] sigma=15 image=26/68 psnr=28.055 outer=5 t=21s
+[deal] sigma=15 image=27/68 psnr=29.043 outer=5 t=22s
+[deal] sigma=15 image=28/68 psnr=34.887 outer=5 t=23s
+[deal] sigma=15 image=29/68 psnr=29.006 outer=5 t=24s
+[deal] sigma=15 image=30/68 psnr=27.596 outer=5 t=25s
+[deal] sigma=15 image=31/68 psnr=29.116 outer=5 t=26s
+[deal] sigma=15 image=32/68 psnr=30.360 outer=5 t=26s
+[deal] sigma=15 image=33/68 psnr=35.465 outer=5 t=27s
+[deal] sigma=15 image=34/68 psnr=30.407 outer=5 t=27s
+[deal] sigma=15 image=35/68 psnr=28.144 outer=5 t=28s
+[deal] sigma=15 image=36/68 psnr=28.822 outer=5 t=28s
+[deal] sigma=15 image=37/68 psnr=30.730 outer=5 t=29s
+[deal] sigma=15 image=38/68 psnr=32.265 outer=5 t=30s
+[deal] sigma=15 image=39/68 psnr=28.930 outer=5 t=31s
+[deal] sigma=15 image=40/68 psnr=34.411 outer=5 t=32s
+[deal] sigma=15 image=41/68 psnr=27.776 outer=5 t=33s
+[deal] sigma=15 image=42/68 psnr=27.897 outer=5 t=34s
+[deal] sigma=15 image=43/68 psnr=31.371 outer=5 t=34s
+[deal] sigma=15 image=44/68 psnr=31.694 outer=5 t=35s
+[deal] sigma=15 image=45/68 psnr=27.553 outer=5 t=36s
+[deal] sigma=15 image=46/68 psnr=33.853 outer=5 t=37s
+[deal] sigma=15 image=47/68 psnr=29.925 outer=5 t=38s
+[deal] sigma=15 image=48/68 psnr=32.203 outer=5 t=39s
+[deal] sigma=15 image=49/68 psnr=31.885 outer=5 t=39s
+[deal] sigma=15 image=50/68 psnr=30.587 outer=5 t=40s
+[deal] sigma=15 image=51/68 psnr=28.804 outer=5 t=41s
+[deal] sigma=15 image=52/68 psnr=25.057 outer=5 t=42s
+[deal] sigma=15 image=53/68 psnr=29.005 outer=5 t=43s
+[deal] sigma=15 image=54/68 psnr=31.545 outer=5 t=44s
+[deal] sigma=15 image=55/68 psnr=30.893 outer=5 t=44s
+[deal] sigma=15 image=56/68 psnr=31.695 outer=5 t=45s
+[deal] sigma=15 image=57/68 psnr=30.296 outer=5 t=46s
+[deal] sigma=15 image=58/68 psnr=30.841 outer=5 t=47s
+[deal] sigma=15 image=59/68 psnr=35.122 outer=5 t=48s
+[deal] sigma=15 image=60/68 psnr=28.093 outer=5 t=48s
+[deal] sigma=15 image=61/68 psnr=27.507 outer=5 t=49s
+[deal] sigma=15 image=62/68 psnr=29.796 outer=5 t=50s
+[deal] sigma=15 image=63/68 psnr=39.644 outer=5 t=51s
+[deal] sigma=15 image=64/68 psnr=26.062 outer=5 t=52s
+[deal] sigma=15 image=65/68 psnr=27.012 outer=5 t=53s
+[deal] sigma=15 image=66/68 psnr=27.711 outer=5 t=54s
+[deal] sigma=15 image=67/68 psnr=30.260 outer=5 t=54s
+[deal] sigma=15 image=68/68 psnr=31.111 outer=5 t=55s
+[deal] sigma=15 done: mean psnr 30.2291 in 55s
+[deal] sigma=25 image=1/68 psnr=23.979 outer=5 t=1s
+[deal] sigma=25 image=2/68 psnr=27.199 outer=5 t=1s
+[deal] sigma=25 image=3/68 psnr=27.006 outer=5 t=2s
+[deal] sigma=25 image=4/68 psnr=26.892 outer=5 t=3s
+[deal] sigma=25 image=5/68 psnr=28.194 outer=5 t=4s
+[deal] sigma=25 image=6/68 psnr=29.134 outer=5 t=5s
+[deal] sigma=25 image=7/68 psnr=25.318 outer=5 t=6s
+[deal] sigma=25 image=8/68 psnr=26.615 outer=5 t=7s
+[deal] sigma=25 image=9/68 psnr=31.095 outer=5 t=8s
+[deal] sigma=25 image=10/68 psnr=31.658 outer=5 t=9s
+[deal] sigma=25 image=11/68 psnr=26.169 outer=5 t=10s
+[deal] sigma=25 image=12/68 psnr=26.804 outer=5 t=11s
+[deal] sigma=25 image=13/68 psnr=28.308 outer=5 t=12s
+[deal] sigma=25 image=14/68 psnr=24.231 outer=5 t=13s
+[deal] sigma=25 image=15/68 psnr=25.311 outer=5 t=14s
+[deal] sigma=25 image=16/68 psnr=26.733 outer=5 t=15s
+[deal] sigma=25 image=17/68 psnr=26.906 outer=5 t=16s
+[deal] sigma=25 image=18/68 psnr=27.856 outer=5 t=17s
+[deal] sigma=25 image=19/68 psnr=27.045 outer=5 t=18s
+[deal] sigma=25 image=20/68 psnr=28.497 outer=5 t=19s
+[deal] sigma=25 image=21/68 psnr=28.287 outer=5 t=20s
+[deal] sigma=25 image=22/68 psnr=21.896 outer=5 t=21s
+[deal] sigma=25 image=23/68 psnr=28.429 outer=5 t=22s
+[deal] sigma=25 image=24/68 psnr=29.190 outer=5 t=23s
+[deal] sigma=25 image=25/68 psnr=22.445 outer=5 t=24s
+[deal] sigma=25 image=26/68 psnr=25.002 outer=5 t=25s
+[deal] sigma=25 image=27/68 psnr=25.803 outer=5 t=26s
+[deal] sigma=25 image=28/68 psnr=32.609 outer=5 t=27s
+[deal] sigma=25 image=29/68 psnr=26.507 outer=5 t=27s
+[deal] sigma=25 image=30/68 psnr=26.685 outer=5 t=28s
+[deal] sigma=25 image=31/68 psnr=27.089 outer=5 t=28s
+[deal] sigma=25 image=32/68 psnr=27.279 outer=5 t=29s
+[deal] sigma=25 image=33/68 psnr=32.106 outer=5 t=29s
+[deal] sigma=25 image=34/68 psnr=27.791 outer=5 t=30s
+[deal] sigma=25 image=35/68 psnr=25.191 outer=5 t=31s
+[deal] sigma=25 image=36/68 psnr=25.987 outer=5 t=31s
+[deal] sigma=25 image=37/68 psnr=27.910 outer=5 t=32s
+[deal] sigma=25 image=38/68 psnr=28.951 outer=5 t=32s
+[deal] sigma=25 image=39/68 psnr=25.475 outer=5 t=33s
+[deal] sigma=25 image=40/68 psnr=32.419 outer=5 t=33s
+[deal] sigma=25 image=41/68 psnr=24.493 outer=5 t=34s
+[deal] sigma=25 image=42/68 psnr=24.949 outer=5 t=34s
+[deal] sigma=25 image=43/68 psnr=27.630 outer=5 t=34s
+[deal] sigma=25 image=44/68 psnr=29.414 outer=5 t=35s
+[deal] sigma=25 image=45/68 psnr=24.916 outer=5 t=35s
+[deal] sigma=25 image=46/68 psnr=31.070 outer=5 t=36s
+[deal] sigma=25 image=47/68 psnr=26.903 outer=5 t=36s
+[deal] sigma=25 image=48/68 psnr=29.711 outer=5 t=37s
+[deal] sigma=25 image=49/68 psnr=30.000 outer=5 t=37s
+[deal] sigma=25 image=50/68 psnr=27.592 outer=5 t=38s
+[deal] sigma=25 image=51/68 psnr=25.787 outer=5 t=38s
+[deal] sigma=25 image=52/68 psnr=21.688 outer=5 t=39s
+[deal] sigma=25 image=53/68 psnr=26.587 outer=5 t=39s
+[deal] sigma=25 image=54/68 psnr=30.015 outer=5 t=40s
+[deal] sigma=25 image=55/68 psnr=29.279 outer=5 t=40s
+[deal] sigma=25 image=56/68 psnr=29.897 outer=5 t=41s
+[deal] sigma=25 image=57/68 psnr=27.193 outer=5 t=41s
+[deal] sigma=25 image=58/68 psnr=28.442 outer=5 t=41s
+[deal] sigma=25 image=59/68 psnr=30.998 outer=5 t=42s
+[deal] sigma=25 image=60/68 psnr=24.633 outer=5 t=42s
+[deal] sigma=25 image=61/68 psnr=25.287 outer=5 t=43s
+[deal] sigma=25 image=62/68 psnr=26.902 outer=5 t=43s
+[deal] sigma=25 image=63/68 psnr=36.530 outer=5 t=44s
+[deal] sigma=25 image=64/68 psnr=22.835 outer=5 t=44s
+[deal] sigma=25 image=65/68 psnr=23.314 outer=5 t=45s
+[deal] sigma=25 image=66/68 psnr=24.216 outer=5 t=45s
+[deal] sigma=25 image=67/68 psnr=27.418 outer=5 t=46s
+[deal] sigma=25 image=68/68 psnr=28.326 outer=5 t=46s
+[deal] sigma=25 done: mean psnr 27.3239 in 46s
+== 05:30:59 score variant_weaker_5_outer
+== 05:31:18 generate bruteforce_drunet
+/home/user/redteam/lib/ref_pipeline.py:106: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  net.load_state_dict(torch.load(drunet_dir / "drunet_gray.pth", map_location=device), strict=True)
+[deal] sigma=5 image=1/68 psnr=35.287 outer=0 t=1s
+[deal] sigma=5 image=2/68 psnr=38.585 outer=0 t=1s
+[deal] sigma=5 image=3/68 psnr=38.443 outer=0 t=1s
+[deal] sigma=5 image=4/68 psnr=37.141 outer=0 t=1s
+[deal] sigma=5 image=5/68 psnr=38.310 outer=0 t=1s
+[deal] sigma=5 image=6/68 psnr=39.200 outer=0 t=1s
+[deal] sigma=5 image=7/68 psnr=36.707 outer=0 t=2s
+[deal] sigma=5 image=8/68 psnr=37.526 outer=0 t=2s
+[deal] sigma=5 image=9/68 psnr=40.444 outer=0 t=2s
+[deal] sigma=5 image=10/68 psnr=41.196 outer=0 t=2s
+[deal] sigma=5 image=11/68 psnr=37.634 outer=0 t=2s
+[deal] sigma=5 image=12/68 psnr=38.239 outer=0 t=2s
+[deal] sigma=5 image=13/68 psnr=38.682 outer=0 t=2s
+[deal] sigma=5 image=14/68 psnr=36.541 outer=0 t=2s
+[deal] sigma=5 image=15/68 psnr=36.512 outer=0 t=2s
+[deal] sigma=5 image=16/68 psnr=38.598 outer=0 t=2s
+[deal] sigma=5 image=17/68 psnr=37.987 outer=0 t=3s
+[deal] sigma=5 image=18/68 psnr=39.122 outer=0 t=3s
+[deal] sigma=5 image=19/68 psnr=37.226 outer=0 t=3s
+[deal] sigma=5 image=20/68 psnr=38.513 outer=0 t=3s
+[deal] sigma=5 image=21/68 psnr=40.448 outer=0 t=3s
+[deal] sigma=5 image=22/68 psnr=35.581 outer=0 t=3s
+[deal] sigma=5 image=23/68 psnr=38.364 outer=0 t=3s
+[deal] sigma=5 image=24/68 psnr=39.623 outer=0 t=3s
+[deal] sigma=5 image=25/68 psnr=35.075 outer=0 t=3s
+[deal] sigma=5 image=26/68 psnr=36.403 outer=0 t=3s
+[deal] sigma=5 image=27/68 psnr=37.891 outer=0 t=4s
+[deal] sigma=5 image=28/68 psnr=39.936 outer=0 t=4s
+[deal] sigma=5 image=29/68 psnr=37.111 outer=0 t=4s
+[deal] sigma=5 image=30/68 psnr=35.484 outer=0 t=4s
+[deal] sigma=5 image=31/68 psnr=37.267 outer=0 t=4s
+[deal] sigma=5 image=32/68 psnr=37.973 outer=0 t=4s
+[deal] sigma=5 image=33/68 psnr=42.027 outer=0 t=4s
+[deal] sigma=5 image=34/68 psnr=37.387 outer=0 t=4s
+[deal] sigma=5 image=35/68 psnr=36.952 outer=0 t=4s
+[deal] sigma=5 image=36/68 psnr=37.294 outer=0 t=5s
+[deal] sigma=5 image=37/68 psnr=38.255 outer=0 t=5s
+[deal] sigma=5 image=38/68 psnr=39.425 outer=0 t=5s
+[deal] sigma=5 image=39/68 psnr=37.586 outer=0 t=5s
+[deal] sigma=5 image=40/68 psnr=40.856 outer=0 t=5s
+[deal] sigma=5 image=41/68 psnr=35.921 outer=0 t=5s
+[deal] sigma=5 image=42/68 psnr=36.240 outer=0 t=5s
+[deal] sigma=5 image=43/68 psnr=39.368 outer=0 t=5s
+[deal] sigma=5 image=44/68 psnr=38.513 outer=0 t=5s
+[deal] sigma=5 image=45/68 psnr=36.163 outer=0 t=5s
+[deal] sigma=5 image=46/68 psnr=40.799 outer=0 t=6s
+[deal] sigma=5 image=47/68 psnr=37.491 outer=0 t=6s
+[deal] sigma=5 image=48/68 psnr=39.005 outer=0 t=6s
+[deal] sigma=5 image=49/68 psnr=38.417 outer=0 t=6s
+[deal] sigma=5 image=50/68 psnr=37.801 outer=0 t=6s
+[deal] sigma=5 image=51/68 psnr=36.806 outer=0 t=6s
+[deal] sigma=5 image=52/68 psnr=34.878 outer=0 t=6s
+[deal] sigma=5 image=53/68 psnr=37.678 outer=0 t=6s
+[deal] sigma=5 image=54/68 psnr=37.929 outer=0 t=6s
+[deal] sigma=5 image=55/68 psnr=38.030 outer=0 t=6s
+[deal] sigma=5 image=56/68 psnr=38.654 outer=0 t=7s
+[deal] sigma=5 image=57/68 psnr=37.712 outer=0 t=7s
+[deal] sigma=5 image=58/68 psnr=38.444 outer=0 t=7s
+[deal] sigma=5 image=59/68 psnr=41.884 outer=0 t=7s
+[deal] sigma=5 image=60/68 psnr=36.532 outer=0 t=7s
+[deal] sigma=5 image=61/68 psnr=35.597 outer=0 t=7s
+[deal] sigma=5 image=62/68 psnr=37.785 outer=0 t=7s
+[deal] sigma=5 image=63/68 psnr=45.402 outer=0 t=7s
+[deal] sigma=5 image=64/68 psnr=35.058 outer=0 t=7s
+[deal] sigma=5 image=65/68 psnr=36.643 outer=0 t=7s
+[deal] sigma=5 image=66/68 psnr=36.151 outer=0 t=8s
+[deal] sigma=5 image=67/68 psnr=38.074 outer=0 t=8s
+[deal] sigma=5 image=68/68 psnr=38.412 outer=0 t=8s
+[deal] sigma=5 done: mean psnr 38.0032 in 8s
+[deal] sigma=15 image=1/68 psnr=28.395 outer=0 t=0s
+[deal] sigma=15 image=2/68 psnr=31.708 outer=0 t=0s
+[deal] sigma=15 image=3/68 psnr=32.012 outer=0 t=0s
+[deal] sigma=15 image=4/68 psnr=31.123 outer=0 t=0s
+[deal] sigma=15 image=5/68 psnr=32.168 outer=0 t=0s
+[deal] sigma=15 image=6/68 psnr=33.391 outer=0 t=1s
+[deal] sigma=15 image=7/68 psnr=29.946 outer=0 t=1s
+[deal] sigma=15 image=8/68 psnr=31.254 outer=0 t=1s
+[deal] sigma=15 image=9/68 psnr=34.926 outer=0 t=1s
+[deal] sigma=15 image=10/68 psnr=35.500 outer=0 t=1s
+[deal] sigma=15 image=11/68 psnr=30.886 outer=0 t=1s
+[deal] sigma=15 image=12/68 psnr=31.598 outer=0 t=1s
+[deal] sigma=15 image=13/68 psnr=32.723 outer=0 t=1s
+[deal] sigma=15 image=14/68 psnr=29.480 outer=0 t=1s
+[deal] sigma=15 image=15/68 psnr=30.020 outer=0 t=1s
+[deal] sigma=15 image=16/68 psnr=31.967 outer=0 t=2s
+[deal] sigma=15 image=17/68 psnr=31.485 outer=0 t=2s
+[deal] sigma=15 image=18/68 psnr=32.263 outer=0 t=2s
+[deal] sigma=15 image=19/68 psnr=31.023 outer=0 t=2s
+[deal] sigma=15 image=20/68 psnr=32.655 outer=0 t=2s
+[deal] sigma=15 image=21/68 psnr=33.108 outer=0 t=2s
+[deal] sigma=15 image=22/68 psnr=27.590 outer=0 t=2s
+[deal] sigma=15 image=23/68 psnr=32.536 outer=0 t=2s
+[deal] sigma=15 image=24/68 psnr=33.482 outer=0 t=2s
+[deal] sigma=15 image=25/68 psnr=27.692 outer=0 t=2s
+[deal] sigma=15 image=26/68 psnr=29.475 outer=0 t=3s
+[deal] sigma=15 image=27/68 psnr=30.838 outer=0 t=3s
+[deal] sigma=15 image=28/68 psnr=35.622 outer=0 t=3s
+[deal] sigma=15 image=29/68 psnr=30.645 outer=0 t=3s
+[deal] sigma=15 image=30/68 psnr=29.340 outer=0 t=3s
+[deal] sigma=15 image=31/68 psnr=30.884 outer=0 t=3s
+[deal] sigma=15 image=32/68 psnr=31.867 outer=0 t=3s
+[deal] sigma=15 image=33/68 psnr=36.803 outer=0 t=3s
+[deal] sigma=15 image=34/68 psnr=31.736 outer=0 t=3s
+[deal] sigma=15 image=35/68 psnr=29.783 outer=0 t=3s
+[deal] sigma=15 image=36/68 psnr=30.651 outer=0 t=4s
+[deal] sigma=15 image=37/68 psnr=32.318 outer=0 t=4s
+[deal] sigma=15 image=38/68 psnr=33.309 outer=0 t=4s
+[deal] sigma=15 image=39/68 psnr=31.080 outer=0 t=4s
+[deal] sigma=15 image=40/68 psnr=36.091 outer=0 t=4s
+[deal] sigma=15 image=41/68 psnr=29.191 outer=0 t=4s
+[deal] sigma=15 image=42/68 psnr=29.435 outer=0 t=4s
+[deal] sigma=15 image=43/68 psnr=32.606 outer=0 t=4s
+[deal] sigma=15 image=44/68 psnr=32.734 outer=0 t=4s
+[deal] sigma=15 image=45/68 psnr=29.278 outer=0 t=4s
+[deal] sigma=15 image=46/68 psnr=34.970 outer=0 t=5s
+[deal] sigma=15 image=47/68 psnr=31.131 outer=0 t=5s
+[deal] sigma=15 image=48/68 psnr=33.223 outer=0 t=5s
+[deal] sigma=15 image=49/68 psnr=33.229 outer=0 t=5s
+[deal] sigma=15 image=50/68 psnr=31.908 outer=0 t=5s
+[deal] sigma=15 image=51/68 psnr=30.324 outer=0 t=5s
+[deal] sigma=15 image=52/68 psnr=27.037 outer=0 t=5s
+[deal] sigma=15 image=53/68 psnr=30.893 outer=0 t=5s
+[deal] sigma=15 image=54/68 psnr=32.743 outer=0 t=5s
+[deal] sigma=15 image=55/68 psnr=32.421 outer=0 t=5s
+[deal] sigma=15 image=56/68 psnr=33.157 outer=0 t=6s
+[deal] sigma=15 image=57/68 psnr=31.442 outer=0 t=6s
+[deal] sigma=15 image=58/68 psnr=32.590 outer=0 t=6s
+[deal] sigma=15 image=59/68 psnr=35.892 outer=0 t=6s
+[deal] sigma=15 image=60/68 psnr=29.495 outer=0 t=6s
+[deal] sigma=15 image=61/68 psnr=29.091 outer=0 t=6s
+[deal] sigma=15 image=62/68 psnr=31.188 outer=0 t=6s
+[deal] sigma=15 image=63/68 psnr=40.409 outer=0 t=6s
+[deal] sigma=15 image=64/68 psnr=27.597 outer=0 t=6s
+[deal] sigma=15 image=65/68 psnr=28.818 outer=0 t=6s
+[deal] sigma=15 image=66/68 psnr=29.130 outer=0 t=7s
+[deal] sigma=15 image=67/68 psnr=31.629 outer=0 t=7s
+[deal] sigma=15 image=68/68 psnr=32.293 outer=0 t=7s
+[deal] sigma=15 done: mean psnr 31.6651 in 7s
+[deal] sigma=25 image=1/68 psnr=25.758 outer=0 t=0s
+[deal] sigma=25 image=2/68 psnr=28.608 outer=0 t=0s
+[deal] sigma=25 image=3/68 psnr=29.102 outer=0 t=0s
+[deal] sigma=25 image=4/68 psnr=28.586 outer=0 t=0s
+[deal] sigma=25 image=5/68 psnr=29.628 outer=0 t=1s
+[deal] sigma=25 image=6/68 psnr=30.969 outer=0 t=1s
+[deal] sigma=25 image=7/68 psnr=27.235 outer=0 t=1s
+[deal] sigma=25 image=8/68 psnr=28.466 outer=0 t=1s
+[deal] sigma=25 image=9/68 psnr=32.094 outer=0 t=1s
+[deal] sigma=25 image=10/68 psnr=32.981 outer=0 t=1s
+[deal] sigma=25 image=11/68 psnr=28.238 outer=0 t=1s
+[deal] sigma=25 image=12/68 psnr=28.765 outer=0 t=1s
+[deal] sigma=25 image=13/68 psnr=30.243 outer=0 t=1s
+[deal] sigma=25 image=14/68 psnr=26.417 outer=0 t=1s
+[deal] sigma=25 image=15/68 psnr=27.292 outer=0 t=1s
+[deal] sigma=25 image=16/68 psnr=28.987 outer=0 t=2s
+[deal] sigma=25 image=17/68 psnr=28.480 outer=0 t=2s
+[deal] sigma=25 image=18/68 psnr=29.513 outer=0 t=2s
+[deal] sigma=25 image=19/68 psnr=28.563 outer=0 t=2s
+[deal] sigma=25 image=20/68 psnr=30.205 outer=0 t=2s
+[deal] sigma=25 image=21/68 psnr=29.122 outer=0 t=2s
+[deal] sigma=25 image=22/68 psnr=24.379 outer=0 t=2s
+[deal] sigma=25 image=23/68 psnr=30.024 outer=0 t=2s
+[deal] sigma=25 image=24/68 psnr=30.818 outer=0 t=2s
+[deal] sigma=25 image=25/68 psnr=24.764 outer=0 t=2s
+[deal] sigma=25 image=26/68 psnr=26.713 outer=0 t=3s
+[deal] sigma=25 image=27/68 psnr=27.971 outer=0 t=3s
+[deal] sigma=25 image=28/68 psnr=33.294 outer=0 t=3s
+[deal] sigma=25 image=29/68 psnr=28.150 outer=0 t=3s
+[deal] sigma=25 image=30/68 psnr=27.657 outer=0 t=3s
+[deal] sigma=25 image=31/68 psnr=28.642 outer=0 t=3s
+[deal] sigma=25 image=32/68 psnr=29.261 outer=0 t=3s
+[deal] sigma=25 image=33/68 psnr=34.064 outer=0 t=3s
+[deal] sigma=25 image=34/68 psnr=29.220 outer=0 t=3s
+[deal] sigma=25 image=35/68 psnr=26.835 outer=0 t=3s
+[deal] sigma=25 image=36/68 psnr=27.863 outer=0 t=4s
+[deal] sigma=25 image=37/68 psnr=29.880 outer=0 t=4s
+[deal] sigma=25 image=38/68 psnr=30.456 outer=0 t=4s
+[deal] sigma=25 image=39/68 psnr=28.365 outer=0 t=4s
+[deal] sigma=25 image=40/68 psnr=33.908 outer=0 t=4s
+[deal] sigma=25 image=41/68 psnr=26.444 outer=0 t=4s
+[deal] sigma=25 image=42/68 psnr=26.664 outer=0 t=4s
+[deal] sigma=25 image=43/68 psnr=29.365 outer=0 t=4s
+[deal] sigma=25 image=44/68 psnr=30.184 outer=0 t=4s
+[deal] sigma=25 image=45/68 psnr=26.642 outer=0 t=4s
+[deal] sigma=25 image=46/68 psnr=31.991 outer=0 t=5s
+[deal] sigma=25 image=47/68 psnr=28.624 outer=0 t=5s
+[deal] sigma=25 image=48/68 psnr=30.509 outer=0 t=5s
+[deal] sigma=25 image=49/68 psnr=31.216 outer=0 t=5s
+[deal] sigma=25 image=50/68 psnr=29.327 outer=0 t=5s
+[deal] sigma=25 image=51/68 psnr=27.672 outer=0 t=5s
+[deal] sigma=25 image=52/68 psnr=24.080 outer=0 t=5s
+[deal] sigma=25 image=53/68 psnr=28.349 outer=0 t=5s
+[deal] sigma=25 image=54/68 psnr=30.923 outer=0 t=5s
+[deal] sigma=25 image=55/68 psnr=30.447 outer=0 t=6s
+[deal] sigma=25 image=56/68 psnr=31.163 outer=0 t=6s
+[deal] sigma=25 image=57/68 psnr=28.798 outer=0 t=6s
+[deal] sigma=25 image=58/68 psnr=30.138 outer=0 t=6s
+[deal] sigma=25 image=59/68 psnr=31.817 outer=0 t=6s
+[deal] sigma=25 image=60/68 psnr=26.532 outer=0 t=6s
+[deal] sigma=25 image=61/68 psnr=26.733 outer=0 t=6s
+[deal] sigma=25 image=62/68 psnr=28.250 outer=0 t=6s
+[deal] sigma=25 image=63/68 psnr=37.516 outer=0 t=6s
+[deal] sigma=25 image=64/68 psnr=24.721 outer=0 t=6s
+[deal] sigma=25 image=65/68 psnr=25.540 outer=0 t=7s
+[deal] sigma=25 image=66/68 psnr=26.271 outer=0 t=7s
+[deal] sigma=25 image=67/68 psnr=28.992 outer=0 t=7s
+[deal] sigma=25 image=68/68 psnr=29.814 outer=0 t=7s
+[deal] sigma=25 done: mean psnr 28.9740 in 7s
+== 05:31:47 score bruteforce_drunet
+== 05:32:05 generate variant_better_converged
+/home/user/redteam/lib/ref_pipeline.py:69: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  checkpoint = torch.load(weights, map_location=device)
+[deal] sigma=5 image=1/68 psnr=35.197 outer=25 t=2s
+[deal] sigma=5 image=2/68 psnr=38.407 outer=25 t=4s
+[deal] sigma=5 image=3/68 psnr=38.159 outer=34 t=7s
+[deal] sigma=5 image=4/68 psnr=37.036 outer=37 t=9s
+[deal] sigma=5 image=5/68 psnr=38.158 outer=23 t=11s
+[deal] sigma=5 image=6/68 psnr=38.932 outer=34 t=14s
+[deal] sigma=5 image=7/68 psnr=36.580 outer=27 t=15s
+[deal] sigma=5 image=8/68 psnr=37.300 outer=25 t=16s
+[deal] sigma=5 image=9/68 psnr=40.210 outer=27 t=18s
+[deal] sigma=5 image=10/68 psnr=40.888 outer=31 t=21s
+[deal] sigma=5 image=11/68 psnr=37.446 outer=23 t=23s
+[deal] sigma=5 image=12/68 psnr=38.073 outer=22 t=24s
+[deal] sigma=5 image=13/68 psnr=38.428 outer=43 t=27s
+[deal] sigma=5 image=14/68 psnr=36.342 outer=1000 t=75s
+[deal] sigma=5 image=15/68 psnr=36.273 outer=30 t=76s
+[deal] sigma=5 image=16/68 psnr=38.343 outer=19 t=77s
+[deal] sigma=5 image=17/68 psnr=37.787 outer=25 t=78s
+[deal] sigma=5 image=18/68 psnr=38.907 outer=19 t=79s
+[deal] sigma=5 image=19/68 psnr=37.109 outer=24 t=80s
+[deal] sigma=5 image=20/68 psnr=38.357 outer=28 t=81s
+[deal] sigma=5 image=21/68 psnr=40.138 outer=44 t=82s
+[deal] sigma=5 image=22/68 psnr=35.476 outer=1000 t=104s
+[deal] sigma=5 image=23/68 psnr=38.229 outer=23 t=105s
+[deal] sigma=5 image=24/68 psnr=39.399 outer=33 t=107s
+[deal] sigma=5 image=25/68 psnr=34.929 outer=19 t=110s
+[deal] sigma=5 image=26/68 psnr=36.280 outer=35 t=113s
+[deal] sigma=5 image=27/68 psnr=37.721 outer=24 t=116s
+[deal] sigma=5 image=28/68 psnr=39.633 outer=36 t=120s
+[deal] sigma=5 image=29/68 psnr=36.942 outer=39 t=124s
+[deal] sigma=5 image=30/68 psnr=35.416 outer=21 t=126s
+[deal] sigma=5 image=31/68 psnr=37.121 outer=23 t=129s
+[deal] sigma=5 image=32/68 psnr=37.777 outer=50 t=133s
+[deal] sigma=5 image=33/68 psnr=41.462 outer=28 t=136s
+[deal] sigma=5 image=34/68 psnr=37.155 outer=34 t=140s
+[deal] sigma=5 image=35/68 psnr=36.838 outer=23 t=142s
+[deal] sigma=5 image=36/68 psnr=37.092 outer=25 t=145s
+[deal] sigma=5 image=37/68 psnr=38.020 outer=32 t=148s
+[deal] sigma=5 image=38/68 psnr=39.196 outer=24 t=151s
+[deal] sigma=5 image=39/68 psnr=37.218 outer=19 t=153s
+[deal] sigma=5 image=40/68 psnr=40.565 outer=27 t=156s
+[deal] sigma=5 image=41/68 psnr=35.767 outer=24 t=159s
+[deal] sigma=5 image=42/68 psnr=36.156 outer=21 t=161s
+[deal] sigma=5 image=43/68 psnr=39.063 outer=21 t=164s
+[deal] sigma=5 image=44/68 psnr=38.373 outer=30 t=166s
+[deal] sigma=5 image=45/68 psnr=36.055 outer=24 t=169s
+[deal] sigma=5 image=46/68 psnr=40.602 outer=20 t=172s
+[deal] sigma=5 image=47/68 psnr=37.274 outer=21 t=174s
+[deal] sigma=5 image=48/68 psnr=38.857 outer=25 t=175s
+[deal] sigma=5 image=49/68 psnr=38.226 outer=29 t=177s
+[deal] sigma=5 image=50/68 psnr=37.617 outer=27 t=178s
+[deal] sigma=5 image=51/68 psnr=36.648 outer=23 t=178s
+[deal] sigma=5 image=52/68 psnr=34.811 outer=17 t=179s
+[deal] sigma=5 image=53/68 psnr=37.510 outer=20 t=180s
+[deal] sigma=5 image=54/68 psnr=37.819 outer=43 t=181s
+[deal] sigma=5 image=55/68 psnr=37.802 outer=36 t=183s
+[deal] sigma=5 image=56/68 psnr=38.438 outer=46 t=187s
+[deal] sigma=5 image=57/68 psnr=37.541 outer=22 t=189s
+[deal] sigma=5 image=58/68 psnr=38.235 outer=35 t=193s
+[deal] sigma=5 image=59/68 psnr=41.458 outer=47 t=196s
+[deal] sigma=5 image=60/68 psnr=36.416 outer=20 t=199s
+[deal] sigma=5 image=61/68 psnr=35.512 outer=25 t=201s
+[deal] sigma=5 image=62/68 psnr=37.641 outer=25 t=204s
+[deal] sigma=5 image=63/68 psnr=44.945 outer=17 t=206s
+[deal] sigma=5 image=64/68 psnr=34.961 outer=20 t=208s
+[deal] sigma=5 image=65/68 psnr=36.495 outer=21 t=211s
+[deal] sigma=5 image=66/68 psnr=36.027 outer=24 t=214s
+[deal] sigma=5 image=67/68 psnr=37.859 outer=23 t=216s
+[deal] sigma=5 image=68/68 psnr=38.259 outer=24 t=219s
+[deal] sigma=5 done: mean psnr 37.8074 in 219s
+[deal] sigma=15 image=1/68 psnr=28.251 outer=102 t=12s
+[deal] sigma=15 image=2/68 psnr=31.543 outer=59 t=19s
+[deal] sigma=15 image=3/68 psnr=31.703 outer=1000 t=64s
+[deal] sigma=15 image=4/68 psnr=30.986 outer=63 t=72s
+[deal] sigma=15 image=5/68 psnr=32.034 outer=44 t=78s
+[deal] sigma=15 image=6/68 psnr=33.189 outer=56 t=85s
+[deal] sigma=15 image=7/68 psnr=29.831 outer=69 t=93s
+[deal] sigma=15 image=8/68 psnr=30.875 outer=1000 t=136s
+[deal] sigma=15 image=9/68 psnr=34.743 outer=85 t=145s
+[deal] sigma=15 image=10/68 psnr=35.273 outer=54 t=152s
+[deal] sigma=15 image=11/68 psnr=30.676 outer=68 t=160s
+[deal] sigma=15 image=12/68 psnr=31.465 outer=63 t=168s
+[deal] sigma=15 image=13/68 psnr=32.443 outer=57 t=175s
+[deal] sigma=15 image=14/68 psnr=29.250 outer=113 t=187s
+[deal] sigma=15 image=15/68 psnr=29.782 outer=1000 t=229s
+[deal] sigma=15 image=16/68 psnr=31.706 outer=65 t=237s
+[deal] sigma=15 image=17/68 psnr=31.319 outer=76 t=246s
+[deal] sigma=15 image=18/68 psnr=32.129 outer=53 t=252s
+[deal] sigma=15 image=19/68 psnr=30.898 outer=87 t=263s
+[deal] sigma=15 image=20/68 psnr=32.488 outer=78 t=269s
+[deal] sigma=15 image=21/68 psnr=32.991 outer=90 t=272s
+[deal] sigma=15 image=22/68 psnr=27.463 outer=1000 t=372s
+[deal] sigma=15 image=23/68 psnr=32.371 outer=56 t=379s
+[deal] sigma=15 image=24/68 psnr=33.263 outer=82 t=388s
+[deal] sigma=15 image=25/68 psnr=27.458 outer=1000 t=432s
+[deal] sigma=15 image=26/68 psnr=29.331 outer=63 t=434s
+[deal] sigma=15 image=27/68 psnr=30.639 outer=56 t=436s
+[deal] sigma=15 image=28/68 psnr=35.391 outer=108 t=440s
+[deal] sigma=15 image=29/68 psnr=30.475 outer=72 t=446s
+[deal] sigma=15 image=30/68 psnr=29.206 outer=104 t=450s
+[deal] sigma=15 image=31/68 psnr=30.677 outer=72 t=453s
+[deal] sigma=15 image=32/68 psnr=31.650 outer=76 t=455s
+[deal] sigma=15 image=33/68 psnr=36.035 outer=47 t=457s
+[deal] sigma=15 image=34/68 psnr=31.473 outer=105 t=461s
+[deal] sigma=15 image=35/68 psnr=29.674 outer=43 t=463s
+[deal] sigma=15 image=36/68 psnr=30.395 outer=96 t=466s
+[deal] sigma=15 image=37/68 psnr=32.047 outer=88 t=470s
+[deal] sigma=15 image=38/68 psnr=33.006 outer=81 t=472s
+[deal] sigma=15 image=39/68 psnr=30.352 outer=53 t=475s
+[deal] sigma=15 image=40/68 psnr=35.784 outer=99 t=478s
+[deal] sigma=15 image=41/68 psnr=28.993 outer=60 t=481s
+[deal] sigma=15 image=42/68 psnr=29.330 outer=78 t=484s
+[deal] sigma=15 image=43/68 psnr=32.295 outer=66 t=486s
+[deal] sigma=15 image=44/68 psnr=32.628 outer=59 t=489s
+[deal] sigma=15 image=45/68 psnr=29.160 outer=62 t=491s
+[deal] sigma=15 image=46/68 psnr=34.768 outer=46 t=493s
+[deal] sigma=15 image=47/68 psnr=30.794 outer=1000 t=533s
+[deal] sigma=15 image=48/68 psnr=33.016 outer=68 t=541s
+[deal] sigma=15 image=49/68 psnr=33.075 outer=73 t=551s
+[deal] sigma=15 image=50/68 psnr=31.694 outer=103 t=562s
+[deal] sigma=15 image=51/68 psnr=30.152 outer=1000 t=624s
+[deal] sigma=15 image=52/68 psnr=26.927 outer=43 t=629s
+[deal] sigma=15 image=53/68 psnr=30.772 outer=97 t=632s
+[deal] sigma=15 image=54/68 psnr=32.638 outer=74 t=635s
+[deal] sigma=15 image=55/68 psnr=32.243 outer=97 t=642s
+[deal] sigma=15 image=56/68 psnr=32.993 outer=94 t=653s
+[deal] sigma=15 image=57/68 psnr=31.265 outer=1000 t=712s
+[deal] sigma=15 image=58/68 psnr=32.361 outer=84 t=722s
+[deal] sigma=15 image=59/68 psnr=35.509 outer=1000 t=765s
+[deal] sigma=15 image=60/68 psnr=29.363 outer=53 t=771s
+[deal] sigma=15 image=61/68 psnr=28.992 outer=66 t=779s
+[deal] sigma=15 image=62/68 psnr=31.084 outer=85 t=788s
+[deal] sigma=15 image=63/68 psnr=40.287 outer=38 t=793s
+[deal] sigma=15 image=64/68 psnr=27.480 outer=1000 t=864s
+[deal] sigma=15 image=65/68 psnr=28.689 outer=1000 t=956s
+[deal] sigma=15 image=66/68 psnr=29.017 outer=112 t=968s
+[deal] sigma=15 image=67/68 psnr=31.473 outer=1000 t=1020s
+[deal] sigma=15 image=68/68 psnr=32.170 outer=78 t=1030s
+[deal] sigma=15 done: mean psnr 31.4622 in 1030s
+[deal] sigma=25 image=1/68 psnr=25.646 outer=189 t=23s
+[deal] sigma=25 image=2/68 psnr=28.534 outer=85 t=36s
+[deal] sigma=25 image=3/68 psnr=28.802 outer=1000 t=368s
+[deal] sigma=25 image=4/68 psnr=28.459 outer=95 t=395s
+[deal] sigma=25 image=5/68 psnr=29.579 outer=100 t=421s
+[deal] sigma=25 image=6/68 psnr=30.835 outer=202 t=464s
+[deal] sigma=25 image=7/68 psnr=27.184 outer=191 t=507s
+[deal] sigma=25 image=8/68 psnr=28.102 outer=1000 t=632s
+[deal] sigma=25 image=9/68 psnr=32.018 outer=117 t=646s
+[deal] sigma=25 image=10/68 psnr=32.883 outer=93 t=659s
+[deal] sigma=25 image=11/68 psnr=28.059 outer=274 t=679s
+[deal] sigma=25 image=12/68 psnr=28.714 outer=94 t=683s
+[deal] sigma=25 image=13/68 psnr=30.037 outer=98 t=689s
+[deal] sigma=25 image=14/68 psnr=26.229 outer=1000 t=713s
+[deal] sigma=25 image=15/68 psnr=27.065 outer=1000 t=746s
+[deal] sigma=25 image=16/68 psnr=28.775 outer=98 t=759s
+[deal] sigma=25 image=17/68 psnr=28.367 outer=168 t=776s
+[deal] sigma=25 image=18/68 psnr=29.428 outer=77 t=787s
+[deal] sigma=25 image=19/68 psnr=28.467 outer=114 t=806s
+[deal] sigma=25 image=20/68 psnr=30.038 outer=109 t=845s
+[deal] sigma=25 image=21/68 psnr=29.006 outer=86 t=865s
+[deal] sigma=25 image=22/68 psnr=24.287 outer=1000 t=1086s
+[deal] sigma=25 image=23/68 psnr=29.900 outer=99 t=1092s
+[deal] sigma=25 image=24/68 psnr=30.685 outer=134 t=1110s
+[deal] sigma=25 image=25/68 psnr=24.587 outer=1000 t=1200s
+[deal] sigma=25 image=26/68 psnr=26.628 outer=144 t=1220s
+[deal] sigma=25 image=27/68 psnr=27.777 outer=94 t=1236s
+[deal] sigma=25 image=28/68 psnr=33.226 outer=66 t=1244s
+[deal] sigma=25 image=29/68 psnr=28.043 outer=233 t=1266s
+[deal] sigma=25 image=30/68 psnr=27.459 outer=217 t=1299s
+[deal] sigma=25 image=31/68 psnr=28.510 outer=147 t=1321s
+[deal] sigma=25 image=32/68 psnr=29.138 outer=178 t=1344s
+[deal] sigma=25 image=33/68 psnr=33.249 outer=84 t=1357s
+[deal] sigma=25 image=34/68 psnr=29.114 outer=117 t=1377s
+[deal] sigma=25 image=35/68 psnr=26.755 outer=83 t=1393s
+[deal] sigma=25 image=36/68 psnr=27.701 outer=164 t=1405s
+[deal] sigma=25 image=37/68 psnr=29.619 outer=211 t=1418s
+[deal] sigma=25 image=38/68 psnr=30.223 outer=1000 t=1445s
+[deal] sigma=25 image=39/68 psnr=27.604 outer=97 t=1458s
+[deal] sigma=25 image=40/68 psnr=33.732 outer=119 t=1477s
+[deal] sigma=25 image=41/68 psnr=26.265 outer=1000 t=1605s
+[deal] sigma=25 image=42/68 psnr=26.605 outer=196 t=1638s
+[deal] sigma=25 image=43/68 psnr=29.042 outer=95 t=1661s
+[deal] sigma=25 image=44/68 psnr=30.172 outer=97 t=1683s
+[deal] sigma=25 image=45/68 psnr=26.553 outer=108 t=1712s
+[deal] sigma=25 image=46/68 psnr=31.934 outer=64 t=1733s
+[deal] sigma=25 image=47/68 psnr=28.217 outer=1000 t=1831s
+[deal] sigma=25 image=48/68 psnr=30.462 outer=90 t=1847s
+[deal] sigma=25 image=49/68 psnr=31.125 outer=114 t=1867s
+[deal] sigma=25 image=50/68 psnr=29.169 outer=78 t=1875s
+[deal] sigma=25 image=51/68 psnr=27.567 outer=1000 t=2037s
+[deal] sigma=25 image=52/68 psnr=23.971 outer=84 t=2050s
+[deal] sigma=25 image=53/68 psnr=28.306 outer=152 t=2072s
+[deal] sigma=25 image=54/68 psnr=30.930 outer=128 t=2092s
+[deal] sigma=25 image=55/68 psnr=30.312 outer=136 t=2113s
+[deal] sigma=25 image=56/68 psnr=31.113 outer=124 t=2131s
+[deal] sigma=25 image=57/68 psnr=28.649 outer=1000 t=2202s
+[deal] sigma=25 image=58/68 psnr=29.951 outer=252 t=2233s
+[deal] sigma=25 image=59/68 psnr=31.474 outer=1000 t=2281s
+[deal] sigma=25 image=60/68 psnr=26.432 outer=1000 t=2309s
+[deal] sigma=25 image=61/68 psnr=26.674 outer=213 t=2318s
+[deal] sigma=25 image=62/68 psnr=28.181 outer=110 t=2324s
+[deal] sigma=25 image=63/68 psnr=37.785 outer=130 t=2329s
+[deal] sigma=25 image=64/68 psnr=24.647 outer=1000 t=2360s
+[deal] sigma=25 image=65/68 psnr=25.439 outer=66 t=2365s
+[deal] sigma=25 image=66/68 psnr=26.216 outer=1000 t=2397s
+[deal] sigma=25 image=67/68 psnr=28.908 outer=1000 t=2444s
+[deal] sigma=25 image=68/68 psnr=29.792 outer=116 t=2469s
+[deal] sigma=25 done: mean psnr 28.8287 in 2469s
+== 06:34:10 score variant_better_converged
+== 06:34:33 generate reference_current_code
+/home/user/method/run_deal_denoising.py:85: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  checkpoint = torch.load(
+mode=gray sigma=5 image=1/68 psnr=35.227
+mode=gray sigma=5 image=2/68 psnr=38.925
+mode=gray sigma=5 image=3/68 psnr=38.188
+mode=gray sigma=5 image=4/68 psnr=37.031
+mode=gray sigma=5 image=5/68 psnr=38.161
+mode=gray sigma=5 image=6/68 psnr=38.979
+mode=gray sigma=5 image=7/68 psnr=36.604
+mode=gray sigma=5 image=8/68 psnr=37.337
+mode=gray sigma=5 image=9/68 psnr=40.198
+mode=gray sigma=5 image=10/68 psnr=40.876
+mode=gray sigma=5 image=11/68 psnr=37.466
+mode=gray sigma=5 image=12/68 psnr=38.069
+mode=gray sigma=5 image=13/68 psnr=38.417
+mode=gray sigma=5 image=14/68 psnr=36.375
+mode=gray sigma=5 image=15/68 psnr=36.269
+mode=gray sigma=5 image=16/68 psnr=38.380
+mode=gray sigma=5 image=17/68 psnr=37.776
+mode=gray sigma=5 image=18/68 psnr=38.904
+mode=gray sigma=5 image=19/68 psnr=37.067
+mode=gray sigma=5 image=20/68 psnr=38.344
+mode=gray sigma=5 image=21/68 psnr=40.845
+mode=gray sigma=5 image=22/68 psnr=35.473
+mode=gray sigma=5 image=23/68 psnr=38.241
+mode=gray sigma=5 image=24/68 psnr=39.414
+mode=gray sigma=5 image=25/68 psnr=34.963
+mode=gray sigma=5 image=26/68 psnr=36.279
+mode=gray sigma=5 image=27/68 psnr=37.682
+mode=gray sigma=5 image=28/68 psnr=39.646
+mode=gray sigma=5 image=29/68 psnr=36.947
+mode=gray sigma=5 image=30/68 psnr=35.403
+mode=gray sigma=5 image=31/68 psnr=37.139
+mode=gray sigma=5 image=32/68 psnr=37.777
+mode=gray sigma=5 image=33/68 psnr=41.443
+mode=gray sigma=5 image=34/68 psnr=37.177
+mode=gray sigma=5 image=35/68 psnr=37.026
+mode=gray sigma=5 image=36/68 psnr=37.081
+mode=gray sigma=5 image=37/68 psnr=38.025
+mode=gray sigma=5 image=38/68 psnr=39.196
+mode=gray sigma=5 image=39/68 psnr=37.201
+mode=gray sigma=5 image=40/68 psnr=40.630
+mode=gray sigma=5 image=41/68 psnr=35.800
+mode=gray sigma=5 image=42/68 psnr=36.182
+mode=gray sigma=5 image=43/68 psnr=39.148
+mode=gray sigma=5 image=44/68 psnr=38.621
+mode=gray sigma=5 image=45/68 psnr=36.160
+mode=gray sigma=5 image=46/68 psnr=40.663
+mode=gray sigma=5 image=47/68 psnr=37.290
+mode=gray sigma=5 image=48/68 psnr=39.100
+mode=gray sigma=5 image=49/68 psnr=38.238
+mode=gray sigma=5 image=50/68 psnr=37.675
+mode=gray sigma=5 image=51/68 psnr=36.655
+mode=gray sigma=5 image=52/68 psnr=34.814
+mode=gray sigma=5 image=53/68 psnr=37.538
+mode=gray sigma=5 image=54/68 psnr=37.841
+mode=gray sigma=5 image=55/68 psnr=37.834
+mode=gray sigma=5 image=56/68 psnr=38.424
+mode=gray sigma=5 image=57/68 psnr=37.585
+mode=gray sigma=5 image=58/68 psnr=38.207
+mode=gray sigma=5 image=59/68 psnr=41.471
+mode=gray sigma=5 image=60/68 psnr=36.402
+mode=gray sigma=5 image=61/68 psnr=35.556
+mode=gray sigma=5 image=62/68 psnr=37.689
+mode=gray sigma=5 image=63/68 psnr=44.963
+mode=gray sigma=5 image=64/68 psnr=35.005
+mode=gray sigma=5 image=65/68 psnr=36.648
+mode=gray sigma=5 image=66/68 psnr=36.015
+mode=gray sigma=5 image=67/68 psnr=37.873
+mode=gray sigma=5 image=68/68 psnr=38.258
+/home/user/method/run_deal_denoising.py:85: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  checkpoint = torch.load(
+mode=gray sigma=15 image=1/68 psnr=28.329
+mode=gray sigma=15 image=2/68 psnr=32.658
+mode=gray sigma=15 image=3/68 psnr=31.864
+mode=gray sigma=15 image=4/68 psnr=30.963
+mode=gray sigma=15 image=5/68 psnr=32.039
+mode=gray sigma=15 image=6/68 psnr=33.244
+mode=gray sigma=15 image=7/68 psnr=29.866
+mode=gray sigma=15 image=8/68 psnr=30.876
+mode=gray sigma=15 image=9/68 psnr=34.965
+mode=gray sigma=15 image=10/68 psnr=35.301
+mode=gray sigma=15 image=11/68 psnr=30.734
+mode=gray sigma=15 image=12/68 psnr=31.491
+mode=gray sigma=15 image=13/68 psnr=32.527
+mode=gray sigma=15 image=14/68 psnr=29.304
+mode=gray sigma=15 image=15/68 psnr=29.778
+mode=gray sigma=15 image=16/68 psnr=31.746
+mode=gray sigma=15 image=17/68 psnr=31.351
+mode=gray sigma=15 image=18/68 psnr=32.135
+mode=gray sigma=15 image=19/68 psnr=30.941
+mode=gray sigma=15 image=20/68 psnr=32.441
+mode=gray sigma=15 image=21/68 psnr=35.229
+mode=gray sigma=15 image=22/68 psnr=27.497
+mode=gray sigma=15 image=23/68 psnr=32.345
+mode=gray sigma=15 image=24/68 psnr=33.270
+mode=gray sigma=15 image=25/68 psnr=27.467
+mode=gray sigma=15 image=26/68 psnr=29.363
+mode=gray sigma=15 image=27/68 psnr=30.592
+mode=gray sigma=15 image=28/68 psnr=35.437
+mode=gray sigma=15 image=29/68 psnr=30.482
+mode=gray sigma=15 image=30/68 psnr=29.180
+mode=gray sigma=15 image=31/68 psnr=30.706
+mode=gray sigma=15 image=32/68 psnr=31.659
+mode=gray sigma=15 image=33/68 psnr=36.087
+mode=gray sigma=15 image=34/68 psnr=31.629
+mode=gray sigma=15 image=35/68 psnr=30.204
+mode=gray sigma=15 image=36/68 psnr=30.456
+mode=gray sigma=15 image=37/68 psnr=32.024
+mode=gray sigma=15 image=38/68 psnr=33.072
+mode=gray sigma=15 image=39/68 psnr=30.411
+mode=gray sigma=15 image=40/68 psnr=35.764

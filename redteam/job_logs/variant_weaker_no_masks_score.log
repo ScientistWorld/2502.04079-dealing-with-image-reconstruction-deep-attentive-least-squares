@@ -1,0 +1,1 @@
+result: rc=0 rank_proxy_raw=-16.2963 missing=0 psnr={'denoising_bsd68_gray_sigma_5': 22.426401542385, 'denoising_bsd68_gray_sigma_15': 20.875981252497976, 'denoising_bsd68_gray_sigma_25': 20.3344635834928}

@@ -1,0 +1,113 @@
+{
+  "slice": "train",
+  "experiments": {
+    "denoising_bsd68_gray_sigma_15": {
+      "results": {
+        "gaussian_smoothing": {
+          "psnr_db": 26.96953784269354,
+          "ssim": 0.9688606913919289,
+          "mean_absolute_error": 0.031902498538222385,
+          "output_range_violation": 0.0,
+          "noisy_psnr_db": 24.835380907559475,
+          "psnr_gain_db": 2.1341569351340652,
+          "num_images": 34.0,
+          "param_count_M": 0.0
+        },
+        "noisy_identity": {
+          "psnr_db": 24.834574785481113,
+          "ssim": 0.9570846076530964,
+          "mean_absolute_error": 0.04551256897256655,
+          "output_range_violation": 0.0,
+          "noisy_psnr_db": 24.834574785481113,
+          "psnr_gain_db": 0.0,
+          "num_images": 34.0,
+          "param_count_M": 0.0
+        },
+        "deal": {
+          "psnr_db": 30.169810862604397,
+          "ssim": 0.9860928542139765,
+          "mean_absolute_error": 0.023019916227306512,
+          "output_range_violation": 0.0,
+          "noisy_psnr_db": 24.838508250902446,
+          "psnr_gain_db": 5.33130261170195,
+          "num_images": 34.0,
+          "param_count_M": 0.46857,
+          "mean_outer_iterations": 5.0,
+          "mean_last_cg_iterations": 15.294117647058824
+        }
+      }
+    },
+    "denoising_bsd68_gray_sigma_25": {
+      "results": {
+        "gaussian_smoothing": {
+          "psnr_db": 25.776818951943095,
+          "ssim": 0.9612098519801165,
+          "mean_absolute_error": 0.03839013385860359,
+          "output_range_violation": 0.0,
+          "noisy_psnr_db": 20.53406702892473,
+          "psnr_gain_db": 5.242751923018364,
+          "num_images": 34.0,
+          "param_count_M": 0.0
+        },
+        "noisy_identity": {
+          "psnr_db": 20.53298479668341,
+          "ssim": 0.8930490632851454,
+          "mean_absolute_error": 0.0745762592071996,
+          "output_range_violation": 0.0,
+          "noisy_psnr_db": 20.53298479668341,
+          "psnr_gain_db": 0.0,
+          "num_images": 34.0,
+          "param_count_M": 0.0
+        },
+        "deal": {
+          "psnr_db": 27.203123933697434,
+          "ssim": 0.9717087349500039,
+          "mean_absolute_error": 0.03238680871093974,
+          "output_range_violation": 0.0,
+          "noisy_psnr_db": 20.541293709246958,
+          "psnr_gain_db": 6.661830224450476,
+          "num_images": 34.0,
+          "param_count_M": 0.46857,
+          "mean_outer_iterations": 5.0,
+          "mean_last_cg_iterations": 18.58823529411765
+        }
+      }
+    },
+    "denoising_bsd68_gray_sigma_5": {
+      "results": {
+        "gaussian_smoothing": {
+          "psnr_db": 27.805394392893643,
+          "ssim": 0.9727374529830903,
+          "mean_absolute_error": 0.02694852283114896,
+          "output_range_violation": 0.0,
+          "noisy_psnr_db": 34.23896249381492,
+          "psnr_gain_db": -6.433568100921274,
+          "num_images": 34.0,
+          "param_count_M": 0.0
+        },
+        "noisy_identity": {
+          "psnr_db": 34.23612096130611,
+          "ssim": 0.9948982293646805,
+          "mean_absolute_error": 0.015429626684635878,
+          "output_range_violation": 0.0,
+          "noisy_psnr_db": 34.23612096130611,
+          "psnr_gain_db": 0.0,
+          "num_images": 34.0,
+          "param_count_M": 0.0
+        },
+        "deal": {
+          "psnr_db": 37.5334361173922,
+          "ssim": 0.9975834718017417,
+          "mean_absolute_error": 0.01017191945849096,
+          "output_range_violation": 0.0,
+          "noisy_psnr_db": 34.237861337138675,
+          "psnr_gain_db": 3.2955747802535242,
+          "num_images": 34.0,
+          "param_count_M": 0.46857,
+          "mean_outer_iterations": 5.0,
+          "mean_last_cg_iterations": 8.676470588235293
+        }
+      }
+    }
+  }
+}

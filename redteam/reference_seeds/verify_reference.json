@@ -9,10 +9,17 @@
       "recon_checks": [
         {
           "index": 0,
-          "max_abs_diff_vs_reference": 7.18235969543457e-05,
-          "psnr_rerun": 35.19723179520734,
+          "max_abs_diff_vs_reference": 9.167194366455078e-05,
+          "psnr_rerun": 35.19723099751002,
           "psnr_reference": 35.19723306907181,
           "outer_iterations": 22
+        },
+        {
+          "index": 1,
+          "max_abs_diff_vs_reference": 4.106760025024414e-05,
+          "psnr_rerun": 38.40640667454978,
+          "psnr_reference": 38.406410414576044,
+          "outer_iterations": 23
         }
       ]
     },
@@ -21,10 +28,17 @@
       "recon_checks": [
         {
           "index": 0,
-          "max_abs_diff_vs_reference": 0.00011476874351501465,
-          "psnr_rerun": 28.250059220416862,
+          "max_abs_diff_vs_reference": 0.00013297796249389648,
+          "psnr_rerun": 28.250057815864686,
           "psnr_reference": 28.250063660828864,
           "outer_iterations": 60
+        },
+        {
+          "index": 1,
+          "max_abs_diff_vs_reference": 6.878376007080078e-05,
+          "psnr_rerun": 31.54330884096412,
+          "psnr_reference": 31.54331008960167,
+          "outer_iterations": 52
         }
       ]
     },
@@ -33,9 +47,16 @@
       "recon_checks": [
         {
           "index": 0,
-          "max_abs_diff_vs_reference": 8.052587509155273e-05,
-          "psnr_rerun": 25.643076342556483,
+          "max_abs_diff_vs_reference": 5.899369716644287e-05,
+          "psnr_rerun": 25.643070736372813,
           "psnr_reference": 25.643075939535464,
+          "outer_iterations": 60
+        },
+        {
+          "index": 1,
+          "max_abs_diff_vs_reference": 7.981061935424805e-05,
+          "psnr_rerun": 28.533918622889054,
+          "psnr_reference": 28.53391897292709,
           "outer_iterations": 60
         }
       ]

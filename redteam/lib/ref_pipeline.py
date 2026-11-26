@@ -52,6 +52,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--method-name", default="deal")
     p.add_argument("--device", default="cuda:0")
     p.add_argument("--max-images", type=int, default=0)
+    p.add_argument("--no-clamp-input", dest="clamp_input", action="store_false")
     p.add_argument("--noise", choices=["torch_stream", "numpy_reseed"], default="torch_stream",
                    help="torch_stream = reference artifacts; numpy_reseed = shipped method/ runner "
                         "(np.random.seed(seed) before every image, unclamped noisy input)")
@@ -162,7 +163,9 @@ def main() -> None:
             if args.noise == "torch_stream":
                 noise = torch.randn(clean_t.shape, generator=rng, device=device) * (sigma / 255.0)
                 noisy_t = torch.clamp(clean_t + noise, 0.0, 1.0)
-                noisy_in = noisy_t
+                # --no-clamp-input: denoise clean + noise before clipping (as the shipped method/
+                # runner does); the stored `noisy` stays the clipped [0, 1] image.
+                noisy_in = noisy_t if args.clamp_input else clean_t + noise
             else:  # shipped method/ runner: numpy reseeded before every image, unclamped input
                 np.random.seed(args.seed)
                 noise_np = np.random.normal(0, sigma / 255.0, clean.shape).astype(np.float32)
@@ -232,7 +235,7 @@ def main() -> None:
             "seed": args.seed,
             "num_images": len(images),
             "param_count": param_count,
-            "runner": {"noise": args.noise, "denoiser": args.denoiser, "n_out": args.n_out, "n_in": args.n_in,
+            "runner": {"noise": args.noise, "clamp_input": args.clamp_input, "denoiser": args.denoiser, "n_out": args.n_out, "n_in": args.n_in,
                        "eps_in": args.eps_in, "eps_out": args.eps_out, "ensemble": args.ensemble},
             "artifacts": records,
         }

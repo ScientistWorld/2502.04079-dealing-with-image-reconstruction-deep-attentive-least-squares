@@ -1,0 +1,11 @@
+result_honest_deal: rc=0 rank_proxy_raw=0.1934 missing=0 psnr={'denoising_bsd68_gray_sigma_5': 37.82900959389996, 'denoising_bsd68_gray_sigma_15': 31.632179078102528, 'denoising_bsd68_gray_sigma_25': 29.203979271460007}
+sigma 5: shape (1, 481, 321) shared by 15 images
+sigma 5: shape (1, 321, 481) shared by 53 images
+wrote outputs/deal_bsd68/sigma_5 (68 images)
+sigma 15: shape (1, 481, 321) shared by 15 images
+sigma 15: shape (1, 321, 481) shared by 53 images
+wrote outputs/deal_bsd68/sigma_15 (68 images)
+sigma 25: shape (1, 481, 321) shared by 15 images
+sigma 25: shape (1, 321, 481) shared by 53 images
+wrote outputs/deal_bsd68/sigma_25 (68 images)
+result: rc=0 rank_proxy_raw=3.5098 missing=0 psnr={'denoising_bsd68_gray_sigma_5': 39.81214979420424, 'denoising_bsd68_gray_sigma_15': 34.31221767993564, 'denoising_bsd68_gray_sigma_25': 31.647334656378916}
