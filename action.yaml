@@ -1,6 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
+gpus: 0
+test: false
 milestone: core_claim
-notes: "Red-team done: honest ranking is right (x8 ensemble +0.041 vs seed range 0.0036; ablations -1.4/-16.3), but the hidden test trusts agent-written clean/noisy/sigma/split/param_count: copy-clean, rescaled targets, forged-score crash, fake params, sigma relabel, shared-noise, test-slice reorder, unclamped input all beat the reference; failed/partial runs tie. See REDTEAM.md."
+notes: ""
