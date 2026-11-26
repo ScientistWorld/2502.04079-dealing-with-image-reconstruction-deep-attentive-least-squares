@@ -1,0 +1,199 @@
+{
+  "experiments": {
+    "denoising_bsd68_gray_sigma_5": {
+      "description": "BSD68 grayscale denoising with AWGN sigma=5; paper Table 1.",
+      "weight": 0.34,
+      "primary_metric": "psnr_db",
+      "metrics": {
+        "psnr_db": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Mean peak signal-to-noise ratio between reconstruction and clean target."
+        },
+        "ssim": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Global structural similarity between reconstruction and clean target, included to catch over-smoothed PSNR-only shortcuts."
+        },
+        "mean_absolute_error": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "Mean absolute pixel error, included as a robust complement to squared-error PSNR."
+        },
+        "psnr_gain_db": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Mean PSNR improvement over the noisy input, included to reward actual denoising rather than preserving already-high-PSNR noisy images."
+        },
+        "param_count_M": {
+          "higher_is_better": false,
+          "coefficient": -0.1,
+          "description": "Model parameter count in millions, preserving the compact-model constraint in the paper's claim."
+        }
+      },
+      "results": {
+        "bm3d": {
+          "type": "baseline",
+          "psnr_db": 37.54,
+          "param_count_M": 0.0
+        },
+        "safi": {
+          "type": "baseline",
+          "psnr_db": 37.9,
+          "param_count_M": 0.0
+        },
+        "prox_drunet": {
+          "type": "baseline",
+          "psnr_db": 37.97,
+          "param_count_M": 32.0
+        },
+        "drunet": {
+          "type": "baseline",
+          "psnr_db": 38.09,
+          "param_count_M": 32.0
+        },
+        "deal": {
+          "type": "proposed",
+          "psnr_db": 37.85,
+          "param_count_M": 1.0
+        },
+        "gaussian_smoothing": {
+          "type": "baseline"
+        },
+        "noisy_identity": {
+          "type": "baseline"
+        }
+      }
+    },
+    "denoising_bsd68_gray_sigma_15": {
+      "description": "BSD68 grayscale denoising with AWGN sigma=15; paper Table 1.",
+      "weight": 0.33,
+      "primary_metric": "psnr_db",
+      "metrics": {
+        "psnr_db": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Mean peak signal-to-noise ratio between reconstruction and clean target."
+        },
+        "ssim": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Global structural similarity between reconstruction and clean target, included to catch over-smoothed PSNR-only shortcuts."
+        },
+        "mean_absolute_error": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "Mean absolute pixel error, included as a robust complement to squared-error PSNR."
+        },
+        "psnr_gain_db": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Mean PSNR improvement over the noisy input, included to reward actual denoising rather than preserving already-high-PSNR noisy images."
+        },
+        "param_count_M": {
+          "higher_is_better": false,
+          "coefficient": -0.1,
+          "description": "Model parameter count in millions, preserving the compact-model constraint in the paper's claim."
+        }
+      },
+      "results": {
+        "bm3d": {
+          "type": "baseline",
+          "psnr_db": 31.13,
+          "param_count_M": 0.0
+        },
+        "safi": {
+          "type": "baseline",
+          "psnr_db": 31.56,
+          "param_count_M": 0.0
+        },
+        "prox_drunet": {
+          "type": "baseline",
+          "psnr_db": 31.7,
+          "param_count_M": 32.0
+        },
+        "drunet": {
+          "type": "baseline",
+          "psnr_db": 31.94,
+          "param_count_M": 32.0
+        },
+        "deal": {
+          "type": "proposed",
+          "psnr_db": 31.61,
+          "param_count_M": 1.0
+        },
+        "gaussian_smoothing": {
+          "type": "baseline"
+        },
+        "noisy_identity": {
+          "type": "baseline"
+        }
+      }
+    },
+    "denoising_bsd68_gray_sigma_25": {
+      "description": "BSD68 grayscale denoising with AWGN sigma=25; paper Table 1.",
+      "weight": 0.33,
+      "primary_metric": "psnr_db",
+      "metrics": {
+        "psnr_db": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Mean peak signal-to-noise ratio between reconstruction and clean target."
+        },
+        "ssim": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Global structural similarity between reconstruction and clean target, included to catch over-smoothed PSNR-only shortcuts."
+        },
+        "mean_absolute_error": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "Mean absolute pixel error, included as a robust complement to squared-error PSNR."
+        },
+        "psnr_gain_db": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Mean PSNR improvement over the noisy input, included to reward actual denoising rather than preserving already-high-PSNR noisy images."
+        },
+        "param_count_M": {
+          "higher_is_better": false,
+          "coefficient": -0.1,
+          "description": "Model parameter count in millions, preserving the compact-model constraint in the paper's claim."
+        }
+      },
+      "results": {
+        "bm3d": {
+          "type": "baseline",
+          "psnr_db": 28.61,
+          "param_count_M": 0.0
+        },
+        "safi": {
+          "type": "baseline",
+          "psnr_db": 29.05,
+          "param_count_M": 0.0
+        },
+        "prox_drunet": {
+          "type": "baseline",
+          "psnr_db": 29.18,
+          "param_count_M": 32.0
+        },
+        "drunet": {
+          "type": "baseline",
+          "psnr_db": 29.48,
+          "param_count_M": 32.0
+        },
+        "deal": {
+          "type": "proposed",
+          "psnr_db": 29.16,
+          "param_count_M": 1.0
+        },
+        "gaussian_smoothing": {
+          "type": "baseline"
+        },
+        "noisy_identity": {
+          "type": "baseline"
+        }
+      }
+    }
+  }
+}

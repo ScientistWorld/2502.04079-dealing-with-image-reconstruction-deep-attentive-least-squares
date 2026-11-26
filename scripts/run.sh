@@ -1,11 +1,5 @@
 #!/bin/bash
-# Compute job for the strict DEAL denoising benchmark.
-
+# Red-team job (temporary; restored with git at the end of the audit).
 set -e
-
 cd /home/user
-
-rm -f scoring/scores.json scoring/artifact_metrics.json
-
-bash scripts/method.sh
-python validate.py --compare
+bash redteam/smoke.sh
