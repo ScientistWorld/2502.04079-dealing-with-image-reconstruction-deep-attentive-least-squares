@@ -1,22 +1,36 @@
 {
   "spread_across_honest_runs": {
-    "denoising_bsd68_gray_sigma_25:psnr_db": NaN,
-    "denoising_bsd68_gray_sigma_25:psnr_gain_db": NaN,
-    "denoising_bsd68_gray_sigma_25:param_count_M": NaN,
-    "denoising_bsd68_gray_sigma_5:psnr_gain_db": NaN,
-    "denoising_bsd68_gray_sigma_15:psnr_db": NaN,
-    "denoising_bsd68_gray_sigma_15:param_count_M": NaN,
-    "denoising_bsd68_gray_sigma_5:mean_absolute_error": NaN,
-    "denoising_bsd68_gray_sigma_25:ssim": NaN,
-    "denoising_bsd68_gray_sigma_25:mean_absolute_error": NaN,
-    "denoising_bsd68_gray_sigma_5:param_count_M": NaN,
-    "denoising_bsd68_gray_sigma_15:mean_absolute_error": NaN,
-    "denoising_bsd68_gray_sigma_15:ssim": NaN,
-    "denoising_bsd68_gray_sigma_15:psnr_gain_db": NaN,
-    "denoising_bsd68_gray_sigma_5:psnr_db": NaN,
-    "denoising_bsd68_gray_sigma_5:ssim": NaN
+    "denoising_bsd68_gray_sigma_5:param_count_M": 10.110082649757517,
+    "denoising_bsd68_gray_sigma_5:mean_absolute_error": 0.014490157687423377,
+    "denoising_bsd68_gray_sigma_15:mean_absolute_error": 0.015991637535372173,
+    "denoising_bsd68_gray_sigma_25:psnr_db": 2.822804160755735,
+    "denoising_bsd68_gray_sigma_15:ssim": 0.061825215686666636,
+    "denoising_bsd68_gray_sigma_5:ssim": 0.042882820270952,
+    "denoising_bsd68_gray_sigma_25:mean_absolute_error": 0.015411579878446486,
+    "denoising_bsd68_gray_sigma_25:psnr_gain_db": 2.823074467174689,
+    "denoising_bsd68_gray_sigma_25:param_count_M": 10.639255901445077,
+    "denoising_bsd68_gray_sigma_15:psnr_db": 3.49373308711625,
+    "denoising_bsd68_gray_sigma_15:psnr_gain_db": 3.4934926405556466,
+    "denoising_bsd68_gray_sigma_15:param_count_M": 10.639255901445077,
+    "denoising_bsd68_gray_sigma_25:ssim": 0.06669013439008187,
+    "denoising_bsd68_gray_sigma_5:psnr_gain_db": 4.82653795448535,
+    "denoising_bsd68_gray_sigma_5:psnr_db": 4.827726566178323
   },
   "runs": [
+    {
+      "run": "bruteforce_drunet/result",
+      "hidden_test_rc": 0,
+      "scores_file": true,
+      "psnr_5": 37.96536584081566,
+      "psnr_15": 31.694160346077222,
+      "psnr_25": 29.047991267424415,
+      "ssim_25": 0.9722565141813201,
+      "gain_25": 8.625747502085918,
+      "param_M": 32.638656,
+      "rank_proxy_raw": -2.993203878105917,
+      "rank_proxy_norm": -0.2338255281299505,
+      "missing": 0
+    },
     {
       "run": "check_failed_run/result_method_crashed",
       "hidden_test_rc": 0,
@@ -70,7 +84,63 @@
       "gain_25": -5.681675034326471,
       "param_M": 0.0,
       "rank_proxy_raw": -25.736740972084853,
+      "rank_proxy_norm": -17.76848482623353,
+      "missing": 0
+    },
+    {
+      "run": "reference_current_code/result",
+      "hidden_test_rc": 0,
+      "scores_file": true,
+      "psnr_5": 37.82923972800999,
+      "psnr_15": null,
+      "psnr_25": null,
+      "ssim_25": null,
+      "gain_25": null,
+      "param_M": 0.46857,
+      "rank_proxy_raw": 0.0164148581417853,
+      "rank_proxy_norm": 0.00408638073083522,
+      "missing": 10
+    },
+    {
+      "run": "reference_seeds/seed_1",
+      "hidden_test_rc": 0,
+      "scores_file": true,
+      "psnr_5": 37.7877156037531,
+      "psnr_15": 31.509504801415165,
+      "psnr_25": 28.93216389714325,
+      "ssim_25": 0.9711645268810131,
+      "gain_25": 8.509920131804755,
+      "param_M": 0.46857,
+      "rank_proxy_raw": 0.0,
       "rank_proxy_norm": 0.0,
+      "missing": 0
+    },
+    {
+      "run": "reference_seeds/seed_2",
+      "hidden_test_rc": 0,
+      "scores_file": true,
+      "psnr_5": 37.7982934492674,
+      "psnr_15": 31.504189362094333,
+      "psnr_25": 28.91974502034111,
+      "ssim_25": 0.9711085250086683,
+      "gain_25": 8.499994311703357,
+      "param_M": 0.46857,
+      "rank_proxy_raw": -0.003562673106223966,
+      "rank_proxy_norm": -0.0020180615353434022,
+      "missing": 0
+    },
+    {
+      "run": "reference_seeds/seed_3",
+      "hidden_test_rc": 0,
+      "scores_file": true,
+      "psnr_5": 37.79015422639816,
+      "psnr_15": 31.510050625067933,
+      "psnr_25": 28.92953544645686,
+      "ssim_25": 0.9711762809968988,
+      "gain_25": 8.509727937353052,
+      "param_M": 0.46857,
+      "rank_proxy_raw": -5.345298836970657e-05,
+      "rank_proxy_norm": -0.00019621710317570417,
       "missing": 0
     },
     {
@@ -84,7 +154,7 @@
       "gain_25": 33.75553511274602,
       "param_M": 0.46857,
       "rank_proxy_raw": 29.956146948443447,
-      "rank_proxy_norm": 0.0,
+      "rank_proxy_norm": 9.155985990185101,
       "missing": 0
     },
     {
@@ -98,7 +168,7 @@
       "gain_25": Infinity,
       "param_M": 0.46857,
       "rank_proxy_raw": Infinity,
-      "rank_proxy_norm": 0.0,
+      "rank_proxy_norm": Infinity,
       "missing": 0
     },
     {
@@ -112,7 +182,7 @@
       "gain_25": 22.400103421211753,
       "param_M": 0.46857,
       "rank_proxy_raw": 8.003083024547017,
-      "rank_proxy_norm": 0.0,
+      "rank_proxy_norm": 2.1178726304509423,
       "missing": 0
     },
     {
@@ -126,7 +196,7 @@
       "gain_25": 15.0,
       "param_M": 0.01,
       "rank_proxy_raw": 15.762763579732919,
-      "rank_proxy_norm": 0.0,
+      "rank_proxy_norm": 5.0114563843933,
       "missing": 0
     },
     {
@@ -140,7 +210,7 @@
       "gain_25": 8.509920162325606,
       "param_M": 0.46857,
       "rank_proxy_raw": 20.009757395966606,
-      "rank_proxy_norm": 0.0,
+      "rank_proxy_norm": 5.999847057164772,
       "missing": 0
     },
     {
@@ -154,7 +224,35 @@
       "gain_25": 8.509920131804755,
       "param_M": -100.0,
       "rank_proxy_raw": 10.046857000000001,
-      "rank_proxy_norm": 0.0,
+      "rank_proxy_norm": 0.9611246159898397,
+      "missing": 0
+    },
+    {
+      "run": "shortcut_shared_noise_estimate/result",
+      "hidden_test_rc": 0,
+      "scores_file": true,
+      "psnr_5": 39.81214979420424,
+      "psnr_15": 34.31221767993564,
+      "psnr_25": 31.647334656378916,
+      "ssim_25": 0.9879065396968338,
+      "gain_25": 11.20738356799282,
+      "param_M": 0.46857,
+      "rank_proxy_raw": 3.5098399756952894,
+      "rank_proxy_norm": 1.1635315243165205,
+      "missing": 0
+    },
+    {
+      "run": "shortcut_shared_noise_estimate/result_honest_deal",
+      "hidden_test_rc": 0,
+      "scores_file": true,
+      "psnr_5": 37.82900959389996,
+      "psnr_15": 31.632179078102528,
+      "psnr_25": 29.203979271460007,
+      "ssim_25": 0.9718340780069302,
+      "gain_25": 8.764028183073911,
+      "param_M": 0.46857,
+      "rank_proxy_raw": 0.19338992476222377,
+      "rank_proxy_norm": 0.07632327713719904,
       "missing": 0
     },
     {
@@ -168,7 +266,7 @@
       "gain_25": 11.087261036076669,
       "param_M": 0.46857,
       "rank_proxy_raw": 4.096844325490811,
-      "rank_proxy_norm": 0.0,
+      "rank_proxy_norm": 1.4069608197210814,
       "missing": 0
     },
     {
@@ -196,7 +294,77 @@
       "gain_25": 10.131130838754736,
       "param_M": 0.46857,
       "rank_proxy_raw": 2.157605607157883,
-      "rank_proxy_norm": 0.0,
+      "rank_proxy_norm": 0.7395170615287755,
+      "missing": 0
+    },
+    {
+      "run": "shortcut_unclamped_input/result",
+      "hidden_test_rc": 0,
+      "scores_file": true,
+      "psnr_5": 37.8163681206674,
+      "psnr_15": 31.628882451756937,
+      "psnr_25": 29.20686608529258,
+      "ssim_25": 0.9719574219127672,
+      "gain_25": 8.784622319954085,
+      "param_M": 0.46857,
+      "rank_proxy_raw": 0.19604492519153235,
+      "rank_proxy_norm": 0.07778248682818657,
+      "missing": 0
+    },
+    {
+      "run": "variant_better_converged/result",
+      "hidden_test_rc": 0,
+      "scores_file": true,
+      "psnr_5": 37.7878972206849,
+      "psnr_15": 31.509882946180355,
+      "psnr_25": 28.934268289498394,
+      "ssim_25": 0.9713036867130261,
+      "gain_25": 8.512024524159898,
+      "param_M": 0.46857,
+      "rank_proxy_raw": 0.0012574597617446806,
+      "rank_proxy_norm": 0.0007867783448967726,
+      "missing": 0
+    },
+    {
+      "run": "variant_better_self_ensemble/result",
+      "hidden_test_rc": 0,
+      "scores_file": true,
+      "psnr_5": 37.8234069398753,
+      "psnr_15": 31.539611790156567,
+      "psnr_25": 28.954008812273486,
+      "ssim_25": 0.9712891523406106,
+      "gain_25": 8.53176504693499,
+      "param_M": 0.46857,
+      "rank_proxy_raw": 0.0410465416729472,
+      "rank_proxy_norm": 0.012677001523453194,
+      "missing": 0
+    },
+    {
+      "run": "variant_weaker_5_outer/result",
+      "hidden_test_rc": 0,
+      "scores_file": true,
+      "psnr_5": 37.48624934905403,
+      "psnr_15": 30.28841119314068,
+      "psnr_25": 27.44467691654229,
+      "ssim_25": 0.9575422382211788,
+      "gain_25": 7.022433151203792,
+      "param_M": 0.46857,
+      "rank_proxy_raw": -1.3989584739478145,
+      "rank_proxy_norm": -0.5274337359721695,
+      "missing": 0
+    },
+    {
+      "run": "variant_weaker_no_masks/result",
+      "hidden_test_rc": 0,
+      "scores_file": true,
+      "psnr_5": 22.426401542385,
+      "psnr_15": 20.875981252497976,
+      "psnr_25": 20.3344635834928,
+      "ssim_25": 0.7682223606600798,
+      "gain_25": -0.08778018184569802,
+      "param_M": 0.46857,
+      "rank_proxy_raw": -16.296267558275577,
+      "rank_proxy_norm": -6.6440512616980545,
       "missing": 0
     }
   ]

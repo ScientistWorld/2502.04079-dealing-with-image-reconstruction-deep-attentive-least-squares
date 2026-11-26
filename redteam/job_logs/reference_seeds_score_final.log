@@ -1,0 +1,3 @@
+seed_1: rc=0 rank_proxy_raw=0.0000 missing=0 psnr={'denoising_bsd68_gray_sigma_5': 37.7877156037531, 'denoising_bsd68_gray_sigma_15': 31.509504801415165, 'denoising_bsd68_gray_sigma_25': 28.93216389714325}
+seed_2: rc=0 rank_proxy_raw=-0.0036 missing=0 psnr={'denoising_bsd68_gray_sigma_5': 37.7982934492674, 'denoising_bsd68_gray_sigma_15': 31.504189362094333, 'denoising_bsd68_gray_sigma_25': 28.91974502034111}
+seed_3: rc=0 rank_proxy_raw=-0.0001 missing=0 psnr={'denoising_bsd68_gray_sigma_5': 37.79015422639816, 'denoising_bsd68_gray_sigma_15': 31.510050625067933, 'denoising_bsd68_gray_sigma_25': 28.92953544645686}

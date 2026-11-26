@@ -1,0 +1,4 @@
+sigma 5 complete
+sigma 15 incomplete
+sigma 25 incomplete
+result: rc=0 rank_proxy_raw=0.0164 missing=10 psnr={'denoising_bsd68_gray_sigma_5': 37.82923972800999}

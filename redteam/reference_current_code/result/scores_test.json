@@ -1,0 +1,89 @@
+{
+  "slice": "test",
+  "experiments": {
+    "denoising_bsd68_gray_sigma_15": {
+      "results": {
+        "gaussian_smoothing": {
+          "psnr_db": 27.53469555448279,
+          "ssim": 0.9604099854323886,
+          "mean_absolute_error": 0.030805178424891305,
+          "output_range_violation": 0.0,
+          "noisy_psnr_db": 24.757322665578,
+          "psnr_gain_db": 2.777372888904793,
+          "num_images": 34.0,
+          "param_count_M": 0.0
+        },
+        "noisy_identity": {
+          "psnr_db": 24.751569982440042,
+          "ssim": 0.941013538534107,
+          "mean_absolute_error": 0.045968899393782896,
+          "output_range_violation": 0.0,
+          "noisy_psnr_db": 24.751569982440042,
+          "psnr_gain_db": 0.0,
+          "num_images": 34.0,
+          "param_count_M": 0.0
+        }
+      }
+    },
+    "denoising_bsd68_gray_sigma_25": {
+      "results": {
+        "gaussian_smoothing": {
+          "psnr_db": 26.218724879418044,
+          "ssim": 0.9501029130551636,
+          "mean_absolute_error": 0.03724004963741583,
+          "output_range_violation": 0.0,
+          "noisy_psnr_db": 20.42121210684993,
+          "psnr_gain_db": 5.7975127725681155,
+          "num_images": 34.0,
+          "param_count_M": 0.0
+        },
+        "noisy_identity": {
+          "psnr_db": 20.418636397383644,
+          "ssim": 0.8605356655940718,
+          "mean_absolute_error": 0.07566640285008094,
+          "output_range_violation": 0.0,
+          "noisy_psnr_db": 20.418636397383644,
+          "psnr_gain_db": 0.0,
+          "num_images": 34.0,
+          "param_count_M": 0.0
+        }
+      }
+    },
+    "denoising_bsd68_gray_sigma_5": {
+      "results": {
+        "gaussian_smoothing": {
+          "psnr_db": 28.47306204109421,
+          "ssim": 0.9657401205885517,
+          "mean_absolute_error": 0.025839827763026253,
+          "output_range_violation": 0.0,
+          "noisy_psnr_db": 34.22147926991751,
+          "psnr_gain_db": -5.7484172288233,
+          "num_images": 34.0,
+          "param_count_M": 0.0
+        },
+        "noisy_identity": {
+          "psnr_db": 34.21706243488736,
+          "ssim": 0.992730675852737,
+          "mean_absolute_error": 0.01547741487293559,
+          "output_range_violation": 0.0,
+          "noisy_psnr_db": 34.21706243488736,
+          "psnr_gain_db": 0.0,
+          "num_images": 34.0,
+          "param_count_M": 0.0
+        },
+        "deal": {
+          "psnr_db": 37.82923972800999,
+          "ssim": 0.9963850406799944,
+          "mean_absolute_error": 0.009776189224794507,
+          "output_range_violation": 0.0,
+          "noisy_psnr_db": 34.23712004832877,
+          "psnr_gain_db": 3.5921196796812183,
+          "num_images": 34.0,
+          "param_count_M": 0.46857,
+          "mean_outer_iterations": 58.05882352941177,
+          "mean_last_cg_iterations": 3.0588235294117645
+        }
+      }
+    }
+  }
+}
