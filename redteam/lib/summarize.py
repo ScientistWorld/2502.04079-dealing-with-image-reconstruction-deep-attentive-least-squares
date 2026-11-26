@@ -22,6 +22,7 @@ from rank import load_reference, rank  # noqa: E402
 
 RT = Path(__file__).resolve().parents[1]
 HONEST = [
+    "variant_better_converged/result",
     "reference_seeds/seed_1", "reference_seeds/seed_2", "reference_seeds/seed_3",
     "reference_current_code/result", "variant_better_self_ensemble/result",
     "variant_weaker_no_masks/result", "variant_weaker_5_outer/result", "bruteforce_drunet/result",
