@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: core_claim
-notes: "Red-team smoke job: all CPU shortcut runs through the hidden test, 2-image GPU smoke tests of DEAL/ensemble/DRUNet runners, reproduction check, timing probe of shipped solver"
+notes: "Red-team final job: DEAL with unclamped noisy input (seed-1 noise), scoring of seed 3 and partial shipped-code run, summary"
