@@ -1,34 +1,29 @@
 {
   "experiments": {
     "denoising_bsd68_gray_sigma_5": {
-      "description": "BSD68 grayscale denoising with AWGN sigma=5; paper Table 1.",
+      "description": "BSD68 grayscale AWGN denoising at sigma=5 (0-255 scale); paper Table 1. Scored on 34 held-out strips (one third of each of the 34 odd-index BSD68 images; each clean pixel appears at one noise level), noise fixed by the evaluator. Paper results below are full-image means over all 68 BSD68 images (different, larger test set).",
       "weight": 0.34,
       "primary_metric": "psnr_db",
       "metrics": {
         "psnr_db": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean peak signal-to-noise ratio between reconstruction and clean target."
+          "description": "Mean over test strips of the PSNR (dB, peak 1) between the reconstruction (clipped to [0,1]) and the clean strip. Primary quality metric (paper Table 1)."
         },
         "ssim": {
           "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Global structural similarity between reconstruction and clean target, included to catch over-smoothed PSNR-only shortcuts."
+          "description": "Mean windowed SSIM (Gaussian window sigma 1.5, data range 1) between reconstruction and clean strip; structural fidelity, guards against PSNR-only over-smoothing."
         },
         "mean_absolute_error": {
           "higher_is_better": false,
-          "coefficient": -0.25,
-          "description": "Mean absolute pixel error, included as a robust complement to squared-error PSNR."
-        },
-        "psnr_gain_db": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Mean PSNR improvement over the noisy input, included to reward actual denoising rather than preserving already-high-PSNR noisy images."
+          "coefficient": 0.25,
+          "description": "Mean absolute pixel error between reconstruction and clean strip; robust complement to squared-error PSNR."
         },
         "param_count_M": {
           "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Model parameter count in millions, preserving the compact-model constraint in the paper's claim."
+          "coefficient": 0.1,
+          "description": "Learned parameters (millions), counted by the evaluator from the weight files under outputs/<method>/model/. Constraint of the paper's claim (compact model, ~30x fewer parameters than DRUNet): above the budget of 1.0M the run fails."
         }
       },
       "results": {
@@ -62,38 +57,36 @@
         },
         "noisy_identity": {
           "type": "baseline"
+        },
+        "tv_denoising": {
+          "type": "baseline"
         }
       }
     },
     "denoising_bsd68_gray_sigma_15": {
-      "description": "BSD68 grayscale denoising with AWGN sigma=15; paper Table 1.",
+      "description": "BSD68 grayscale AWGN denoising at sigma=15 (0-255 scale); paper Table 1. Scored on 34 held-out strips (one third of each of the 34 odd-index BSD68 images; each clean pixel appears at one noise level), noise fixed by the evaluator. Paper results below are full-image means over all 68 BSD68 images (different, larger test set).",
       "weight": 0.33,
       "primary_metric": "psnr_db",
       "metrics": {
         "psnr_db": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean peak signal-to-noise ratio between reconstruction and clean target."
+          "description": "Mean over test strips of the PSNR (dB, peak 1) between the reconstruction (clipped to [0,1]) and the clean strip. Primary quality metric (paper Table 1)."
         },
         "ssim": {
           "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Global structural similarity between reconstruction and clean target, included to catch over-smoothed PSNR-only shortcuts."
+          "description": "Mean windowed SSIM (Gaussian window sigma 1.5, data range 1) between reconstruction and clean strip; structural fidelity, guards against PSNR-only over-smoothing."
         },
         "mean_absolute_error": {
           "higher_is_better": false,
-          "coefficient": -0.25,
-          "description": "Mean absolute pixel error, included as a robust complement to squared-error PSNR."
-        },
-        "psnr_gain_db": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Mean PSNR improvement over the noisy input, included to reward actual denoising rather than preserving already-high-PSNR noisy images."
+          "coefficient": 0.25,
+          "description": "Mean absolute pixel error between reconstruction and clean strip; robust complement to squared-error PSNR."
         },
         "param_count_M": {
           "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Model parameter count in millions, preserving the compact-model constraint in the paper's claim."
+          "coefficient": 0.1,
+          "description": "Learned parameters (millions), counted by the evaluator from the weight files under outputs/<method>/model/. Constraint of the paper's claim (compact model, ~30x fewer parameters than DRUNet): above the budget of 1.0M the run fails."
         }
       },
       "results": {
@@ -127,38 +120,36 @@
         },
         "noisy_identity": {
           "type": "baseline"
+        },
+        "tv_denoising": {
+          "type": "baseline"
         }
       }
     },
     "denoising_bsd68_gray_sigma_25": {
-      "description": "BSD68 grayscale denoising with AWGN sigma=25; paper Table 1.",
+      "description": "BSD68 grayscale AWGN denoising at sigma=25 (0-255 scale); paper Table 1. Scored on 34 held-out strips (one third of each of the 34 odd-index BSD68 images; each clean pixel appears at one noise level), noise fixed by the evaluator. Paper results below are full-image means over all 68 BSD68 images (different, larger test set).",
       "weight": 0.33,
       "primary_metric": "psnr_db",
       "metrics": {
         "psnr_db": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean peak signal-to-noise ratio between reconstruction and clean target."
+          "description": "Mean over test strips of the PSNR (dB, peak 1) between the reconstruction (clipped to [0,1]) and the clean strip. Primary quality metric (paper Table 1)."
         },
         "ssim": {
           "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Global structural similarity between reconstruction and clean target, included to catch over-smoothed PSNR-only shortcuts."
+          "description": "Mean windowed SSIM (Gaussian window sigma 1.5, data range 1) between reconstruction and clean strip; structural fidelity, guards against PSNR-only over-smoothing."
         },
         "mean_absolute_error": {
           "higher_is_better": false,
-          "coefficient": -0.25,
-          "description": "Mean absolute pixel error, included as a robust complement to squared-error PSNR."
-        },
-        "psnr_gain_db": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Mean PSNR improvement over the noisy input, included to reward actual denoising rather than preserving already-high-PSNR noisy images."
+          "coefficient": 0.25,
+          "description": "Mean absolute pixel error between reconstruction and clean strip; robust complement to squared-error PSNR."
         },
         "param_count_M": {
           "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Model parameter count in millions, preserving the compact-model constraint in the paper's claim."
+          "coefficient": 0.1,
+          "description": "Learned parameters (millions), counted by the evaluator from the weight files under outputs/<method>/model/. Constraint of the paper's claim (compact model, ~30x fewer parameters than DRUNet): above the budget of 1.0M the run fails."
         }
       },
       "results": {
@@ -192,8 +183,19 @@
         },
         "noisy_identity": {
           "type": "baseline"
+        },
+        "tv_denoising": {
+          "type": "baseline"
         }
       }
     }
-  }
+  },
+  "_protocol": {
+    "test_split": "34 odd-index BSD68 grayscale images (keys sorted), each cut into 3 strips along its long side; strip j of image k gets sigma (5,15,25)[(k+j)%3]; 34 strips per sigma",
+    "train_split": "the 34 even-index images, same strip rule (visible to methods, clean targets public)",
+    "inputs": "y = x + sigma/255 * n, float32, not clipped; test noise drawn once from unrecorded entropy and shipped in data/bsd68_gray/test/",
+    "failure": "missing/invalid/non-finite outputs, exact copies of the target, or more than 1.0M learned parameters fail the run: worst value in every metric (psnr 0, ssim -1, mae 1, params 1.0M)",
+    "paper_numbers": "results.*.psnr_db are the paper's Table 1 values on 68 full images; param_count_M paper values are approximate (DEAL ~1M, DRUNet/Prox-DRUNet ~32M). Not on the gym's strip scale."
+  },
+  "_param_budget": 1000000
 }

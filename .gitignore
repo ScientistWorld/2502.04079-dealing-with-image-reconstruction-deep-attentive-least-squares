@@ -232,3 +232,8 @@ tmp/
 protocol.md
 *.egg-info
 core.[0-9]*
+
+# Benchmark inputs are committed (built once by eval/test/build_split.py; see data/README.md)
+!data/bsd68_gray/test/noisy_sigma_*.npz
+# Hardening-only downloads (DRUNet weights for the brute-force check)
+redteam/hardening/downloads/

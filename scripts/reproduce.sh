@@ -1,23 +1,16 @@
 #!/bin/bash
-# Reproduce the paper's results end-to-end.
-#
-# This script runs inside the compute container. It generates local baseline
-# artifacts first, then runs the paper's method on the strict BSD68 grayscale
-# denoising targets; strict evaluation happens after artifacts are complete.
-#
-# Assumes:
-#   - Container is built (environment/container.sif)
-#   - Data and models are downloaded (via scripts/download.sh)
-#   - Working directory is /home/user
-#
-# This is the "gold standard" reproduction — 
-# You do not need to run this, but keep this in good shape
-# so other agents can easily run a full loop of reproduction and get the paper's numbers.
+# Reproduce the gym's reference end to end (runs inside the compute container, GPU recommended):
+# baselines, DEAL on train + test, train evaluation, and (when eval/test/ is present) the hidden
+# test evaluation. Assumes scripts/download.sh has fetched the DEAL weights.
 
 set -e
 
-cd /home/user
+cd "$(dirname "$0")/.."
 
 bash scripts/baseline.sh
 bash scripts/method.sh
+bash scripts/evaluate.sh
+if [ -f eval/test/evaluate.py ]; then
+  bash scripts/evaluate_test.sh
+fi
 python validate.py --compare

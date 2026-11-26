@@ -1,11 +1,9 @@
 #!/bin/bash
-# Generate lightweight local baseline artifacts.
-#
-# Usage:
-#   bash scripts/baseline.sh
+# Classical baselines (noisy identity, Gaussian smoothing, TV denoising), tuned per noise level on
+# train: writes outputs/<baseline>/{train,test}/<strip_id>.npy.
 
 set -e
 
-cd /home/user
+cd "$(dirname "$0")/.."
 
 python baseline/run_baselines.py "$@"

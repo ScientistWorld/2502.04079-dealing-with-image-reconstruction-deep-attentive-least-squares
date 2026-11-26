@@ -1,243 +1,159 @@
 #!/usr/bin/env python3
-"""Run the official DEAL denoiser on BSD68/CBSD68 data.
+"""DEAL (Deep Attentive Least Squares) denoising of the gym's BSD68 grayscale strips.
 
-This runner intentionally uses the authors' released DEAL implementation and
-not a reimplementation. For denoising it follows the official notebooks:
-compute the learned lambda for each noise level, then call
-``solve_inverse_problem`` with the identity forward operator.
+Uses the authors' released implementation (method/official_DEAL) and their pretrained grayscale
+model, and follows their Table 1 inference path (official notebook test_gray_denoising.ipynb):
+
+  lambda = learned spline lambda(sigma), model noise level = sigma;
+  x_0 = 0;  repeat  M_k = M(x_k)  (attention CNN on the current reconstruction)
+                    solve (I + lambda W^T M_k^2 W) x_{k+1} = y  by CG warm-started at x_k
+            until ||x_{k+1} - x_k|| / ||x_k|| < eps_out;   output clip(x, 0, 1).
+
+Defaults are the authors' settings: K_out = K_in = 1000, eps_in = 1e-6, eps_out = 1e-5, input y
+not clipped (the gym supplies y = x + noise unclipped). The paper text quotes eps_in = 1e-8; the
+released notebook that produced Table 1 uses 1e-6, and 1e-8 can stall CG in float32.
+
+Non-default flags exist only for ablations/variants (`--n-out`, `--ensemble`, `--clamp-input`).
+
+Writes outputs/<name>/<split>/<strip_id>.npy (float32) and the weights it uses to
+outputs/<name>/model/ (state dict only), which is where the evaluator counts parameters.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
-import math
 import sys
-import tarfile
+import time
 from pathlib import Path
 
-import h5py
 import numpy as np
 import torch
-from PIL import Image
-
 
 ROOT = Path(__file__).resolve().parents[1]
-OFFICIAL = ROOT / "method" / "official_DEAL"
-sys.path.insert(0, str(OFFICIAL))
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "method" / "official_DEAL"))
 
+from data.bsd68_gray import load_inputs, output_path, save_output  # noqa: E402
 from deal import DEAL  # noqa: E402
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--data", default="data/downloads/official_DEAL_assets/data/test.h5")
-    parser.add_argument("--data-tar", default="data/downloads/cbsd68/CBSD68.tar.gz")
-    parser.add_argument("--weights", default="data/downloads/official_DEAL_assets/trained_models/deal_gray.pth")
-    parser.add_argument("--color-weights", default="data/downloads/official_DEAL_assets/trained_models/deal_color.pth")
-    parser.add_argument("--output-dir", default="outputs/deal_bsd68")
-    parser.add_argument("--mode", choices=["gray", "color"], default="gray")
-    parser.add_argument("--sigmas", nargs="+", type=float, default=[5.0, 15.0, 25.0])
-    parser.add_argument("--max-images", type=int, default=0, help="0 means all images")
-    parser.add_argument("--seed", type=int, default=0)
-    parser.add_argument("--device", default="auto")
-    parser.add_argument("--eps-in", type=float, default=1e-8)
-    parser.add_argument("--eps-out", type=float, default=1e-5)
-    return parser.parse_args()
+    p = argparse.ArgumentParser()
+    p.add_argument("--name", default="deal", help="method name = directory under --outputs")
+    p.add_argument("--outputs", default="outputs")
+    p.add_argument("--splits", nargs="+", default=["train", "test"], choices=["train", "test"])
+    p.add_argument("--weights", default="data/downloads/official_DEAL_assets/trained_models/deal_gray.pth")
+    p.add_argument("--device", default="auto")
+    p.add_argument("--n-out", type=int, default=1000, help="max outer (mask) updates K_out")
+    p.add_argument("--n-in", type=int, default=1000, help="max CG steps per update K_in")
+    p.add_argument("--eps-in", type=float, default=1e-6)
+    p.add_argument("--eps-out", type=float, default=1e-5)
+    p.add_argument("--ensemble", type=int, default=1, choices=[1, 8],
+                   help="8 = average over the 8 flips/rotations (variant, not the paper)")
+    p.add_argument("--clamp-input", action="store_true", help="clip y to [0,1] first (variant, not the paper)")
+    p.add_argument("--max-strips", type=int, default=0, help="0 = all strips")
+    return p.parse_args()
 
 
-def psnr(pred: np.ndarray, target: np.ndarray) -> float:
-    mse = float(np.mean((pred - target) ** 2))
-    if mse <= 0:
-        return math.inf
-    return 10.0 * math.log10(1.0 / mse)
-
-
-def record_existing_artifact(
-    path: Path,
-    index: int,
-    key: str,
-    previous_record: dict[str, object] | None = None,
-) -> dict[str, object] | None:
-    try:
-        with np.load(path) as arrays:
-            clean = arrays["clean"].astype(np.float32)
-            noisy = arrays["noisy"].astype(np.float32)
-            reconstruction = arrays["reconstruction"].astype(np.float32)
-    except Exception:
-        path.unlink(missing_ok=True)
-        return None
-
-    record: dict[str, object] = {
-        "index": index,
-        "key": key,
-        "psnr_noisy": psnr(noisy, clean),
-        "psnr_reconstruction": psnr(reconstruction, clean),
-    }
-    if previous_record:
-        for field in ("outer_iterations", "last_cg_iterations"):
-            if field in previous_record:
-                record[field] = previous_record[field]
-    return record
-
-
-def load_model(weights: Path, device: torch.device, *, color: bool) -> DEAL:
-    checkpoint = torch.load(
-        weights,
-        map_location={"cuda:0": str(device), "cuda:1": str(device), "cuda:2": str(device), "cuda:3": str(device)},
-    )
-    model = DEAL(color=color).to(device)
+def load_model(weights: Path, device: torch.device) -> DEAL:
+    checkpoint = torch.load(weights, map_location=device, weights_only=False)
+    model = DEAL(color=False).to(device)
     model.load_state_dict(checkpoint["state_dict"])
     model.eval()
     return model
 
 
-def load_gray_images(path: Path, max_images: int) -> list[tuple[str, np.ndarray]]:
-    images = []
-    with h5py.File(path, "r") as h5:
-        keys = sorted(h5.keys())
-        if max_images > 0:
-            keys = keys[:max_images]
-        for key in keys:
-            images.append((key, np.asarray(h5[key], dtype=np.float32)))
-    return images
+def solve(model: DEAL, y: torch.Tensor, sigma: float, args) -> tuple[torch.Tensor, int, int]:
+    """One DEAL reconstruction of y (1 x 1 x H x W)."""
+    with torch.no_grad():
+        model.cal_lambda(torch.tensor([[sigma]], device=y.device))
+        lmbda = float(model.lmbda.item())
+    identity = lambda x: x  # noqa: E731  (denoising: H = H^T = I)
+    if args.n_out == 1000 and args.n_in == 1000:
+        x = model.solve_inverse_problem(y, identity, identity, sigma, lmbda, eps_in=args.eps_in, eps_out=args.eps_out)
+        return x, int(model.number_of_cgs), int(model.last_cg_iter)
+    # Same loop as DEAL.solve_inverse_problem with configurable caps (ablations only).
+    model.W1.spectral_norm()
+    model.cal_scaling(torch.tensor([[sigma]], device=y.device))
+    model.lmbda = torch.tensor([[lmbda]], device=y.device)
+    with torch.no_grad():
+        c_k = y * 0
+        c_k_old = c_k.clone()
+        cg_iters = 0
+        for m in range(args.n_out):
+            model.cal_mask(c_k)
+            c_k, cg_iters = model.cg(y, c_k_old, args.n_in, eps=args.eps_in, H=identity, Ht=identity)
+            res = torch.norm(c_k - c_k_old) / torch.norm(c_k_old)
+            c_k_old = c_k.clone()
+            if (res < args.eps_out).all():
+                break
+    return torch.clip(c_k, 0, 1), m + 1, int(cg_iters)
 
 
-def load_color_images(path: Path, max_images: int) -> list[tuple[str, np.ndarray]]:
-    images = []
-    with tarfile.open(path, "r:gz") as archive:
-        members = [
-            member
-            for member in archive.getmembers()
-            if member.isfile() and member.name.lower().endswith(".png")
-        ]
-        members = sorted(members, key=lambda member: member.name)
-        if max_images > 0:
-            members = members[:max_images]
-        for member in members:
-            extracted = archive.extractfile(member)
-            if extracted is None:
-                continue
-            with Image.open(extracted) as image:
-                array = np.asarray(image.convert("RGB"), dtype=np.float32) / 255.0
-            images.append((member.name, np.transpose(array, (2, 0, 1))))
-    return images
+def transform(x: torch.Tensor, k: int) -> torch.Tensor:
+    if k >= 4:
+        x = torch.flip(x, dims=[-1])
+    return torch.rot90(x, k % 4, dims=[-2, -1])
+
+
+def inverse_transform(x: torch.Tensor, k: int) -> torch.Tensor:
+    x = torch.rot90(x, -(k % 4), dims=[-2, -1])
+    if k >= 4:
+        x = torch.flip(x, dims=[-1])
+    return x
 
 
 def main() -> None:
     args = parse_args()
-    if args.device == "auto":
-        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    else:
-        device = torch.device(args.device)
+    device = torch.device(("cuda" if torch.cuda.is_available() else "cpu") if args.device == "auto" else args.device)
+    torch.backends.cudnn.benchmark = False
+    torch.backends.cudnn.deterministic = True
 
-    color = args.mode == "color"
-    data_path = ROOT / (args.data_tar if color else args.data)
-    weights_path = ROOT / (args.color_weights if color else args.weights)
-    out_dir = ROOT / args.output_dir
-    out_dir.mkdir(parents=True, exist_ok=True)
+    method_dir = ROOT / args.outputs / args.name
+    model = load_model(ROOT / args.weights, device)
+    (method_dir / "model").mkdir(parents=True, exist_ok=True)
+    torch.save({k: v.detach().cpu() for k, v in model.state_dict().items()},
+               method_dir / "model" / "deal_gray_state_dict.pt")
+    n_params = sum(p.numel() for p in model.parameters())
+    print(f"[{args.name}] DEAL gray, {n_params} parameters, device {device}", flush=True)
 
-    model = load_model(weights_path, device, color=color)
-    param_count = sum(p.numel() for p in model.parameters())
-    images = load_color_images(data_path, args.max_images) if color else load_gray_images(data_path, args.max_images)
-    identity = lambda x: x
-
-    for sigma in args.sigmas:
-        sigma_dir = out_dir / f"sigma_{sigma:g}"
-        sigma_dir.mkdir(parents=True, exist_ok=True)
-        metadata_path = sigma_dir / "metadata.json"
-        previous_records: dict[int, dict[str, object]] = {}
-        if metadata_path.exists():
-            try:
-                previous_metadata = json.loads(metadata_path.read_text())
-                previous_records = {
-                    int(record["index"]): record
-                    for record in previous_metadata.get("artifacts", [])
-                    if "index" in record
-                }
-            except Exception:
-                previous_records = {}
-        records = []
-        sigma_t = torch.tensor([[sigma]], device=device)
-        with torch.no_grad():
-            model.cal_lambda(sigma_t)
-            learned_lambda = float(model.lmbda.item())
-
-        def write_metadata() -> None:
-            metadata = {
-                "method": "deal",
-                "experiment": "denoising_cbsd68_color" if color else "denoising_bsd68_gray",
-                "sigma": sigma,
-                "seed": args.seed,
-                "num_images": len(images),
-                "param_count": param_count,
-                "learned_lambda": learned_lambda,
-                "artifacts": records,
-            }
-            metadata_path.write_text(json.dumps(metadata, indent=2))
-
-        for index, (key, clean) in enumerate(images):
-            artifact_path = sigma_dir / f"{index:04d}.npz"
-            existing_record = record_existing_artifact(
-                artifact_path,
-                index,
-                key,
-                previous_records.get(index),
-            )
-            if existing_record is not None:
-                records.append(existing_record)
-                write_metadata()
-                print(
-                    f"mode={args.mode} sigma={sigma:g} image={index + 1}/{len(images)} "
-                    f"psnr={existing_record['psnr_reconstruction']:.3f} reused",
-                    flush=True,
-                )
-                continue
-
-            np.random.seed(args.seed)
-            noise = np.random.normal(0, sigma / 255.0, clean.shape).astype(np.float32)
-            noisy = clean + noise
-
-            clean_t = torch.from_numpy(clean).unsqueeze(0).to(device)
-            noisy_t = torch.from_numpy(noisy).unsqueeze(0).float().to(device)
-            with torch.no_grad():
-                recon_t = model.solve_inverse_problem(
-                    noisy_t,
-                    identity,
-                    identity,
-                    sigma,
-                    learned_lambda,
-                    eps_in=args.eps_in,
-                    eps_out=args.eps_out,
-                )
-
-            recon = recon_t.squeeze(0).detach().cpu().numpy().astype(np.float32)
-            noisy_clipped = np.clip(noisy, 0.0, 1.0).astype(np.float32)
-            np.savez_compressed(
-                artifact_path,
-                clean=clean,
-                noisy=noisy_clipped,
-                reconstruction=recon,
-                key=key,
-            )
-            records.append(
-                {
-                    "index": index,
-                    "key": key,
-                    "psnr_noisy": psnr(noisy_clipped, clean),
-                    "psnr_reconstruction": psnr(recon, clean),
-                    "outer_iterations": int(model.number_of_cgs),
-                    "last_cg_iterations": int(model.last_cg_iter),
-                }
-            )
-            write_metadata()
-            print(
-                f"mode={args.mode} sigma={sigma:g} image={index + 1}/{len(images)} "
-                f"psnr={records[-1]['psnr_reconstruction']:.3f}",
-                flush=True,
-            )
-
-        write_metadata()
+    for split in args.splits:
+        inputs = load_inputs(split)
+        if args.max_strips > 0:
+            inputs = inputs[: args.max_strips]
+        log_path = method_dir / "logs" / f"{split}.jsonl"
+        log_path.parent.mkdir(parents=True, exist_ok=True)
+        t_split = time.time()
+        for i, (sid, sigma, noisy) in enumerate(inputs):
+            path = output_path(method_dir, split, sid)
+            if path.is_file():
+                try:
+                    if np.load(path).shape == noisy.shape:
+                        continue
+                except Exception:
+                    pass
+            t0 = time.time()
+            y = torch.from_numpy(noisy).to(device)[None, None]
+            if args.clamp_input:
+                y = torch.clamp(y, 0.0, 1.0)
+            if args.ensemble == 1:
+                x, outer, cg = solve(model, y, sigma, args)
+            else:
+                outs, outer, cg = [], 0, 0
+                for k in range(8):
+                    xk, ok, ck = solve(model, transform(y, k), sigma, args)
+                    outs.append(inverse_transform(xk, k))
+                    outer, cg = outer + ok, max(cg, ck)
+                x = torch.stack(outs).mean(0)
+            save_output(method_dir, split, sid, x[0, 0].cpu().numpy())
+            record = {"id": sid, "sigma": sigma, "outer_iterations": outer, "last_cg_iterations": cg,
+                      "seconds": round(time.time() - t0, 2)}
+            with open(log_path, "a") as handle:
+                handle.write(json.dumps(record) + "\n")
+            print(f"[{args.name}] {split} {i + 1}/{len(inputs)} {sid} sigma={sigma:g} outer={outer} "
+                  f"cg={cg} t={record['seconds']}s", flush=True)
+        print(f"[{args.name}] {split} done in {time.time() - t_split:.0f}s", flush=True)
 
 
 if __name__ == "__main__":
