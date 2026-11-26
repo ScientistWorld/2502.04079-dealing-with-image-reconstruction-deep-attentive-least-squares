@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate.py", line 307, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 237, in main
+    raise RuntimeError(f"No metadata.json files found under {output_root}")
+RuntimeError: No metadata.json files found under /home/user/outputs

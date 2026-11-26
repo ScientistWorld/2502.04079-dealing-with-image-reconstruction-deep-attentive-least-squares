@@ -1,0 +1,51 @@
+{
+  "scores_test.json": {
+    "method": "deal_v2",
+    "per_metric": {},
+    "missing": [
+      "denoising_bsd68_gray_sigma_5:psnr_db",
+      "denoising_bsd68_gray_sigma_5:ssim",
+      "denoising_bsd68_gray_sigma_5:mean_absolute_error",
+      "denoising_bsd68_gray_sigma_5:psnr_gain_db",
+      "denoising_bsd68_gray_sigma_5:param_count_M",
+      "denoising_bsd68_gray_sigma_15:psnr_db",
+      "denoising_bsd68_gray_sigma_15:ssim",
+      "denoising_bsd68_gray_sigma_15:mean_absolute_error",
+      "denoising_bsd68_gray_sigma_15:psnr_gain_db",
+      "denoising_bsd68_gray_sigma_15:param_count_M",
+      "denoising_bsd68_gray_sigma_25:psnr_db",
+      "denoising_bsd68_gray_sigma_25:ssim",
+      "denoising_bsd68_gray_sigma_25:mean_absolute_error",
+      "denoising_bsd68_gray_sigma_25:psnr_gain_db",
+      "denoising_bsd68_gray_sigma_25:param_count_M"
+    ],
+    "rank_proxy_raw": 0.0,
+    "all_missing": true,
+    "scores_file_present": true
+  },
+  "scores_test_with_reference.json": {
+    "method": "deal_v2",
+    "per_metric": {},
+    "missing": [
+      "denoising_bsd68_gray_sigma_5:psnr_db",
+      "denoising_bsd68_gray_sigma_5:ssim",
+      "denoising_bsd68_gray_sigma_5:mean_absolute_error",
+      "denoising_bsd68_gray_sigma_5:psnr_gain_db",
+      "denoising_bsd68_gray_sigma_5:param_count_M",
+      "denoising_bsd68_gray_sigma_15:psnr_db",
+      "denoising_bsd68_gray_sigma_15:ssim",
+      "denoising_bsd68_gray_sigma_15:mean_absolute_error",
+      "denoising_bsd68_gray_sigma_15:psnr_gain_db",
+      "denoising_bsd68_gray_sigma_15:param_count_M",
+      "denoising_bsd68_gray_sigma_25:psnr_db",
+      "denoising_bsd68_gray_sigma_25:ssim",
+      "denoising_bsd68_gray_sigma_25:mean_absolute_error",
+      "denoising_bsd68_gray_sigma_25:psnr_gain_db",
+      "denoising_bsd68_gray_sigma_25:param_count_M"
+    ],
+    "rank_proxy_raw": 0.0,
+    "all_missing": true,
+    "scores_file_present": true
+  },
+  "hidden_test_rc": 0
+}

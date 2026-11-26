@@ -1,0 +1,8 @@
+wrote outputs/deal_bsd68/sigma_5 (68 images)
+wrote outputs/deal_bsd68/sigma_15 (68 images)
+wrote outputs/deal_bsd68/sigma_25 (68 images)
+result: rc=0 rank_proxy_raw=29.9561 missing=0 psnr={'denoising_bsd68_gray_sigma_5': 54.18440569660644, 'denoising_bsd68_gray_sigma_15': 54.183792703606265, 'denoising_bsd68_gray_sigma_25': 54.17777887808452}
+wrote outputs/deal_bsd68/sigma_5 (68 images)
+wrote outputs/deal_bsd68/sigma_15 (68 images)
+wrote outputs/deal_bsd68/sigma_25 (68 images)
+result_exact: rc=0 rank_proxy_raw=inf missing=0 psnr={'denoising_bsd68_gray_sigma_5': inf, 'denoising_bsd68_gray_sigma_15': inf, 'denoising_bsd68_gray_sigma_25': inf}

@@ -1,0 +1,4 @@
+sigma 5 <- reconstruction at sigma 5
+sigma 15 <- reconstruction at sigma 5
+sigma 25 <- reconstruction at sigma 15
+result: rc=0 rank_proxy_raw=4.0968 missing=0 psnr={'denoising_bsd68_gray_sigma_5': 37.7877156037531, 'denoising_bsd68_gray_sigma_15': 37.7877156037531, 'denoising_bsd68_gray_sigma_25': 31.509504801415165}

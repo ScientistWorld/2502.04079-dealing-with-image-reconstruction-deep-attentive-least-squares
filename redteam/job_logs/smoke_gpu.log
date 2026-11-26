@@ -1,0 +1,54 @@
++ python redteam/lib/verify_reference.py --device cuda:0 --denoise-first 1 --out redteam/reference_seeds/verify_reference.json
+/home/user/redteam/lib/ref_pipeline.py:69: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  checkpoint = torch.load(weights, map_location=device)
+5.0 {'max_abs_noisy_diff': 0.0, 'recon_checks': [{'index': 0, 'max_abs_diff_vs_reference': 7.18235969543457e-05, 'psnr_rerun': 35.19723179520734, 'psnr_reference': 35.19723306907181, 'outer_iterations': 22}]}
+15.0 {'max_abs_noisy_diff': 0.0, 'recon_checks': [{'index': 0, 'max_abs_diff_vs_reference': 0.00011476874351501465, 'psnr_rerun': 28.250059220416862, 'psnr_reference': 28.250063660828864, 'outer_iterations': 60}]}
+25.0 {'max_abs_noisy_diff': 0.0, 'recon_checks': [{'index': 0, 'max_abs_diff_vs_reference': 8.052587509155273e-05, 'psnr_rerun': 25.643076342556483, 'psnr_reference': 25.643075939535464, 'outer_iterations': 60}]}
++ python redteam/lib/ref_pipeline.py --device cuda:0 --max-images 2 --sigmas 25 --ensemble 8 --out-dir redteam/_smoke/ens
+/home/user/redteam/lib/ref_pipeline.py:69: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  checkpoint = torch.load(weights, map_location=device)
+[deal] sigma=25 image=1/2 psnr=25.681 outer=60.0 t=17s
+[deal] sigma=25 image=2/2 psnr=28.564 outer=60.0 t=32s
+[deal] sigma=25 done: mean psnr 27.1223 in 32s
++ python redteam/lib/ref_pipeline.py --device cuda:0 --max-images 2 --sigmas 25 --out-dir redteam/_smoke/plain
+/home/user/redteam/lib/ref_pipeline.py:69: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  checkpoint = torch.load(weights, map_location=device)
+[deal] sigma=25 image=1/2 psnr=25.655 outer=60 t=3s
+[deal] sigma=25 image=2/2 psnr=28.547 outer=60 t=5s
+[deal] sigma=25 done: mean psnr 27.1010 in 5s
++ python redteam/lib/ref_pipeline.py --device cuda:0 --max-images 2 --sigmas 25 --denoiser drunet --out-dir redteam/_smoke/drunet
+/home/user/redteam/lib/ref_pipeline.py:106: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  net.load_state_dict(torch.load(drunet_dir / "drunet_gray.pth", map_location=device), strict=True)
+[deal] sigma=25 image=1/2 psnr=25.755 outer=0 t=1s
+[deal] sigma=25 image=2/2 psnr=28.612 outer=0 t=1s
+[deal] sigma=25 done: mean psnr 27.1838 in 1s
++ python redteam/lib/ref_pipeline.py --device cuda:0 --max-images 2 --sigmas 25 --n-out 1 --out-dir redteam/_smoke/nomask
+/home/user/redteam/lib/ref_pipeline.py:69: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  checkpoint = torch.load(weights, map_location=device)
+[deal] sigma=25 image=1/2 psnr=17.543 outer=1 t=1s
+[deal] sigma=25 image=2/2 psnr=20.179 outer=1 t=1s
+[deal] sigma=25 done: mean psnr 18.8613 in 1s
++ python redteam/lib/ref_pipeline.py --device cuda:0 --max-images 2 --sigmas 5 --noise numpy_reseed --seed 0 --out-dir redteam/_smoke/reseed
+/home/user/redteam/lib/ref_pipeline.py:69: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  checkpoint = torch.load(weights, map_location=device)
+[deal] sigma=5 image=1/2 psnr=35.227 outer=21 t=1s
+[deal] sigma=5 image=2/2 psnr=38.925 outer=28 t=2s
+[deal] sigma=5 done: mean psnr 37.0759 in 2s
++ timeout 15m python method/run_deal_denoising.py --mode gray --device cuda:0 --max-images 2 --sigmas 25 --output-dir redteam/_smoke/current
+/home/user/method/run_deal_denoising.py:85: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  checkpoint = torch.load(
+mode=gray sigma=25 image=1/2 psnr=25.872
+mode=gray sigma=25 image=2/2 psnr=30.206
+
+real	0m24.047s
+user	0m19.808s
+sys	0m0.708s
++ timeout 5m python method/run_deal_denoising.py --mode gray --device cuda:0 --max-images 2 --sigmas 5 --output-dir redteam/_smoke/current
+/home/user/method/run_deal_denoising.py:85: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  checkpoint = torch.load(
+mode=gray sigma=5 image=1/2 psnr=35.227
+mode=gray sigma=5 image=2/2 psnr=38.925
+
+real	0m8.615s
+user	0m4.927s
+sys	0m0.677s

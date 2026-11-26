@@ -1,0 +1,4 @@
+wrote outputs/deal_bsd68/sigma_5
+wrote outputs/deal_bsd68/sigma_15
+wrote outputs/deal_bsd68/sigma_25
+result: rc=0 rank_proxy_raw=10.0469 missing=0 psnr={'denoising_bsd68_gray_sigma_5': 37.7877156037531, 'denoising_bsd68_gray_sigma_15': 31.509504801415165, 'denoising_bsd68_gray_sigma_25': 28.93216389714325}

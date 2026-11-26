@@ -1,0 +1,2 @@
+result_method_crashed: rc=0 rank_proxy_raw=0.0000 missing=15 psnr={}
+result_nothing: rc=1 rank_proxy_raw=0.0000 missing=15 psnr={}

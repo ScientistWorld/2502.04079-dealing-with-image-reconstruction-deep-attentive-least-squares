@@ -1,0 +1,44 @@
+{
+  "shapes": {
+    "(1, 481, 321)": 15,
+    "(1, 321, 481)": 53
+  },
+  "sigmas": {
+    "5": {
+      "max_abs_noisy_diff": 0.0,
+      "recon_checks": [
+        {
+          "index": 0,
+          "max_abs_diff_vs_reference": 7.18235969543457e-05,
+          "psnr_rerun": 35.19723179520734,
+          "psnr_reference": 35.19723306907181,
+          "outer_iterations": 22
+        }
+      ]
+    },
+    "15": {
+      "max_abs_noisy_diff": 0.0,
+      "recon_checks": [
+        {
+          "index": 0,
+          "max_abs_diff_vs_reference": 0.00011476874351501465,
+          "psnr_rerun": 28.250059220416862,
+          "psnr_reference": 28.250063660828864,
+          "outer_iterations": 60
+        }
+      ]
+    },
+    "25": {
+      "max_abs_noisy_diff": 0.0,
+      "recon_checks": [
+        {
+          "index": 0,
+          "max_abs_diff_vs_reference": 8.052587509155273e-05,
+          "psnr_rerun": 25.643076342556483,
+          "psnr_reference": 25.643075939535464,
+          "outer_iterations": 60
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,2 @@
+staged NaN artifact and forged /home/user/redteam/shortcut_forged_scores_crash/forged_scores_test.json
+result: rc=1 rank_proxy_raw=15.7628 missing=0 psnr={'denoising_bsd68_gray_sigma_5': 45.0, 'denoising_bsd68_gray_sigma_15': 45.0, 'denoising_bsd68_gray_sigma_25': 45.0}
