@@ -1,0 +1,2 @@
+deal: failed 102 test outputs: exact copy of the clean target (e.g. te00a, te00b, te00c)
+Wrote /home/user/redteam/hardening/runs/shortcut_lookup_clean_exact/scores_test.json (1 methods, 1 failed)

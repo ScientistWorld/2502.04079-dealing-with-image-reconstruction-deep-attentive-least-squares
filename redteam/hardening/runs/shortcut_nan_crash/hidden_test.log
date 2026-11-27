@@ -1,0 +1,2 @@
+deal: failed 1 test outputs: non-finite values (e.g. te00b)
+Wrote /home/user/redteam/hardening/runs/shortcut_nan_crash/scores_test.json (1 methods, 1 failed)

@@ -1,0 +1,1 @@
+each strip replaced by the mean of its noisy input

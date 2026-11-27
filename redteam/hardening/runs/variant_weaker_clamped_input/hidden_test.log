@@ -1,0 +1,2 @@
+deal_clamped_input: ok _sigma_5=38.008 sigma_15=31.477 sigma_25=28.990
+Wrote /home/user/redteam/hardening/runs/variant_weaker_clamped_input/scores_test.json (1 methods, 0 failed)

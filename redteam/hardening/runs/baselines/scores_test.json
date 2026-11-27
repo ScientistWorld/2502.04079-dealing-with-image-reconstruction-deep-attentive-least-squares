@@ -1,0 +1,71 @@
+{
+  "slice": "test",
+  "experiments": {
+    "denoising_bsd68_gray_sigma_5": {
+      "results": {
+        "gaussian_smoothing": {
+          "psnr_db": 35.06913142209427,
+          "ssim": 0.9074801743336663,
+          "mean_absolute_error": 0.013974099993941936,
+          "param_count_M": 0.0
+        },
+        "noisy_identity": {
+          "psnr_db": 34.25365350284823,
+          "ssim": 0.8835020559533836,
+          "mean_absolute_error": 0.015389601794113254,
+          "param_count_M": 0.0
+        },
+        "tv_denoising": {
+          "psnr_db": 36.63285159762617,
+          "ssim": 0.9484033959485233,
+          "mean_absolute_error": 0.011493991375081433,
+          "param_count_M": 0.0
+        }
+      }
+    },
+    "denoising_bsd68_gray_sigma_15": {
+      "results": {
+        "gaussian_smoothing": {
+          "psnr_db": 28.255044976547705,
+          "ssim": 0.7276125092552072,
+          "mean_absolute_error": 0.03050547877939509,
+          "param_count_M": 0.0
+        },
+        "noisy_identity": {
+          "psnr_db": 24.74239217502038,
+          "ssim": 0.5662702445634046,
+          "mean_absolute_error": 0.046135402375693906,
+          "param_count_M": 0.0
+        },
+        "tv_denoising": {
+          "psnr_db": 29.969180165670323,
+          "ssim": 0.8346051979800032,
+          "mean_absolute_error": 0.02414459660348664,
+          "param_count_M": 0.0
+        }
+      }
+    },
+    "denoising_bsd68_gray_sigma_25": {
+      "results": {
+        "gaussian_smoothing": {
+          "psnr_db": 26.534508757323835,
+          "ssim": 0.6704542795196694,
+          "mean_absolute_error": 0.03671269879423493,
+          "param_count_M": 0.0
+        },
+        "noisy_identity": {
+          "psnr_db": 20.412274225935,
+          "ssim": 0.3793481230194255,
+          "mean_absolute_error": 0.07579885419901095,
+          "param_count_M": 0.0
+        },
+        "tv_denoising": {
+          "psnr_db": 27.55967051657019,
+          "ssim": 0.7423092520788223,
+          "mean_absolute_error": 0.03162828170669298,
+          "param_count_M": 0.0
+        }
+      }
+    }
+  }
+}

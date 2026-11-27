@@ -1,0 +1,5 @@
+deal: ok _sigma_5=37.995 sigma_15=31.543 sigma_25=29.303
+gaussian_smoothing: ok _sigma_5=35.008 sigma_15=28.169 sigma_25=26.281
+noisy_identity: ok _sigma_5=34.226 sigma_15=24.880 sigma_25=20.505
+tv_denoising: ok _sigma_5=36.483 sigma_15=29.715 sigma_25=27.496
+Wrote /home/user/scoring/scores_train.json (4 methods, 0 failed)

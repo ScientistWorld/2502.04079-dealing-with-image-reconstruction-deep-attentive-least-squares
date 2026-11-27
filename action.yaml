@@ -2,7 +2,7 @@
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
 action: submit
-gpus: 1
+gpus: 0
 test: false
 milestone: core_claim
-notes: "Hardening job: build evaluator-owned BSD68 strip split; regenerate DEAL reference (paper settings) + baselines; variants (5-outer, no-mask, clamped, x8 ensemble), DRUNet brute force, shortcuts through hidden test; paper-protocol check."
+notes: "CPU rescoring with the final hidden evaluator (empty-workspace fallback), reproduce.sh with resumed DEAL outputs, validate --post-design."

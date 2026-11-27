@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-11-27] - core_claim (hardening, iteration 11)
+- Rebuilt the test as an evaluator-owned split: 34 held-out BSD68 images cut into strips, one noise level per strip, unrecorded per-strip noise, clean targets only in `eval/test/assets/`. Methods submit reconstructions plus weight files; the evaluator measures parameters (1.0M budget) and gives failed runs worst values.
+- Restored the paper's inference settings (authors' `solve_inverse_problem`, unclipped input). On the paper's protocol the shipped code gives 37.850 / 31.609 / 29.158 dB vs Table 1's 37.85 / 31.61 / 29.16.
+- New test reference: 38.094 / 31.565 / 29.265 dB at 468,585 parameters. The x8 self-ensemble beats it by +0.03 dB (t > 12). Weaker variants and every closed shortcut score lower. See `HARDENING.md`.
+
 ### [2026-06-03 07:14] - core_claim
 - Final verification restored the strict gym contract to the completed BSD68 grayscale denoising experiments at sigma 5, 15, and 25.
 - Removed the unscored CBSD68 color expansion from `reference.json`, default method execution, and method-agnostic scoring docs.

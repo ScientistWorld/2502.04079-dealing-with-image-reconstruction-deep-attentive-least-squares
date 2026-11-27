@@ -1,0 +1,1 @@
+reference outputs with 1.0 -> 1.5 and 0.0 -> -0.5 at saturated pixels

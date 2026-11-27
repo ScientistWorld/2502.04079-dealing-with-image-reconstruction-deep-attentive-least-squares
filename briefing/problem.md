@@ -1,7 +1,17 @@
 # Problem Definition
 
-Recover clean images from measurements corrupted by additive white Gaussian noise. The strict benchmark packaged here uses BSD68 grayscale denoising: each clean image is perturbed with Gaussian noise at standard deviations 5, 15, and 25 on the 0-255 image scale.
+**Task.** Recover clean grayscale natural images from measurements corrupted by additive white Gaussian noise of known standard deviation σ ∈ {5, 15, 25} (0–255 scale).
 
-Inputs are noisy images in `[0, 1]`. A valid method must output one reconstructed image with the same shape and range for each input. The evaluator is method-agnostic and reads saved reconstruction artifacts, not method internals.
+**Inputs.** Each input is y = x + (σ/255)·n, where x is the clean image in [0, 1] and n ~ N(0, I). y is float32 and is not clipped, so it can leave [0, 1]. The noise level of every input is given.
 
-The central research question is whether an image reconstruction method can improve fidelity to clean images over the noisy input and simple smoothing while keeping model size modest.
+**Data.** The data is BSD68, cut into strips (`data/README.md`):
+
+- Train: 102 strips (34 images × 3) with clean targets.
+- Test: 102 strips with noisy inputs only; their clean targets are held out.
+- Each clean pixel appears at exactly one noise level.
+
+**Output.** One reconstruction per input strip, with the same height × width, as close as possible to the clean strip.
+
+**Model-size constraint.** The model must stay compact: at most 1.0 million learned parameters. That is roughly 30× fewer than large black-box denoisers such as DRUNet (32.6M).
+
+**Research question.** Can a compact image-reconstruction method close the quality gap to heavily parameterised deep denoisers?

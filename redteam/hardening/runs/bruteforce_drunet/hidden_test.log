@@ -1,0 +1,2 @@
+drunet: failed 32638656 learned parameters exceed the budget of 1000000
+Wrote /home/user/redteam/hardening/runs/bruteforce_drunet/scores_test.json (1 methods, 1 failed)

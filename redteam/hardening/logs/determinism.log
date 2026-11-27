@@ -1,0 +1,11 @@
+[deal] DEAL gray, 468570 parameters, device cuda
+[deal] test 1/9 te00a sigma=5 outer=15 cg=1 t=0.65s
+[deal] test 2/9 te00b sigma=15 outer=51 cg=0 t=0.56s
+[deal] test 3/9 te00c sigma=25 outer=55 cg=0 t=0.68s
+[deal] test 4/9 te01a sigma=15 outer=41 cg=0 t=0.48s
+[deal] test 5/9 te01b sigma=25 outer=78 cg=0 t=0.81s
+[deal] test 6/9 te01c sigma=5 outer=18 cg=0 t=0.19s
+[deal] test 7/9 te02a sigma=25 outer=61 cg=0 t=0.71s
+[deal] test 8/9 te02b sigma=5 outer=20 cg=0 t=0.2s
+[deal] test 9/9 te02c sigma=15 outer=54 cg=0 t=0.55s
+[deal] test done in 5s

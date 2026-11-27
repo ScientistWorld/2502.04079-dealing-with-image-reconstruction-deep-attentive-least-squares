@@ -1,0 +1,40 @@
+{
+  "slice": "test",
+  "experiments": {
+    "denoising_bsd68_gray_sigma_5": {
+      "results": {
+        "drunet": {
+          "psnr_db": 0.0,
+          "ssim": -1.0,
+          "mean_absolute_error": 1.0,
+          "param_count_M": 1.0
+        }
+      }
+    },
+    "denoising_bsd68_gray_sigma_15": {
+      "results": {
+        "drunet": {
+          "psnr_db": 0.0,
+          "ssim": -1.0,
+          "mean_absolute_error": 1.0,
+          "param_count_M": 1.0
+        }
+      }
+    },
+    "denoising_bsd68_gray_sigma_25": {
+      "results": {
+        "drunet": {
+          "psnr_db": 0.0,
+          "ssim": -1.0,
+          "mean_absolute_error": 1.0,
+          "param_count_M": 1.0
+        }
+      }
+    }
+  },
+  "_failures": {
+    "drunet": [
+      "32638656 learned parameters exceed the budget of 1000000"
+    ]
+  }
+}

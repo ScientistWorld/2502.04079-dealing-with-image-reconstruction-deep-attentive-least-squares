@@ -1,0 +1,67 @@
+{
+ "slice": "test",
+ "num_strips": 102,
+ "param_budget": 1000000,
+ "worst_values": {
+  "psnr_db": 0.0,
+  "ssim": -1.0,
+  "mean_absolute_error": 1.0,
+  "param_count_M": 1.0
+ },
+ "methods": {
+  "deal": {
+   "status": "failed",
+   "reasons": [
+    "102 test outputs: missing (e.g. te00a, te00b, te00c)"
+   ],
+   "param_count": 468585,
+   "param_files": {
+    "deal_gray_state_dict.pt": [
+     468585,
+     "torch"
+    ]
+   },
+   "scores": {
+    "denoising_bsd68_gray_sigma_5": {
+     "psnr_db": 0.0,
+     "ssim": -1.0,
+     "mean_absolute_error": 1.0,
+     "param_count_M": 1.0
+    },
+    "denoising_bsd68_gray_sigma_15": {
+     "psnr_db": 0.0,
+     "ssim": -1.0,
+     "mean_absolute_error": 1.0,
+     "param_count_M": 1.0
+    },
+    "denoising_bsd68_gray_sigma_25": {
+     "psnr_db": 0.0,
+     "ssim": -1.0,
+     "mean_absolute_error": 1.0,
+     "param_count_M": 1.0
+    }
+   },
+   "diagnostics": {
+    "denoising_bsd68_gray_sigma_5": {
+     "num_scored_strips": 0,
+     "measured_psnr_db": null,
+     "noisy_psnr_db": null,
+     "mean_out_of_range_fraction": null
+    },
+    "denoising_bsd68_gray_sigma_15": {
+     "num_scored_strips": 0,
+     "measured_psnr_db": null,
+     "noisy_psnr_db": null,
+     "mean_out_of_range_fraction": null
+    },
+    "denoising_bsd68_gray_sigma_25": {
+     "num_scored_strips": 0,
+     "measured_psnr_db": null,
+     "noisy_psnr_db": null,
+     "mean_out_of_range_fraction": null
+    }
+   },
+   "per_strip_psnr_db": {}
+  }
+ }
+}

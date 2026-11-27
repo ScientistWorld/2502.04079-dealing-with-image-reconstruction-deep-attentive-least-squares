@@ -237,3 +237,6 @@ core.[0-9]*
 !data/bsd68_gray/test/noisy_sigma_*.npz
 # Hardening-only downloads (DRUNet weights for the brute-force check)
 redteam/hardening/downloads/
+# Keep hardening evidence (per-sandbox scores, notes, logs); outputs/, *.npy and *.pt stay ignored
+!redteam/hardening/logs/
+!redteam/hardening/runs/

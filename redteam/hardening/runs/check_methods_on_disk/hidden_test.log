@@ -1,0 +1,3 @@
+deal: ok _sigma_5=38.094 sigma_15=31.565 sigma_25=29.265
+deal_v2: ok _sigma_5=38.094 sigma_15=31.565 sigma_25=29.265
+Wrote /home/user/redteam/hardening/runs/check_methods_on_disk/scores_test.json (2 methods, 0 failed)

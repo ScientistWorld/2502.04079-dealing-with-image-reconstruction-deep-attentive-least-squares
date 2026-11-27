@@ -1,0 +1,1 @@
+clean test strips + uniform +-0.5/255 dither

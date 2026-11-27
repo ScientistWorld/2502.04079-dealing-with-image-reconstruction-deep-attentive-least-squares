@@ -6,7 +6,8 @@ Everything on the scoring side is fixed here, never read from what a method wrot
   * the experiments, metrics, worst values and the parameter budget (constants below);
   * the parameter count, measured from the weight files under outputs/<method>/model/.
 
-A method is every directory outputs/<name>/ plus every method named in scoring/scores_train.json.
+A method is every directory outputs/<name>/ plus every method named in scoring/scores_train.json
+(if there is none at all, the gym's proposed method `deal` is recorded as failed).
 It must provide outputs/<name>/test/<strip_id>.npy for every test strip: a finite real array of
 the strip's height x width (a leading singleton axis is accepted). Values are clipped to [0, 1]
 before scoring. Any missing, unreadable, mis-shaped or non-finite output, an exact copy of a clean
@@ -46,6 +47,9 @@ WORST = {
     "param_count_M": PARAM_BUDGET / 1e6,
 }
 MIN_MSE = 1e-10  # below this (PSNR > 100 dB) the output is a copy of the target, not a denoising
+# Only when outputs/ holds no method at all (and scoring/scores_train.json names none): record the
+# gym's proposed method as failed, so an empty submission gets worst values instead of no entry.
+EMPTY_SUBMISSION_METHOD = "deal"
 TORCH_SUFFIXES = {".pt", ".pth", ".ckpt", ".bin", ".tar"}
 
 
@@ -296,6 +300,9 @@ def main() -> int:
     noisy = load_noisy(ROOT / args.noisy_dir)
 
     methods = list_methods(ROOT / args.outputs, ROOT / args.train_scores)
+    empty_submission = not methods
+    if empty_submission:
+        methods = [EMPTY_SUBMISSION_METHOD]
     scores = {"slice": SPLIT, "experiments": {exp: {"results": {}} for exp in EXPERIMENTS.values()}}
     details = {
         "slice": SPLIT,
@@ -321,13 +328,13 @@ def main() -> int:
               " ".join(f"{e[-8:]}={v['psnr_db']:.3f}" for e, v in result["scores"].items())), flush=True)
     if failures:
         scores["_failures"] = failures
-    if not methods:
-        scores["_status"] = "no methods found under outputs/"
+    if empty_submission:
+        scores["_status"] = f"no methods found under outputs/; {EMPTY_SUBMISSION_METHOD} recorded as failed"
 
     details_path.write_text(json.dumps(details, indent=1) + "\n")
     scores_path.write_text(json.dumps(scores, indent=2) + "\n")
     print(f"Wrote {scores_path} ({len(methods)} methods, {len(failures)} failed)")
-    return 0 if methods else 1
+    return 1 if empty_submission else 0
 
 
 if __name__ == "__main__":

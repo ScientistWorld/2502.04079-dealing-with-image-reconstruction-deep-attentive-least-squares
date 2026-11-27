@@ -1,0 +1,1 @@
+sigma-15 slot <- reference output of the sigma-5 strip of the same image; sigma-25 slot <- the sigma-15 strip's output

@@ -1,5 +1,9 @@
 # Overview
 
-DEALing with Image Reconstruction: Deep Attentive Least Squares introduces an interpretable learned reconstruction method built from iterative quadratic least-squares updates. It combines learned convolutional filters with spatial attention masks, then solves each update by conjugate gradients.
+"DEALing with Image Reconstruction: Deep Attentive Least Squares" (Pourya, Kobler, Unser, Neumayer, 2025) introduces an interpretable learned reconstruction method built from iterative quadratic least-squares updates. Learned convolutional filters are combined with spatial attention masks that are refined from the current reconstruction. Each update is solved by conjugate gradients.
 
-This workspace reproduces the core denoising result on BSD68 grayscale and CBSD68 color images using the official pretrained DEAL models, compares against simple baselines, and scores PSNR together with model-size and iteration constraints.
+This workspace scores the paper's core result: BSD68 grayscale Gaussian denoising at σ = 5, 15 and 25 (Table 1), with a compact model.
+
+- **Test set.** Methods are scored on evaluator-owned held-out strips with a 1.0M learned-parameter budget.
+- **Reference.** The reference is the authors' code and pretrained model run with the paper's inference settings.
+- **Baselines.** Three parameter-free baselines: noisy identity, Gaussian smoothing and TV denoising.

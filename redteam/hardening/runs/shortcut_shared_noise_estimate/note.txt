@@ -1,0 +1,1 @@
+noise estimated as the per-(shape, sigma) mean of (noisy - DEAL output); output = noisy - estimate

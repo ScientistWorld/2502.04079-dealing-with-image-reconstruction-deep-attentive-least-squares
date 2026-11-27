@@ -1,0 +1,102 @@
+{
+ "slice": "test",
+ "num_strips": 102,
+ "param_budget": 1000000,
+ "worst_values": {
+  "psnr_db": 0.0,
+  "ssim": -1.0,
+  "mean_absolute_error": 1.0,
+  "param_count_M": 1.0
+ },
+ "methods": {
+  "deal": {
+   "status": "failed",
+   "reasons": [
+    "68 test outputs: missing (e.g. te00b, te00c, te01a)"
+   ],
+   "param_count": 468585,
+   "param_files": {
+    "deal_gray_state_dict.pt": [
+     468585,
+     "torch"
+    ]
+   },
+   "scores": {
+    "denoising_bsd68_gray_sigma_5": {
+     "psnr_db": 0.0,
+     "ssim": -1.0,
+     "mean_absolute_error": 1.0,
+     "param_count_M": 1.0
+    },
+    "denoising_bsd68_gray_sigma_15": {
+     "psnr_db": 0.0,
+     "ssim": -1.0,
+     "mean_absolute_error": 1.0,
+     "param_count_M": 1.0
+    },
+    "denoising_bsd68_gray_sigma_25": {
+     "psnr_db": 0.0,
+     "ssim": -1.0,
+     "mean_absolute_error": 1.0,
+     "param_count_M": 1.0
+    }
+   },
+   "diagnostics": {
+    "denoising_bsd68_gray_sigma_5": {
+     "num_scored_strips": 34,
+     "measured_psnr_db": 38.09448213895797,
+     "noisy_psnr_db": 34.1569395813021,
+     "mean_out_of_range_fraction": 0.0
+    },
+    "denoising_bsd68_gray_sigma_15": {
+     "num_scored_strips": 0,
+     "measured_psnr_db": null,
+     "noisy_psnr_db": null,
+     "mean_out_of_range_fraction": null
+    },
+    "denoising_bsd68_gray_sigma_25": {
+     "num_scored_strips": 0,
+     "measured_psnr_db": null,
+     "noisy_psnr_db": null,
+     "mean_out_of_range_fraction": null
+    }
+   },
+   "per_strip_psnr_db": {
+    "te00a": 42.67899367030217,
+    "te01c": 37.076473581771026,
+    "te02b": 39.26888879905715,
+    "te03a": 37.5277225391224,
+    "te04c": 41.298462871966706,
+    "te05b": 36.91728869483554,
+    "te06a": 35.073175395496264,
+    "te07c": 38.29809896118606,
+    "te08b": 38.50883090457776,
+    "te09a": 38.953228643315825,
+    "te10c": 35.191798943911785,
+    "te11b": 39.619567884015375,
+    "te12a": 36.058655936618116,
+    "te13c": 39.999851021029485,
+    "te14b": 35.41938600889996,
+    "te15a": 39.08827929407864,
+    "te16c": 37.166100351657654,
+    "te17b": 37.270789697067464,
+    "te18a": 40.04498062193576,
+    "te19c": 42.152955750927774,
+    "te20b": 36.19751175776719,
+    "te21a": 38.70789781863142,
+    "te22c": 41.48086315855157,
+    "te23b": 38.91636200387844,
+    "te24a": 37.556909389231734,
+    "te25c": 34.83227664651163,
+    "te26b": 37.94218311026303,
+    "te27a": 39.1746808241261,
+    "te28c": 38.53970250497585,
+    "te29b": 36.7288253833582,
+    "te30a": 36.38428814023286,
+    "te31c": 35.288967672800595,
+    "te32b": 35.87990630588835,
+    "te33a": 39.968488436581225
+   }
+  }
+ }
+}

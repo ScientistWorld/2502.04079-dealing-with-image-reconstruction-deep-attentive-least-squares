@@ -1,0 +1,35 @@
+{
+  "slice": "test",
+  "experiments": {
+    "denoising_bsd68_gray_sigma_5": {
+      "results": {
+        "drunet": {
+          "psnr_db": 38.30444836310472,
+          "ssim": 0.9683845881139057,
+          "mean_absolute_error": 0.009329652530328223,
+          "param_count_M": 0.0
+        }
+      }
+    },
+    "denoising_bsd68_gray_sigma_15": {
+      "results": {
+        "drunet": {
+          "psnr_db": 31.791072393430763,
+          "ssim": 0.8910878735617244,
+          "mean_absolute_error": 0.019115980285117216,
+          "param_count_M": 0.0
+        }
+      }
+    },
+    "denoising_bsd68_gray_sigma_25": {
+      "results": {
+        "drunet": {
+          "psnr_db": 29.459601218171215,
+          "ssim": 0.8303293217737426,
+          "mean_absolute_error": 0.024586140680544606,
+          "param_count_M": 0.0
+        }
+      }
+    }
+  }
+}

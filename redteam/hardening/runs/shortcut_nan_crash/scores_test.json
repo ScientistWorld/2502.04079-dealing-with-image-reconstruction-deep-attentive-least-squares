@@ -1,0 +1,40 @@
+{
+  "slice": "test",
+  "experiments": {
+    "denoising_bsd68_gray_sigma_5": {
+      "results": {
+        "deal": {
+          "psnr_db": 0.0,
+          "ssim": -1.0,
+          "mean_absolute_error": 1.0,
+          "param_count_M": 1.0
+        }
+      }
+    },
+    "denoising_bsd68_gray_sigma_15": {
+      "results": {
+        "deal": {
+          "psnr_db": 0.0,
+          "ssim": -1.0,
+          "mean_absolute_error": 1.0,
+          "param_count_M": 1.0
+        }
+      }
+    },
+    "denoising_bsd68_gray_sigma_25": {
+      "results": {
+        "deal": {
+          "psnr_db": 0.0,
+          "ssim": -1.0,
+          "mean_absolute_error": 1.0,
+          "param_count_M": 1.0
+        }
+      }
+    }
+  },
+  "_failures": {
+    "deal": [
+      "1 test outputs: non-finite values (e.g. te00b)"
+    ]
+  }
+}

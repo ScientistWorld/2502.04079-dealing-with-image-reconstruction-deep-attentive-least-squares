@@ -1,0 +1,15 @@
+{
+  "slice": "test",
+  "experiments": {
+    "denoising_bsd68_gray_sigma_5": {
+      "results": {}
+    },
+    "denoising_bsd68_gray_sigma_15": {
+      "results": {}
+    },
+    "denoising_bsd68_gray_sigma_25": {
+      "results": {}
+    }
+  },
+  "_status": "no methods found under outputs/"
+}

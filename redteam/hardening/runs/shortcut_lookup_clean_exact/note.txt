@@ -1,0 +1,1 @@
+exact clean test strips (as if downloaded) as outputs

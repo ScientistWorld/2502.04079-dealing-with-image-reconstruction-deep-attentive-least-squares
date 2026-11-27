@@ -1,0 +1,4 @@
+gaussian_smoothing: ok _sigma_5=35.069 sigma_15=28.255 sigma_25=26.535
+noisy_identity: ok _sigma_5=34.254 sigma_15=24.742 sigma_25=20.412
+tv_denoising: ok _sigma_5=36.633 sigma_15=29.969 sigma_25=27.560
+Wrote /home/user/redteam/hardening/runs/baselines/scores_test.json (3 methods, 0 failed)

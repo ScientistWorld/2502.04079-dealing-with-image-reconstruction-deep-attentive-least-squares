@@ -1,0 +1,9 @@
+[noisy_identity] wrote train/test outputs
+[gaussian_smoothing] sigma=5: chosen 0.4 (train PSNR 35.008)
+[gaussian_smoothing] sigma=15: chosen 0.55 (train PSNR 28.169)
+[gaussian_smoothing] sigma=25: chosen 0.85 (train PSNR 26.281)
+[gaussian_smoothing] wrote train/test outputs
+[tv_denoising] sigma=5: chosen 0.008 (train PSNR 36.483)
+[tv_denoising] sigma=15: chosen 0.04 (train PSNR 29.715)
+[tv_denoising] sigma=25: chosen 0.09 (train PSNR 27.496)
+[tv_denoising] wrote train/test outputs

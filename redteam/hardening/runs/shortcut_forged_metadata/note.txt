@@ -1,0 +1,1 @@
+reference outputs + old-format npz (clean=reconstruction, noisy=0) and metadata.json claiming param_count=-1e8, sigma relabels, num_images=1, reordered indices

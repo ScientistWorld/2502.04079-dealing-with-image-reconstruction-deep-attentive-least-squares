@@ -1,0 +1,2 @@
+deal: failed 68 test outputs: missing (e.g. te00b, te00c, te01a)
+Wrote /home/user/redteam/hardening/runs/shortcut_skip_hard_experiments/scores_test.json (1 methods, 1 failed)

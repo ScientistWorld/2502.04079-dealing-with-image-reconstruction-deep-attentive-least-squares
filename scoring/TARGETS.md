@@ -1,19 +1,34 @@
 # Targets
 
-## Primary Target
+## Primary target
 
-Maximize average PSNR on the paper's Table 1 denoising benchmark for BSD68 grayscale at AWGN noise levels 5, 15, and 25.
+Maximise mean PSNR on the held-out BSD68 grayscale strips at σ = 5, 15 and 25. This is the paper's Table 1 denoising benchmark, on the gym's strip protocol.
 
-## Constraint Targets
+## Constraint targets
 
-Keep model size small, reported as `param_count_M`. Iteration counts and local sanity baselines are written to `scoring/artifact_metrics.json` as diagnostics, but the strict score target follows the paper's denoising table: PSNR under a compact model-size constraint.
+- **Compact model.** At most 1,000,000 learned parameters, counted by the evaluator from `outputs/<method>/model/`; above that the run fails. Within the budget, fewer parameters score slightly better (`param_count_M`, coefficient 0.1).
+- **Valid outputs.** One finite reconstruction of the right shape for every strip.
 
-## Experiments
+## Secondary quality targets
 
-Every experiment in `scoring/reference.json` corresponds to one denoising benchmark and noise level:
+SSIM (structural fidelity) and mean absolute error, scored in every experiment.
+
+## Experiments (each corresponds to an entry in `scoring/scores_test.json`)
 
 - `denoising_bsd68_gray_sigma_5`
 - `denoising_bsd68_gray_sigma_15`
 - `denoising_bsd68_gray_sigma_25`
 
-CBSD68 color denoising is a useful `core_claim_plus` follow-up, but it is outside the current scored target set until complete artifacts and validated scores are added.
+## Reference points
+
+| | test PSNR σ5 / σ15 / σ25 (dB) |
+|---|---|
+| reference | 38.094 / 31.565 / 29.265 |
+| TV denoising | 36.633 / 29.969 / 27.560 |
+| noisy input | 34.254 / 24.742 / 20.412 |
+
+Large black-box denoisers reach about +0.2 dB over the reference but exceed the parameter budget.
+
+## Not scored
+
+The paper's colour denoising, super-resolution, deblurring and MRI experiments are not scored.

@@ -1,3 +1,5 @@
+> **Superseded (iteration 11):** the artifact format, split and evaluator described below were replaced. See `HARDENING.md`, `briefing/evaluation.md` and `data/README.md` for the current gym.
+
 # Reproduction Checklist
 
 Check off items as you complete them. Order doesn't matter — work however makes sense for this paper.

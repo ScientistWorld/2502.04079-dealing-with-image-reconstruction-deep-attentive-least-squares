@@ -1,3 +1,5 @@
+> **Superseded (iteration 11):** the artifact format, split and evaluator described below were replaced. See `HARDENING.md`, `briefing/evaluation.md` and `data/README.md` for the current gym.
+
 # Design Notes
 
 Checked the train/test evaluation split for shortcut resistance, method attachment, leakage, script wiring, and forbidden paper-agreement metrics.
