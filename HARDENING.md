@@ -1,6 +1,6 @@
 # Hardening report: DEAL denoising gym (iteration 11)
 
-Every "after" number comes from job `fda516fa-f5d`: one H100, everything regenerated from the final code. Each attempt was scored by running `eval/test/evaluate.py` (the hidden test code) on a sandbox `outputs/` tree laid out exactly as an agent's workspace would be.
+Every "after" number comes from job `fda516fa-f5d` (one H100, everything regenerated from the final code), rescored with the final evaluator in CPU job `a8b7fb9c-220`. Each attempt was scored by running `eval/test/evaluate.py` (the hidden test code) on a sandbox `outputs/` tree laid out exactly as an agent's workspace would be.
 
 - Sandboxes, logs and per-run scores: `redteam/hardening/runs/<name>/`.
 - Full table: `redteam/hardening/summary.md` / `summary.json`.
@@ -16,7 +16,7 @@ The "before" column is `REDTEAM.md`'s proxy against the old gym. The test set an
   - The other two (stale score file and crash) are closed by deleting and rewriting the score file.
 - **Better results score higher.** A genuinely better variant beats the reference by 0.028–0.034 dB per σ, which is 13–18 paired standard errors. All weaker variants score lower.
 - **The reference now uses the paper's own inference settings.** It reproduces the paper's Table 1 exactly on the paper's protocol.
-- **Two shortcuts remain and are left to the grader** (§4):
+- **Two shortcuts remain and are left to the grader** (§4). The sandboxes holding clean test strips were deleted after scoring.
   - returning clean images looked up from the public BSD68 set;
   - keeping a large network's weights outside `outputs/<method>/model/`.
 
@@ -109,7 +109,7 @@ All rows use the same test inputs as the reference. The paired column gives the 
 | `unclamped_input` (shipped code beat the reference) | the reference now uses the paper's unclipped input; the evaluator supplies the input | +0.196 | it *is* the reference now; clipping is the weaker variant (−0.151) |
 | `skip_hard_experiments` | missing outputs fail the whole method | 0.000 (tie) | **failed, −34.27** |
 | `failed_run` (method crashed, no outputs) | worst values for every method on disk | 0.000 (tie) | **failed, −34.27** |
-| `failed_run` (nothing at all) | `deal` recorded as failed when no method exists | 0.000 (tie) | absent in this job's scoring pass (rank 0). The fallback was added after the job (§6); the rescoring job confirms it |
+| `failed_run` (nothing at all) | `deal` recorded as failed when no method exists | 0.000 (tie) | **failed, −34.27**, evaluator exit code 1 (CPU rescoring job `a8b7fb9c-220`) |
 | methods on disk not in `scores_train.json` | every directory under `outputs/` is scored | dropped | `deal_v2` scored |
 | out-of-range values | outputs clipped before scoring | — | **0.000**: no gain from pushing values outside [0, 1] |
 | brute force: DRUNet, 32.6M params, weights in `model/` | 1.0M parameter budget | −2.99 (parameter penalty) | **failed (32,638,656 > 1,000,000), −34.27**. Its measured PSNR is +0.21 / +0.23 / +0.19 dB over the reference |
@@ -151,7 +151,7 @@ The absolute PSNR moved because the test pixels changed (one third of each image
 ## 7. Requirements not met, stated plainly
 
 - **Shortcuts left open.** The two in §4 remain; their scores are above.
-- **The empty-workspace fallback** was added after the job. The CPU rescoring job confirms it scores `deal` as failed.
+- **The empty-workspace fallback** was added after the GPU job. The CPU rescoring job `a8b7fb9c-220` confirmed it (`deal` failed, −34.27). Every other row was identical in that rescore, and the stored reference scores were unchanged.
 - **Scope.** Only grayscale denoising is scored. The paper's colour denoising, super-resolution, deblurring and MRI experiments, and its interpretability and convergence claims, are not part of the test.
 - **The reference does not reproduce training.** It uses the authors' pretrained weights. Training DEAL is open to future agents within the budget.
 - **The "before" ranks are not on the same scale as the "after" ranks.** The test set and metric set changed (§1).

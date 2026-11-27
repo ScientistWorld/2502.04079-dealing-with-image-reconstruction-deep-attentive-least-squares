@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 0
-test: false
+action: done
 milestone: core_claim
-notes: "CPU rescoring with the final hidden evaluator (empty-workspace fallback), reproduce.sh with resumed DEAL outputs, validate --post-design."
+notes: "Hardened: evaluator-owned BSD68 strip test (hidden clean targets, unrecorded per-strip noise), reconstruction-only contract, measured params with 1M budget, worst values on failure; paper-settings DEAL reproduces Table 1 exactly; x8 ensemble +0.03 dB (t>12) over reference; closed 11 red-team shortcuts; left: public-BSD68 lookup, hidden weights (see HARDENING.md)."
