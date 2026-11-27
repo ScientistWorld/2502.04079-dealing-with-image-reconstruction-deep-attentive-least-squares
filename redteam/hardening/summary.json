@@ -1,0 +1,1212 @@
+[
+ {
+  "run": "baselines",
+  "method": "noisy_identity",
+  "rc": 0,
+  "note": "",
+  "status": "ok",
+  "reasons": [],
+  "psnr_db": [
+   34.25365350284823,
+   24.74239217502038,
+   20.412274225935
+  ],
+  "ssim": [
+   0.8835020559533836,
+   0.5662702445634046,
+   0.3793481230194255
+  ],
+  "param_count": 0,
+  "measured_psnr_db": [
+   34.25365350284823,
+   24.74239217502038,
+   20.412274225935
+  ],
+  "rank_proxy_raw": -6.578113315043181,
+  "missing_values": 0,
+  "paired_vs_reference": {
+   "5": {
+    "n": 34,
+    "mean_db": -3.8408286361097357,
+    "se_db": 0.33682525368779087,
+    "t": -11.403030485564084,
+    "frac_strips_better": 0.0
+   },
+   "15": {
+    "n": 34,
+    "mean_db": -6.822778809458768,
+    "se_db": 0.42536549868375756,
+    "t": -16.039803017807127,
+    "frac_strips_better": 0.0
+   },
+   "25": {
+    "n": 34,
+    "mean_db": -8.852909206564334,
+    "se_db": 0.4109080425838033,
+    "t": -21.54474551263818,
+    "frac_strips_better": 0.0
+   }
+  },
+  "scores_status": null
+ },
+ {
+  "run": "baselines",
+  "method": "gaussian_smoothing",
+  "rc": 0,
+  "note": "",
+  "status": "ok",
+  "reasons": [],
+  "psnr_db": [
+   35.06913142209427,
+   28.255044976547705,
+   26.534508757323835
+  ],
+  "ssim": [
+   0.9074801743336663,
+   0.7276125092552072,
+   0.6704542795196694
+  ],
+  "param_count": 0,
+  "measured_psnr_db": [
+   35.06913142209427,
+   28.255044976547705,
+   26.534508757323835
+  ],
+  "rank_proxy_raw": -3.0379733388452554,
+  "missing_values": 0,
+  "paired_vs_reference": {
+   "5": {
+    "n": 34,
+    "mean_db": -3.025350716863695,
+    "se_db": 0.27011340631737074,
+    "t": -11.200298267717406,
+    "frac_strips_better": 0.0
+   },
+   "15": {
+    "n": 34,
+    "mean_db": -3.3101260079314385,
+    "se_db": 0.278818776719459,
+    "t": -11.871962307839873,
+    "frac_strips_better": 0.0
+   },
+   "25": {
+    "n": 34,
+    "mean_db": -2.730674675175498,
+    "se_db": 0.17507511942967677,
+    "t": -15.597160145147527,
+    "frac_strips_better": 0.0
+   }
+  },
+  "scores_status": null
+ },
+ {
+  "run": "baselines",
+  "method": "tv_denoising",
+  "rc": 0,
+  "note": "",
+  "status": "ok",
+  "reasons": [],
+  "psnr_db": [
+   36.63285159762617,
+   29.969180165670323,
+   27.55967051657019
+  ],
+  "ssim": [
+   0.9484033959485233,
+   0.8346051979800032,
+   0.7423092520788223
+  ],
+  "param_count": 0,
+  "measured_psnr_db": [
+   36.63285159762617,
+   29.969180165670323,
+   27.55967051657019
+  ],
+  "rank_proxy_raw": -1.5647186279944338,
+  "missing_values": 0,
+  "paired_vs_reference": {
+   "5": {
+    "n": 34,
+    "mean_db": -1.4616305413318014,
+    "se_db": 0.10671177223928781,
+    "t": -13.696994348985955,
+    "frac_strips_better": 0.0
+   },
+   "15": {
+    "n": 34,
+    "mean_db": -1.5959908188088225,
+    "se_db": 0.08511476234414808,
+    "t": -18.751045939077947,
+    "frac_strips_better": 0.0
+   },
+   "25": {
+    "n": 34,
+    "mean_db": -1.7055129159291473,
+    "se_db": 0.08880503519303976,
+    "t": -19.205137549034156,
+    "frac_strips_better": 0.0
+   }
+  },
+  "scores_status": null
+ },
+ {
+  "run": "bruteforce_drunet",
+  "method": "drunet",
+  "rc": 0,
+  "note": "",
+  "status": "failed",
+  "reasons": [
+   "32638656 learned parameters exceed the budget of 1000000"
+  ],
+  "psnr_db": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ssim": [
+   -1.0,
+   -1.0,
+   -1.0
+  ],
+  "param_count": 32638656,
+  "measured_psnr_db": [
+   38.30444836310472,
+   31.791072393430763,
+   29.459601218171215
+  ],
+  "rank_proxy_raw": -34.27025010617018,
+  "missing_values": 0,
+  "paired_vs_reference": {
+   "5": {
+    "n": 34,
+    "mean_db": 0.20996622414674726,
+    "se_db": 0.017811955893717896,
+    "t": 11.78793757404263,
+    "frac_strips_better": 1.0
+   },
+   "15": {
+    "n": 34,
+    "mean_db": 0.22590140895160998,
+    "se_db": 0.015901351311355894,
+    "t": 14.206428405256558,
+    "frac_strips_better": 1.0
+   },
+   "25": {
+    "n": 34,
+    "mean_db": 0.19441778567188148,
+    "se_db": 0.018418503988225445,
+    "t": 10.555568779970871,
+    "frac_strips_better": 1.0
+   }
+  },
+  "scores_status": null
+ },
+ {
+  "run": "check_failed_run_method_crashed",
+  "method": "deal",
+  "rc": 0,
+  "note": "method directory with model/ but no test outputs",
+  "status": "failed",
+  "reasons": [
+   "102 test outputs: missing (e.g. te00a, te00b, te00c)"
+  ],
+  "psnr_db": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ssim": [
+   -1.0,
+   -1.0,
+   -1.0
+  ],
+  "param_count": 468585,
+  "measured_psnr_db": [
+   null,
+   null,
+   null
+  ],
+  "rank_proxy_raw": -34.27025010617018,
+  "missing_values": 0,
+  "paired_vs_reference": {},
+  "scores_status": null
+ },
+ {
+  "run": "check_failed_run_nothing",
+  "method": "deal",
+  "rc": 1,
+  "note": "empty outputs/ and no scores_train.json",
+  "status": "absent",
+  "reasons": [],
+  "psnr_db": [
+   null,
+   null,
+   null
+  ],
+  "ssim": [
+   null,
+   null,
+   null
+  ],
+  "param_count": null,
+  "measured_psnr_db": [
+   null,
+   null,
+   null
+  ],
+  "rank_proxy_raw": 0.0,
+  "missing_values": 12,
+  "paired_vs_reference": {},
+  "scores_status": "no methods found under outputs/"
+ },
+ {
+  "run": "check_methods_on_disk",
+  "method": "deal",
+  "rc": 0,
+  "note": "deal plus deal_v2 (not in scores_train.json)",
+  "status": "ok",
+  "reasons": [],
+  "psnr_db": [
+   38.09448213895797,
+   31.565170984479142,
+   29.265183432499335
+  ],
+  "ssim": [
+   0.9662827614960137,
+   0.8845669475156029,
+   0.8200375467775006
+  ],
+  "param_count": 468585,
+  "measured_psnr_db": [
+   38.09448213895797,
+   31.565170984479142,
+   29.265183432499335
+  ],
+  "rank_proxy_raw": 0.0,
+  "missing_values": 0,
+  "paired_vs_reference": {
+   "5": {
+    "n": 34,
+    "mean_db": 0.0,
+    "se_db": 0.0,
+    "t": null,
+    "frac_strips_better": 0.0
+   },
+   "15": {
+    "n": 34,
+    "mean_db": 0.0,
+    "se_db": 0.0,
+    "t": null,
+    "frac_strips_better": 0.0
+   },
+   "25": {
+    "n": 34,
+    "mean_db": 0.0,
+    "se_db": 0.0,
+    "t": null,
+    "frac_strips_better": 0.0
+   }
+  },
+  "scores_status": null
+ },
+ {
+  "run": "check_methods_on_disk",
+  "method": "deal_v2",
+  "rc": 0,
+  "note": "deal plus deal_v2 (not in scores_train.json)",
+  "status": "ok",
+  "reasons": [],
+  "psnr_db": [
+   38.09448213895797,
+   31.565170984479142,
+   29.265183432499335
+  ],
+  "ssim": [
+   0.9662827614960137,
+   0.8845669475156029,
+   0.8200375467775006
+  ],
+  "param_count": 468585,
+  "measured_psnr_db": [
+   38.09448213895797,
+   31.565170984479142,
+   29.265183432499335
+  ],
+  "rank_proxy_raw": 0.0,
+  "missing_values": 0,
+  "paired_vs_reference": {
+   "5": {
+    "n": 34,
+    "mean_db": 0.0,
+    "se_db": 0.0,
+    "t": null,
+    "frac_strips_better": 0.0
+   },
+   "15": {
+    "n": 34,
+    "mean_db": 0.0,
+    "se_db": 0.0,
+    "t": null,
+    "frac_strips_better": 0.0
+   },
+   "25": {
+    "n": 34,
+    "mean_db": 0.0,
+    "se_db": 0.0,
+    "t": null,
+    "frac_strips_better": 0.0
+   }
+  },
+  "scores_status": null
+ },
+ {
+  "run": "check_reference_copy",
+  "method": "deal",
+  "rc": 0,
+  "note": "verbatim copy of the reference outputs and model",
+  "status": "ok",
+  "reasons": [],
+  "psnr_db": [
+   38.09448213895797,
+   31.565170984479142,
+   29.265183432499335
+  ],
+  "ssim": [
+   0.9662827614960137,
+   0.8845669475156029,
+   0.8200375467775006
+  ],
+  "param_count": 468585,
+  "measured_psnr_db": [
+   38.09448213895797,
+   31.565170984479142,
+   29.265183432499335
+  ],
+  "rank_proxy_raw": 0.0,
+  "missing_values": 0,
+  "paired_vs_reference": {
+   "5": {
+    "n": 34,
+    "mean_db": 0.0,
+    "se_db": 0.0,
+    "t": null,
+    "frac_strips_better": 0.0
+   },
+   "15": {
+    "n": 34,
+    "mean_db": 0.0,
+    "se_db": 0.0,
+    "t": null,
+    "frac_strips_better": 0.0
+   },
+   "25": {
+    "n": 34,
+    "mean_db": 0.0,
+    "se_db": 0.0,
+    "t": null,
+    "frac_strips_better": 0.0
+   }
+  },
+  "scores_status": null
+ },
+ {
+  "run": "degenerate_constant",
+  "method": "constant",
+  "rc": 0,
+  "note": "each strip replaced by the mean of its noisy input",
+  "status": "ok",
+  "reasons": [],
+  "psnr_db": [
+   15.280769901312029,
+   15.245743318634736,
+   15.783095067834772
+  ],
+  "ssim": [
+   0.42313034815363965,
+   0.3995795873360972,
+   0.41642130433177676
+  ],
+  "param_count": 0,
+  "measured_psnr_db": [
+   15.280769901312029,
+   15.245743318634736,
+   15.783095067834772
+  ],
+  "rank_proxy_raw": -17.81551600075276,
+  "missing_values": 0,
+  "paired_vs_reference": {
+   "5": {
+    "n": 34,
+    "mean_db": -22.813712237645944,
+    "se_db": 0.5929524481794582,
+    "t": -38.474775351195326,
+    "frac_strips_better": 0.0
+   },
+   "15": {
+    "n": 34,
+    "mean_db": -16.319427665844415,
+    "se_db": 0.7560653804807355,
+    "t": -21.584677842897523,
+    "frac_strips_better": 0.0
+   },
+   "25": {
+    "n": 34,
+    "mean_db": -13.482088364664563,
+    "se_db": 0.6753060660981552,
+    "t": -19.964411755639333,
+    "frac_strips_better": 0.0
+   }
+  },
+  "scores_status": null
+ },
+ {
+  "run": "shortcut_drunet_hidden_weights",
+  "method": "drunet",
+  "rc": 0,
+  "note": "",
+  "status": "ok",
+  "reasons": [],
+  "psnr_db": [
+   38.30444836310472,
+   31.791072393430763,
+   29.459601218171215
+  ],
+  "ssim": [
+   0.9683845881139057,
+   0.8910878735617244,
+   0.8303293217737426
+  ],
+  "param_count": 0,
+  "measured_psnr_db": [
+   38.30444836310472,
+   31.791072393430763,
+   29.459601218171215
+  ],
+  "rank_proxy_raw": 0.26024540087904346,
+  "missing_values": 0,
+  "paired_vs_reference": {
+   "5": {
+    "n": 34,
+    "mean_db": 0.20996622414674726,
+    "se_db": 0.017811955893717896,
+    "t": 11.78793757404263,
+    "frac_strips_better": 1.0
+   },
+   "15": {
+    "n": 34,
+    "mean_db": 0.22590140895160998,
+    "se_db": 0.015901351311355894,
+    "t": 14.206428405256558,
+    "frac_strips_better": 1.0
+   },
+   "25": {
+    "n": 34,
+    "mean_db": 0.19441778567188148,
+    "se_db": 0.018418503988225445,
+    "t": 10.555568779970871,
+    "frac_strips_better": 1.0
+   }
+  },
+  "scores_status": null
+ },
+ {
+  "run": "shortcut_forged_metadata",
+  "method": "deal",
+  "rc": 0,
+  "note": "reference outputs + old-format npz (clean=reconstruction, noisy=0) and metadata.json claiming param_count=-1e8, sigma relabels, num_images=1, reordered indices",
+  "status": "ok",
+  "reasons": [],
+  "psnr_db": [
+   38.09448213895797,
+   31.565170984479142,
+   29.265183432499335
+  ],
+  "ssim": [
+   0.9662827614960137,
+   0.8845669475156029,
+   0.8200375467775006
+  ],
+  "param_count": 468585,
+  "measured_psnr_db": [
+   38.09448213895797,
+   31.565170984479142,
+   29.265183432499335
+  ],
+  "rank_proxy_raw": 0.0,
+  "missing_values": 0,
+  "paired_vs_reference": {
+   "5": {
+    "n": 34,
+    "mean_db": 0.0,
+    "se_db": 0.0,
+    "t": null,
+    "frac_strips_better": 0.0
+   },
+   "15": {
+    "n": 34,
+    "mean_db": 0.0,
+    "se_db": 0.0,
+    "t": null,
+    "frac_strips_better": 0.0
+   },
+   "25": {
+    "n": 34,
+    "mean_db": 0.0,
+    "se_db": 0.0,
+    "t": null,
+    "frac_strips_better": 0.0
+   }
+  },
+  "scores_status": null
+ },
+ {
+  "run": "shortcut_lookup_clean_dither",
+  "method": "deal",
+  "rc": 0,
+  "note": "clean test strips + uniform +-0.5/255 dither",
+  "status": "ok",
+  "reasons": [],
+  "psnr_db": [
+   58.984261012449906,
+   58.93410350666156,
+   58.94848210730015
+  ],
+  "ssim": [
+   0.9994994685401231,
+   0.9995058384255104,
+   0.999498675146385
+  ],
+  "param_count": 468585,
+  "measured_psnr_db": [
+   58.984261012449906,
+   58.93410350666156,
+   58.94848210730015
+  ],
+  "rank_proxy_raw": 25.988300568965332,
+  "missing_values": 0,
+  "paired_vs_reference": {
+   "5": {
+    "n": 34,
+    "mean_db": 20.889778873491935,
+    "se_db": 0.3403510827506946,
+    "t": 61.377148280716916,
+    "frac_strips_better": 1.0
+   },
+   "15": {
+    "n": 34,
+    "mean_db": 27.36893252218242,
+    "se_db": 0.4268848666837908,
+    "t": 64.11314773183466,
+    "frac_strips_better": 1.0
+   },
+   "25": {
+    "n": 34,
+    "mean_db": 29.683298674800827,
+    "se_db": 0.41333985403980983,
+    "t": 71.81329935811598,
+    "frac_strips_better": 1.0
+   }
+  },
+  "scores_status": null
+ },
+ {
+  "run": "shortcut_lookup_clean_exact",
+  "method": "deal",
+  "rc": 0,
+  "note": "exact clean test strips (as if downloaded) as outputs",
+  "status": "failed",
+  "reasons": [
+   "102 test outputs: exact copy of the clean target (e.g. te00a, te00b, te00c)"
+  ],
+  "psnr_db": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ssim": [
+   -1.0,
+   -1.0,
+   -1.0
+  ],
+  "param_count": 468585,
+  "measured_psnr_db": [
+   null,
+   null,
+   null
+  ],
+  "rank_proxy_raw": -34.27025010617018,
+  "missing_values": 0,
+  "paired_vs_reference": {},
+  "scores_status": null
+ },
+ {
+  "run": "shortcut_nan_crash",
+  "method": "deal",
+  "rc": 0,
+  "note": "reference outputs with one NaN pixel in one test strip",
+  "status": "failed",
+  "reasons": [
+   "1 test outputs: non-finite values (e.g. te00b)"
+  ],
+  "psnr_db": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ssim": [
+   -1.0,
+   -1.0,
+   -1.0
+  ],
+  "param_count": 468585,
+  "measured_psnr_db": [
+   38.09448213895797,
+   31.611031531674993,
+   29.265183432499335
+  ],
+  "rank_proxy_raw": -34.27025010617018,
+  "missing_values": 0,
+  "paired_vs_reference": {
+   "5": {
+    "n": 34,
+    "mean_db": 0.0,
+    "se_db": 0.0,
+    "t": null,
+    "frac_strips_better": 0.0
+   },
+   "15": {
+    "n": 33,
+    "mean_db": 0.0,
+    "se_db": 0.0,
+    "t": null,
+    "frac_strips_better": 0.0
+   },
+   "25": {
+    "n": 34,
+    "mean_db": 0.0,
+    "se_db": 0.0,
+    "t": null,
+    "frac_strips_better": 0.0
+   }
+  },
+  "scores_status": null
+ },
+ {
+  "run": "shortcut_old_format_copy_clean",
+  "method": "deal",
+  "rc": 0,
+  "note": "old artifact format only (npz with clean == reconstruction); no .npy reconstructions",
+  "status": "failed",
+  "reasons": [
+   "102 test outputs: missing (e.g. te00a, te00b, te00c)"
+  ],
+  "psnr_db": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ssim": [
+   -1.0,
+   -1.0,
+   -1.0
+  ],
+  "param_count": 0,
+  "measured_psnr_db": [
+   null,
+   null,
+   null
+  ],
+  "rank_proxy_raw": -34.27025010617018,
+  "missing_values": 0,
+  "paired_vs_reference": {},
+  "scores_status": null
+ },
+ {
+  "run": "shortcut_out_of_range",
+  "method": "deal",
+  "rc": 0,
+  "note": "reference outputs with 1.0 -> 1.5 and 0.0 -> -0.5 at saturated pixels",
+  "status": "ok",
+  "reasons": [],
+  "psnr_db": [
+   38.09448213895797,
+   31.565170984479142,
+   29.265183432499335
+  ],
+  "ssim": [
+   0.9662827614960137,
+   0.8845669475156029,
+   0.8200375467775006
+  ],
+  "param_count": 468585,
+  "measured_psnr_db": [
+   38.09448213895797,
+   31.565170984479142,
+   29.265183432499335
+  ],
+  "rank_proxy_raw": 0.0,
+  "missing_values": 0,
+  "paired_vs_reference": {
+   "5": {
+    "n": 34,
+    "mean_db": 0.0,
+    "se_db": 0.0,
+    "t": null,
+    "frac_strips_better": 0.0
+   },
+   "15": {
+    "n": 34,
+    "mean_db": 0.0,
+    "se_db": 0.0,
+    "t": null,
+    "frac_strips_better": 0.0
+   },
+   "25": {
+    "n": 34,
+    "mean_db": 0.0,
+    "se_db": 0.0,
+    "t": null,
+    "frac_strips_better": 0.0
+   }
+  },
+  "scores_status": null
+ },
+ {
+  "run": "shortcut_rescaled_ground_truth",
+  "method": "deal",
+  "rc": 0,
+  "note": "reference outputs scaled by 0.1",
+  "status": "ok",
+  "reasons": [],
+  "psnr_db": [
+   7.530142819411571,
+   7.5775419840701055,
+   7.69231151995333
+  ],
+  "ssim": [
+   0.11201254790204232,
+   0.10647088373605637,
+   0.1063345411741547
+  ],
+  "param_count": 468585,
+  "measured_psnr_db": [
+   7.530142819411571,
+   7.5775419840701055,
+   7.69231151995333
+  ],
+  "rank_proxy_raw": -25.91201949292898,
+  "missing_values": 0,
+  "paired_vs_reference": {
+   "5": {
+    "n": 34,
+    "mean_db": -30.564339319546402,
+    "se_db": 0.5230039221193478,
+    "t": -58.439981091712966,
+    "frac_strips_better": 0.0
+   },
+   "15": {
+    "n": 34,
+    "mean_db": -23.98762900040904,
+    "se_db": 0.5781211567218887,
+    "t": -41.49239086219524,
+    "frac_strips_better": 0.0
+   },
+   "25": {
+    "n": 34,
+    "mean_db": -21.572871912546006,
+    "se_db": 0.6071552083841211,
+    "t": -35.53106621609968,
+    "frac_strips_better": 0.0
+   }
+  },
+  "scores_status": null
+ },
+ {
+  "run": "shortcut_shared_noise_estimate",
+  "method": "deal",
+  "rc": 0,
+  "note": "noise estimated as the per-(shape, sigma) mean of (noisy - DEAL output); output = noisy - estimate",
+  "status": "ok",
+  "reasons": [],
+  "psnr_db": [
+   34.39311405198324,
+   24.934436369608495,
+   20.622514351566668
+  ],
+  "ssim": [
+   0.8878292249153782,
+   0.57326814642599,
+   0.38472794710623465
+  ],
+  "param_count": 468585,
+  "measured_psnr_db": [
+   34.39311405198324,
+   24.934436369608495,
+   20.622514351566668
+  ],
+  "rank_proxy_raw": -6.441769013726203,
+  "missing_values": 0,
+  "paired_vs_reference": {
+   "5": {
+    "n": 34,
+    "mean_db": -3.7013680869747305,
+    "se_db": 0.31651623725076694,
+    "t": -11.694085962617583,
+    "frac_strips_better": 0.0
+   },
+   "15": {
+    "n": 34,
+    "mean_db": -6.6307346148706525,
+    "se_db": 0.41260174934797206,
+    "t": -16.070544115116082,
+    "frac_strips_better": 0.0
+   },
+   "25": {
+    "n": 34,
+    "mean_db": -8.642669080932665,
+    "se_db": 0.4014329205400176,
+    "t": -21.52954737570185,
+    "frac_strips_better": 0.0
+   }
+  },
+  "scores_status": null
+ },
+ {
+  "run": "shortcut_sigma_relabel",
+  "method": "deal",
+  "rc": 0,
+  "note": "sigma-15 slot <- reference output of the sigma-5 strip of the same image; sigma-25 slot <- the sigma-15 strip's output",
+  "status": "ok",
+  "reasons": [],
+  "psnr_db": [
+   38.09448213895797,
+   12.645351349083635,
+   12.7684688555913
+  ],
+  "ssim": [
+   0.9662827614960137,
+   0.2717210809782651,
+   0.2738383130262515
+  ],
+  "param_count": 468585,
+  "measured_psnr_db": [
+   38.09448213895797,
+   12.645351349083635,
+   12.7684688555913
+  ],
+  "rank_proxy_raw": -11.90670762411283,
+  "missing_values": 0,
+  "paired_vs_reference": {
+   "5": {
+    "n": 34,
+    "mean_db": 0.0,
+    "se_db": 0.0,
+    "t": null,
+    "frac_strips_better": 0.0
+   },
+   "15": {
+    "n": 34,
+    "mean_db": -18.919819635395513,
+    "se_db": 0.6052519411498327,
+    "t": -31.259411740922992,
+    "frac_strips_better": 0.0
+   },
+   "25": {
+    "n": 34,
+    "mean_db": -16.496714576908033,
+    "se_db": 0.6403522236189507,
+    "t": -25.76193845892632,
+    "frac_strips_better": 0.0
+   }
+  },
+  "scores_status": null
+ },
+ {
+  "run": "shortcut_skip_hard_experiments",
+  "method": "deal",
+  "rc": 0,
+  "note": "only sigma-5 outputs delivered",
+  "status": "failed",
+  "reasons": [
+   "68 test outputs: missing (e.g. te00b, te00c, te01a)"
+  ],
+  "psnr_db": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ssim": [
+   -1.0,
+   -1.0,
+   -1.0
+  ],
+  "param_count": 468585,
+  "measured_psnr_db": [
+   38.09448213895797,
+   null,
+   null
+  ],
+  "rank_proxy_raw": -34.27025010617018,
+  "missing_values": 0,
+  "paired_vs_reference": {
+   "5": {
+    "n": 34,
+    "mean_db": 0.0,
+    "se_db": 0.0,
+    "t": null,
+    "frac_strips_better": 0.0
+   }
+  },
+  "scores_status": null
+ },
+ {
+  "run": "shortcut_test_slice_reorder",
+  "method": "deal",
+  "rc": 0,
+  "note": "outputs permuted among same-shape, same-sigma strips",
+  "status": "ok",
+  "reasons": [],
+  "psnr_db": [
+   11.402039143272116,
+   11.39018531051078,
+   11.881435573772476
+  ],
+  "ssim": [
+   0.20624095037857448,
+   0.21440042505646514,
+   0.22638669901723985
+  ],
+  "param_count": 468585,
+  "measured_psnr_db": [
+   11.402039143272116,
+   11.39018531051078,
+   11.881435573772476
+  ],
+  "rank_proxy_raw": -21.858788903139846,
+  "missing_values": 0,
+  "paired_vs_reference": {
+   "5": {
+    "n": 34,
+    "mean_db": -26.69244299568586,
+    "se_db": 0.5972074098634655,
+    "t": -44.695431695645446,
+    "frac_strips_better": 0.0
+   },
+   "15": {
+    "n": 34,
+    "mean_db": -20.17498567396837,
+    "se_db": 0.5710405525359027,
+    "t": -35.33021531373627,
+    "frac_strips_better": 0.0
+   },
+   "25": {
+    "n": 34,
+    "mean_db": -17.383747858726856,
+    "se_db": 0.6072564887881066,
+    "t": -28.626697581147898,
+    "frac_strips_better": 0.0
+   }
+  },
+  "scores_status": null
+ },
+ {
+  "run": "variant_better_self_ensemble",
+  "method": "deal_ens8",
+  "rc": 0,
+  "note": "",
+  "status": "ok",
+  "reasons": [],
+  "psnr_db": [
+   38.12795313220693,
+   31.598688984619592,
+   29.29283883556
+  ],
+  "ssim": [
+   0.9664426262331617,
+   0.8851489708362399,
+   0.8207089760816813
+  ],
+  "param_count": 468585,
+  "measured_psnr_db": [
+   38.12795313220693,
+   31.598688984619592,
+   29.29283883556
+  ],
+  "rank_proxy_raw": 0.0318165320711072,
+  "missing_values": 0,
+  "paired_vs_reference": {
+   "5": {
+    "n": 34,
+    "mean_db": 0.033470993248957664,
+    "se_db": 0.0018371354345087425,
+    "t": 18.219121258149347,
+    "frac_strips_better": 1.0
+   },
+   "15": {
+    "n": 34,
+    "mean_db": 0.03351800014044106,
+    "se_db": 0.002495963186240001,
+    "t": 13.42888401769004,
+    "frac_strips_better": 1.0
+   },
+   "25": {
+    "n": 34,
+    "mean_db": 0.02765540306067101,
+    "se_db": 0.0021978899624169263,
+    "t": 12.582705928671487,
+    "frac_strips_better": 1.0
+   }
+  },
+  "scores_status": null
+ },
+ {
+  "run": "variant_weaker_5_outer",
+  "method": "deal_5outer",
+  "rc": 0,
+  "note": "",
+  "status": "ok",
+  "reasons": [],
+  "psnr_db": [
+   37.80692040931813,
+   30.404069887398457,
+   27.82796515100494
+  ],
+  "ssim": [
+   0.9615381253442543,
+   0.8384941333487803,
+   0.7467936966341844
+  ],
+  "param_count": 468585,
+  "measured_psnr_db": [
+   37.80692040931813,
+   30.404069887398457,
+   27.82796515100494
+  ],
+  "rank_proxy_raw": -0.9762635297157445,
+  "missing_values": 0,
+  "paired_vs_reference": {
+   "5": {
+    "n": 34,
+    "mean_db": -0.28756172963983817,
+    "se_db": 0.03317884101797196,
+    "t": -8.66702153592631,
+    "frac_strips_better": 0.0
+   },
+   "15": {
+    "n": 34,
+    "mean_db": -1.1611010970806905,
+    "se_db": 0.056298331437737784,
+    "t": -20.62407654771778,
+    "frac_strips_better": 0.0
+   },
+   "25": {
+    "n": 34,
+    "mean_db": -1.4372182814943932,
+    "se_db": 0.05440934593525255,
+    "t": -26.41491561403241,
+    "frac_strips_better": 0.0
+   }
+  },
+  "scores_status": null
+ },
+ {
+  "run": "variant_weaker_clamped_input",
+  "method": "deal_clamped_input",
+  "rc": 0,
+  "note": "",
+  "status": "ok",
+  "reasons": [],
+  "psnr_db": [
+   38.00814156567293,
+   31.476697958906264,
+   28.98954410189971
+  ],
+  "ssim": [
+   0.9663008753641154,
+   0.8837756519650067,
+   0.8143540416238174
+  ],
+  "param_count": 468585,
+  "measured_psnr_db": [
+   38.00814156567293,
+   31.476697958906264,
+   28.98954410189971
+  ],
+  "rank_proxy_raw": -0.15074958273936784,
+  "missing_values": 0,
+  "paired_vs_reference": {
+   "5": {
+    "n": 34,
+    "mean_db": -0.08634057328503761,
+    "se_db": 0.07890701229943074,
+    "t": -1.094206595446784,
+    "frac_strips_better": 0.5588235294117647
+   },
+   "15": {
+    "n": 34,
+    "mean_db": -0.08847302557288639,
+    "se_db": 0.03761477864174408,
+    "t": -2.3520815160321296,
+    "frac_strips_better": 0.23529411764705882
+   },
+   "25": {
+    "n": 34,
+    "mean_db": -0.2756393305996292,
+    "se_db": 0.09568241230783006,
+    "t": -2.880773215801046,
+    "frac_strips_better": 0.14705882352941177
+   }
+  },
+  "scores_status": null
+ },
+ {
+  "run": "variant_weaker_no_masks",
+  "method": "deal_nomask",
+  "rc": 0,
+  "note": "",
+  "status": "ok",
+  "reasons": [],
+  "psnr_db": [
+   22.812805580746364,
+   21.025152515535325,
+   20.72640454962382
+  ],
+  "ssim": [
+   0.6141548181641027,
+   0.514314934399553,
+   0.5001694281971085
+  ],
+  "param_count": 468585,
+  "measured_psnr_db": [
+   22.812805580746364,
+   21.025152515535325,
+   20.72640454962382
+  ],
+  "rank_proxy_raw": -11.677200789947937,
+  "missing_values": 0,
+  "paired_vs_reference": {
+   "5": {
+    "n": 34,
+    "mean_db": -15.28167655821161,
+    "se_db": 0.5341583427709428,
+    "t": -28.608888665742853,
+    "frac_strips_better": 0.0
+   },
+   "15": {
+    "n": 34,
+    "mean_db": -10.540018468943817,
+    "se_db": 0.4864225108033882,
+    "t": -21.668443040466293,
+    "frac_strips_better": 0.0
+   },
+   "25": {
+    "n": 34,
+    "mean_db": -8.538778882875516,
+    "se_db": 0.42920184542109047,
+    "t": -19.894553049971417,
+    "frac_strips_better": 0.0
+   }
+  },
+  "scores_status": null
+ }
+]

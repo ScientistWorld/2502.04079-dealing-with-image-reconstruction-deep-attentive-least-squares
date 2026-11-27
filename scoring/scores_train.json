@@ -3,76 +3,85 @@
   "experiments": {
     "denoising_bsd68_gray_sigma_5": {
       "results": {
+        "deal": {
+          "psnr_db": 37.99452963832409,
+          "ssim": 0.9682083894976785,
+          "mean_absolute_error": 0.009671624041440846,
+          "param_count_M": 0.468585
+        },
         "gaussian_smoothing": {
-          "psnr_db": 27.805394392893643,
-          "ssim": 0.9727374529830903,
-          "mean_absolute_error": 0.02694852283114896,
-          "psnr_gain_db": -6.433568100921274,
+          "psnr_db": 35.00758368824745,
+          "ssim": 0.910135580827759,
+          "mean_absolute_error": 0.01406808060376013,
           "param_count_M": 0.0
         },
         "noisy_identity": {
-          "psnr_db": 34.23612096130611,
-          "ssim": 0.9948982293646805,
-          "mean_absolute_error": 0.015429626684635878,
-          "psnr_gain_db": 0.0,
+          "psnr_db": 34.225679871258734,
+          "ssim": 0.8874858321521073,
+          "mean_absolute_error": 0.01546075030178128,
           "param_count_M": 0.0
         },
-        "deal": {
-          "psnr_db": 37.82675160375697,
-          "ssim": 0.9977486169163798,
-          "mean_absolute_error": 0.009886338389204705,
-          "psnr_gain_db": 3.588890266618293,
-          "param_count_M": 0.46857
+        "tv_denoising": {
+          "psnr_db": 36.48258479942763,
+          "ssim": 0.9501536142567166,
+          "mean_absolute_error": 0.01161367058154063,
+          "param_count_M": 0.0
         }
       }
     },
     "denoising_bsd68_gray_sigma_15": {
       "results": {
+        "deal": {
+          "psnr_db": 31.543221617850023,
+          "ssim": 0.8908812741361873,
+          "mean_absolute_error": 0.019912157034545942,
+          "param_count_M": 0.468585
+        },
         "gaussian_smoothing": {
-          "psnr_db": 26.96953784269354,
-          "ssim": 0.9688606913919289,
-          "mean_absolute_error": 0.031902498538222385,
-          "psnr_gain_db": 2.1341569351340652,
+          "psnr_db": 28.168692002173067,
+          "ssim": 0.7444157156793292,
+          "mean_absolute_error": 0.030472736251728572,
           "param_count_M": 0.0
         },
         "noisy_identity": {
-          "psnr_db": 24.834574785481113,
-          "ssim": 0.9570846076530964,
-          "mean_absolute_error": 0.04551256897256655,
-          "psnr_gain_db": 0.0,
+          "psnr_db": 24.880314019707527,
+          "ssim": 0.5934902352949688,
+          "mean_absolute_error": 0.04513929350653437,
           "param_count_M": 0.0
         },
-        "deal": {
-          "psnr_db": 31.41377732380766,
-          "ssim": 0.9898920964966111,
-          "mean_absolute_error": 0.02037613918347394,
-          "psnr_gain_db": 6.575269072905215,
-          "param_count_M": 0.46857
+        "tv_denoising": {
+          "psnr_db": 29.714648250252594,
+          "ssim": 0.8407535759930105,
+          "mean_absolute_error": 0.02459393390451806,
+          "param_count_M": 0.0
         }
       }
     },
     "denoising_bsd68_gray_sigma_25": {
       "results": {
+        "deal": {
+          "psnr_db": 29.30341731079496,
+          "ssim": 0.8227440020727669,
+          "mean_absolute_error": 0.025654464117339647,
+          "param_count_M": 0.468585
+        },
         "gaussian_smoothing": {
-          "psnr_db": 25.776818951943095,
-          "ssim": 0.9612098519801165,
-          "mean_absolute_error": 0.03839013385860359,
-          "psnr_gain_db": 5.242751923018364,
+          "psnr_db": 26.2813944588883,
+          "ssim": 0.6632160449610871,
+          "mean_absolute_error": 0.037228117686881425,
           "param_count_M": 0.0
         },
         "noisy_identity": {
-          "psnr_db": 20.53298479668341,
-          "ssim": 0.8930490632851454,
-          "mean_absolute_error": 0.0745762592071996,
-          "psnr_gain_db": 0.0,
+          "psnr_db": 20.505038208484166,
+          "ssim": 0.3857187037944599,
+          "mean_absolute_error": 0.07503906876344671,
           "param_count_M": 0.0
         },
-        "deal": {
-          "psnr_db": 28.722496647355925,
-          "ssim": 0.9812164505049634,
-          "mean_absolute_error": 0.027897816397907102,
-          "psnr_gain_db": 8.181202938108967,
-          "param_count_M": 0.46857
+        "tv_denoising": {
+          "psnr_db": 27.49589972236952,
+          "ssim": 0.743691263506366,
+          "mean_absolute_error": 0.03174032461267579,
+          "param_count_M": 0.0
         }
       }
     }

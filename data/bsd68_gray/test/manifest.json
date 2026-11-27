@@ -1,0 +1,623 @@
+{
+ "split": "test",
+ "sigmas": [
+  5,
+  15,
+  25
+ ],
+ "description": "BSD68 grayscale strips; each clean pixel appears at exactly one noise level",
+ "strips": [
+  {
+   "id": "te00a",
+   "sigma": 5,
+   "height": 160,
+   "width": 321
+  },
+  {
+   "id": "te00b",
+   "sigma": 15,
+   "height": 160,
+   "width": 321
+  },
+  {
+   "id": "te00c",
+   "sigma": 25,
+   "height": 160,
+   "width": 321
+  },
+  {
+   "id": "te01a",
+   "sigma": 15,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te01b",
+   "sigma": 25,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te01c",
+   "sigma": 5,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te02a",
+   "sigma": 25,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te02b",
+   "sigma": 5,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te02c",
+   "sigma": 15,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te03a",
+   "sigma": 5,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te03b",
+   "sigma": 15,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te03c",
+   "sigma": 25,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te04a",
+   "sigma": 15,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te04b",
+   "sigma": 25,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te04c",
+   "sigma": 5,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te05a",
+   "sigma": 25,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te05b",
+   "sigma": 5,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te05c",
+   "sigma": 15,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te06a",
+   "sigma": 5,
+   "height": 160,
+   "width": 321
+  },
+  {
+   "id": "te06b",
+   "sigma": 15,
+   "height": 160,
+   "width": 321
+  },
+  {
+   "id": "te06c",
+   "sigma": 25,
+   "height": 160,
+   "width": 321
+  },
+  {
+   "id": "te07a",
+   "sigma": 15,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te07b",
+   "sigma": 25,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te07c",
+   "sigma": 5,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te08a",
+   "sigma": 25,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te08b",
+   "sigma": 5,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te08c",
+   "sigma": 15,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te09a",
+   "sigma": 5,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te09b",
+   "sigma": 15,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te09c",
+   "sigma": 25,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te10a",
+   "sigma": 15,
+   "height": 160,
+   "width": 321
+  },
+  {
+   "id": "te10b",
+   "sigma": 25,
+   "height": 160,
+   "width": 321
+  },
+  {
+   "id": "te10c",
+   "sigma": 5,
+   "height": 160,
+   "width": 321
+  },
+  {
+   "id": "te11a",
+   "sigma": 25,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te11b",
+   "sigma": 5,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te11c",
+   "sigma": 15,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te12a",
+   "sigma": 5,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te12b",
+   "sigma": 15,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te12c",
+   "sigma": 25,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te13a",
+   "sigma": 15,
+   "height": 160,
+   "width": 321
+  },
+  {
+   "id": "te13b",
+   "sigma": 25,
+   "height": 160,
+   "width": 321
+  },
+  {
+   "id": "te13c",
+   "sigma": 5,
+   "height": 160,
+   "width": 321
+  },
+  {
+   "id": "te14a",
+   "sigma": 25,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te14b",
+   "sigma": 5,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te14c",
+   "sigma": 15,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te15a",
+   "sigma": 5,
+   "height": 160,
+   "width": 321
+  },
+  {
+   "id": "te15b",
+   "sigma": 15,
+   "height": 160,
+   "width": 321
+  },
+  {
+   "id": "te15c",
+   "sigma": 25,
+   "height": 160,
+   "width": 321
+  },
+  {
+   "id": "te16a",
+   "sigma": 15,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te16b",
+   "sigma": 25,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te16c",
+   "sigma": 5,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te17a",
+   "sigma": 25,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te17b",
+   "sigma": 5,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te17c",
+   "sigma": 15,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te18a",
+   "sigma": 5,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te18b",
+   "sigma": 15,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te18c",
+   "sigma": 25,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te19a",
+   "sigma": 15,
+   "height": 160,
+   "width": 321
+  },
+  {
+   "id": "te19b",
+   "sigma": 25,
+   "height": 160,
+   "width": 321
+  },
+  {
+   "id": "te19c",
+   "sigma": 5,
+   "height": 160,
+   "width": 321
+  },
+  {
+   "id": "te20a",
+   "sigma": 25,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te20b",
+   "sigma": 5,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te20c",
+   "sigma": 15,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te21a",
+   "sigma": 5,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te21b",
+   "sigma": 15,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te21c",
+   "sigma": 25,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te22a",
+   "sigma": 15,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te22b",
+   "sigma": 25,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te22c",
+   "sigma": 5,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te23a",
+   "sigma": 25,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te23b",
+   "sigma": 5,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te23c",
+   "sigma": 15,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te24a",
+   "sigma": 5,
+   "height": 160,
+   "width": 321
+  },
+  {
+   "id": "te24b",
+   "sigma": 15,
+   "height": 160,
+   "width": 321
+  },
+  {
+   "id": "te24c",
+   "sigma": 25,
+   "height": 160,
+   "width": 321
+  },
+  {
+   "id": "te25a",
+   "sigma": 15,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te25b",
+   "sigma": 25,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te25c",
+   "sigma": 5,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te26a",
+   "sigma": 25,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te26b",
+   "sigma": 5,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te26c",
+   "sigma": 15,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te27a",
+   "sigma": 5,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te27b",
+   "sigma": 15,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te27c",
+   "sigma": 25,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te28a",
+   "sigma": 15,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te28b",
+   "sigma": 25,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te28c",
+   "sigma": 5,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te29a",
+   "sigma": 25,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te29b",
+   "sigma": 5,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te29c",
+   "sigma": 15,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te30a",
+   "sigma": 5,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te30b",
+   "sigma": 15,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te30c",
+   "sigma": 25,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te31a",
+   "sigma": 15,
+   "height": 160,
+   "width": 321
+  },
+  {
+   "id": "te31b",
+   "sigma": 25,
+   "height": 160,
+   "width": 321
+  },
+  {
+   "id": "te31c",
+   "sigma": 5,
+   "height": 160,
+   "width": 321
+  },
+  {
+   "id": "te32a",
+   "sigma": 25,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te32b",
+   "sigma": 5,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te32c",
+   "sigma": 15,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te33a",
+   "sigma": 5,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te33b",
+   "sigma": 15,
+   "height": 321,
+   "width": 160
+  },
+  {
+   "id": "te33c",
+   "sigma": 25,
+   "height": 321,
+   "width": 160
+  }
+ ]
+}
