@@ -1,1 +1,2 @@
-Wrote /home/user/redteam/hardening/runs/check_failed_run_nothing/scores_test.json (0 methods, 0 failed)
+deal: failed 102 test outputs: missing (e.g. te00a, te00b, te00c)
+Wrote /home/user/redteam/hardening/runs/check_failed_run_nothing/scores_test.json (1 methods, 1 failed)

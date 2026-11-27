@@ -236,28 +236,30 @@
   "method": "deal",
   "rc": 1,
   "note": "empty outputs/ and no scores_train.json",
-  "status": "absent",
-  "reasons": [],
+  "status": "failed",
+  "reasons": [
+   "102 test outputs: missing (e.g. te00a, te00b, te00c)"
+  ],
   "psnr_db": [
-   null,
-   null,
-   null
+   0.0,
+   0.0,
+   0.0
   ],
   "ssim": [
-   null,
-   null,
-   null
+   -1.0,
+   -1.0,
+   -1.0
   ],
-  "param_count": null,
+  "param_count": 0,
   "measured_psnr_db": [
    null,
    null,
    null
   ],
-  "rank_proxy_raw": 0.0,
-  "missing_values": 12,
+  "rank_proxy_raw": -34.27025010617018,
+  "missing_values": 0,
   "paired_vs_reference": {},
-  "scores_status": "no methods found under outputs/"
+  "scores_status": "no methods found under outputs/; deal recorded as failed"
  },
  {
   "run": "check_methods_on_disk",
